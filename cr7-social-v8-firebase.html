@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CR7 Social V9</title>
+<title>CR7 Social V10</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 :root{--cor1:#25D366;--cor2:#075E54;--bolha-eu:#d9fdd3;--bolha-outro:#fff;--texto:#111;--fundo:#efeae2;--fs:15px}
@@ -23,13 +23,14 @@ input[type=color]{width:54px;height:42px;padding:3px;border-radius:12px;cursor:p
 button{cursor:pointer;border:none;border-radius:20px;padding:9px 12px;font-weight:bold}
 .principal{background:var(--cor1);color:#fff;padding:15px;font-size:17px;width:100%}
 header{background:var(--cor2);color:#fff;padding:11px;display:flex;align-items:center;gap:10px}
-header div{flex:1;font-size:12px}
+header div{flex:1;font-size:12px;min-width:0}
 header b{font-size:15px;display:block}
 #meuAvatarTop{flex:none;font-size:26px}
 .btn-top{background:rgba(255,255,255,.22);color:#fff;font-size:19px}
-nav{display:flex;gap:6px;padding:8px}
-nav button{flex:1;font-size:12px;padding:9px 2px}
+nav{display:flex;gap:4px;padding:6px}
+nav button{flex:1;font-size:10.5px;padding:8px 2px}
 nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
+#digitandoTxt{font-size:11px;text-align:center;padding:2px;opacity:.75;min-height:15px}
 #mensagens{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 #mensagens>*{flex-shrink:0}
 .wall-1{background-image:radial-gradient(#9bbf9b 1px,transparent 1px);background-size:22px 22px}
@@ -38,21 +39,35 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
 .wall-4{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}
 .msg{max-width:85%;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:var(--fs);overflow-wrap:anywhere;align-self:flex-start;background:var(--bolha-outro);box-shadow:0 1px 3px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .msg.eu{align-self:flex-end;background:var(--bolha-eu);border-radius:16px 16px 4px 16px}
+.msg.apagada{font-style:italic;opacity:.65}
 .msg b{display:block;font-size:11px;color:var(--cor1)}
 .msg small{display:block;text-align:right;font-size:10px;opacity:.7}
+.citada{border-left:3px solid var(--cor1);background:rgba(0,0,0,.05);border-radius:6px;padding:4px 7px;margin:3px 0;font-size:11.5px;opacity:.85}
+.citada b{font-size:11px}
 .reacoes{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
 .chip{font-size:11px;background:rgba(0,0,0,.08);border-radius:10px;padding:2px 7px}
 .chip.minha{background:var(--cor1);color:#fff}
-.vazio,.pessoa{background:#fff;color:#111;border-radius:14px;padding:14px}
+.vazio,.pessoa,.conversa{background:#fff;color:#111;border-radius:14px;padding:14px}
 .vazio{text-align:center;font-size:13px}
 .pessoa{display:flex;align-items:center;gap:8px;font-size:14px}
 .pessoa span{flex:1;overflow-wrap:anywhere}
 .status{font-size:11px;opacity:.6}
+.conversa{display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.conversa .emoji{font-size:26px;flex:none}
+.conversa .prev{flex:1;min-width:0;text-align:left}
+.conversa .prev b{display:block;font-size:14px}
+.conversa .prev small{display:block;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 #statusSync{font-size:11px;text-align:center;padding:3px}
-#barraReacao{display:none;gap:8px;align-items:center;justify-content:center;padding:8px;background:#fff}
+#respostaBar{display:none;align-items:center;gap:8px;padding:8px 12px;background:#fff;color:#111;border-top:3px solid var(--cor1)}
+#respostaBar .info{flex:1;min-width:0}
+#respostaBar b{display:block;font-size:12px;color:var(--cor1)}
+#respostaBar small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#respostaBar button{background:none;color:#999;font-size:16px;padding:4px 8px}
+#barraReacao{display:none;gap:6px;align-items:center;justify-content:center;padding:8px;background:#fff;flex-wrap:wrap}
 #barraReacao.aberta{display:flex}
-#barraReacao button{background:none;font-size:22px;padding:2px 6px;border-radius:10px}
-#barraReacao button:last-child{font-size:14px;color:#999}
+#barraReacao button{background:none;font-size:20px;padding:2px 6px;border-radius:10px}
+#barraReacao button.acao{font-size:13px;background:#eee}
+#barraReacao button:last-child{font-size:14px;color:#999;background:none}
 #inputArea{display:flex;gap:8px;padding:10px}
 #inputArea button{background:var(--cor1);color:#fff;font-size:20px;border-radius:50%;width:50px;flex:none}
 #modalConfig{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9;display:none;align-items:flex-end;justify-content:center}
@@ -93,18 +108,26 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
       <button class="btn-top" onclick="abrirConfig()" aria-label="Definições">⚙️</button>
     </header>
     <nav>
+      <button id="navConversas" onclick="mostrarAba('conversas')">💬 Conversas</button>
       <button id="navGeral" onclick="mostrarAba('geral')">🏠 Geral</button>
       <button id="navVip" onclick="mostrarAba('vip')">⭐ VIP</button>
       <button id="navPessoas" onclick="mostrarAba('pessoas')">👥 Pessoas</button>
       <button id="navAmigos" onclick="mostrarAba('amigos')">❤️ Amigos</button>
     </nav>
+    <div id="digitandoTxt"></div>
     <div id="mensagens"></div>
     <div id="statusSync"></div>
+    <div id="respostaBar">
+      <div class="info"><b id="respostaNome"></b><small id="respostaTexto"></small></div>
+      <button onclick="cancelarResposta()">✕</button>
+    </div>
     <div id="barraReacao">
       <button onclick="reagir('❤️')">❤️</button>
       <button onclick="reagir('😂')">😂</button>
       <button onclick="reagir('👍')">👍</button>
       <button onclick="reagir('😮')">😮</button>
+      <button class="acao" onclick="responderA()">↩️ Responder</button>
+      <button class="acao" id="btnApagar" onclick="apagarMsg()">🗑️ Apagar</button>
       <button onclick="fecharBarraReacao()">✕</button>
     </div>
     <div id="inputArea">
@@ -127,6 +150,7 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
     <p>Fundo</p><div id="walls" class="linha"></div>
     <p>Letra</p><div id="fontes" class="linha"></div>
     <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
+    <p class="linha"><button id="btnNotif" onclick="pedirNotificacao()">🔔 Ativar notificações</button></p>
     <button class="principal" onclick="fecharConfig()">Fechar</button>
     <p class="linha"><button onclick="sair()">Sair da conta</button></p>
   </div>
@@ -135,9 +159,9 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
-import { getDatabase, ref, push, set, remove, onValue, onDisconnect, query, limitToLast, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js';
+import { getDatabase, ref, push, set, update, remove, get, onValue, onDisconnect, query, limitToLast, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js';
 
-// ===== COLA AQUI a configuração do teu projeto Firebase =====
+// ===== configuração do teu projeto Firebase =====
 const firebaseConfig = {
   apiKey: "AIzaSyDicBRmg79VhOkRbRlpfJCQBxoLNXDLekw",
   authDomain: "cr7-talks.firebaseapp.com",
@@ -151,7 +175,8 @@ const SENHA = '123';
 const emojis = ['⚽','🎮','👾','😎','🦁','🐐','🔥','💎','👑','🎧'];
 let auth, db, uid = '', meuNome = '', meuAvatar = '⚽', meuStatus = '', abaAtual = 'geral', amigo = null;
 let admins = {}, parar = null, pararLigacao = null, pararAdmins = null, ultimas = null;
-let reagirAlvo = null, ultimoRender = {}, somLigado = true, audioCtx = null;
+let pararDigitando = null, pararVisto = null, pararOnlineCount = null, digitandoTimer = null;
+let reagirAlvo = null, respostaAtual = null, ultimoRender = {}, somLigado = true, audioCtx = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const tipo = id => admins[id] === true ? '👑 ADMIN' : '👤 AMIGO';
@@ -164,6 +189,17 @@ function botao(pai, texto, classe, acao){
   const b = document.createElement('button'); b.textContent = texto; b.className = classe; b.onclick = acao; pai.appendChild(b); return b;
 }
 function escolher(pai, el){ [...pai.children].forEach(c => c.classList.remove('sel')); el.classList.add('sel'); }
+function salaKey(){ return abaAtual === 'dm' ? [uid, amigo.uid].sort().join('_') : abaAtual; }
+const caminho = () => abaAtual === 'dm' ? 'dm/'+salaKey() : 'salas/'+abaAtual;
+function tempoDesde(ts){
+  if(!ts) return 'offline';
+  const m = Math.floor((Date.now()-ts)/60000);
+  if(m < 1) return 'visto agora mesmo';
+  if(m < 60) return 'visto há '+m+' min';
+  const h = Math.floor(m/60);
+  if(h < 24) return 'visto há '+h+'h';
+  return 'visto há '+Math.floor(h/24)+'d';
+}
 
 // ---- som ao chegar mensagem ----
 function iniciarSom(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
@@ -180,6 +216,16 @@ function tocarSom(){
 function alternarSom(){
   somLigado = !somLigado; salvarPref('som', somLigado ? '1' : '0');
   $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
+}
+function pedirNotificacao(){
+  if(!('Notification' in window)){ alert('O teu navegador não suporta notificações.'); return; }
+  Notification.requestPermission().then(p => {
+    $('btnNotif').textContent = p === 'granted' ? '✅ Notificações ativadas' : '🔔 Ativar notificações';
+  }).catch(()=>{});
+}
+function notificar(m){
+  if(!('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
+  try{ new Notification(m.nome+' · CR7 Social', {body: (m.texto||'').slice(0,80)}); }catch(e){}
 }
 
 // ---- cor personalizada ----
@@ -225,8 +271,10 @@ function montarAvatares(box){
   });
 }
 function marcarOnline(){
-  const eu = ref(db, 'online/'+uid);
-  onDisconnect(eu).remove().then(() => set(eu, {nome: meuNome, avatar: meuAvatar, status: meuStatus})).catch(() => {});
+  const eu = ref(db, 'online/'+uid), visto = ref(db, 'visto/'+uid);
+  onDisconnect(eu).remove().catch(()=>{});
+  onDisconnect(visto).set(serverTimestamp()).catch(()=>{});
+  set(eu, {nome: meuNome, avatar: meuAvatar, status: meuStatus}).catch(() => {});
 }
 function confirmarFoto(){
   meuStatus = $('statusInicial').value.trim().slice(0,30);
@@ -239,11 +287,13 @@ function confirmarFoto(){
     $('statusSync').textContent = s.val() ? '✅ Ligado' : '⚠️ A ligar...';
     if(s.val()) marcarOnline();
   });
+  if('Notification' in window && Notification.permission === 'default') pedirNotificacao();
   mostrarAba('geral');
 }
 function abrirConfig(){
   $('configQuemSou').innerHTML = esc(meuAvatar+' '+meuNome)+' — '+tipo(uid)+'<br><small style="user-select:all">ID: '+esc(uid)+'</small>';
   montarAvatares($('avataresConfig'));
+  if('Notification' in window) $('btnNotif').textContent = Notification.permission === 'granted' ? '✅ Notificações ativadas' : '🔔 Ativar notificações';
   $('modalConfig').style.display = 'flex';
 }
 function fecharConfig(){ $('modalConfig').style.display = 'none'; }
@@ -264,7 +314,6 @@ function montarDefinicoes(){
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
     const b = botao($('fontes'), f[0], 'font-btn', () => { document.documentElement.style.setProperty('--fs', f[1]); escolher($('fontes'), b); salvarPref('fs', f[1]); });
   });
-  // restaurar preferências guardadas neste aparelho
   const temaSalvo = lerPref('tema','verde'), corSalva = lerPref('cor','#25d366');
   if(temaSalvo === 'custom'){ $('corCustom').value = corSalva; aplicarCorCustom(corSalva); }
   else if(botoesTema[temaSalvo]) botoesTema[temaSalvo].click();
@@ -275,20 +324,42 @@ function montarDefinicoes(){
   somLigado = lerPref('som','1') === '1';
   $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
 }
-const caminho = () => abaAtual === 'dm' ? 'dm/'+[uid, amigo.uid].sort().join('_') : 'salas/'+abaAtual;
-function desligar(){ if(parar) parar(); parar = null; ultimas = null; }
+function desligar(){
+  [parar, pararDigitando, pararVisto, pararOnlineCount].forEach(p => { if(p) p(); });
+  parar = pararDigitando = pararVisto = pararOnlineCount = ultimas = null;
+  $('digitandoTxt').textContent = '';
+}
 function fecharBarraReacao(){ $('barraReacao').classList.remove('aberta'); reagirAlvo = null; }
+function cancelarResposta(){ respostaAtual = null; $('respostaBar').style.display = 'none'; }
 const semAcesso = () => aviso('⚠️ Sem permissão. Publicaste as regras no Firebase?');
 
 function mostrarAba(aba){
-  desligar(); fecharBarraReacao(); abaAtual = aba;
-  const titulos = {geral:'🏠 Sala Geral', vip:'⭐ Sala VIP Caio', pessoas:'👥 Pessoas', amigos:'❤️ Amigos'};
+  desligar(); fecharBarraReacao(); cancelarResposta(); abaAtual = aba;
+  const titulos = {geral:'🏠 Sala Geral', vip:'⭐ Sala VIP Caio', pessoas:'👥 Pessoas', amigos:'❤️ Amigos', conversas:'💬 Conversas'};
   $('tituloChat').textContent = aba === 'dm' ? '💬 '+amigo.nome : titulos[aba];
-  $('subTitulo').textContent = aba === 'dm' ? 'privado' : 'online';
-  ['geral','vip','pessoas','amigos'].forEach(a => $('nav'+a[0].toUpperCase()+a.slice(1)).classList.toggle('ativa', a===aba));
-  $('inputArea').style.display = (aba==='pessoas'||aba==='amigos') ? 'none' : 'flex';
+  $('subTitulo').textContent = aba === 'dm' ? '...' : (aba==='pessoas'||aba==='amigos'||aba==='conversas' ? '' : '...');
+  ['conversas','geral','vip','pessoas','amigos'].forEach(a => $('nav'+a[0].toUpperCase()+a.slice(1)).classList.toggle('ativa', a===aba || (aba==='dm'&&a==='conversas')));
+  $('inputArea').style.display = (aba==='pessoas'||aba==='amigos'||aba==='conversas') ? 'none' : 'flex';
   aviso('🔄 A carregar...');
   if(aba === 'amigos') return carregarAmigos();
+  if(aba === 'conversas') return carregarConversas();
+
+  if(aba === 'geral' || aba === 'vip'){
+    pararOnlineCount = onValue(ref(db, 'online'), s => { $('subTitulo').textContent = Object.keys(s.val()||{}).length+' online agora'; });
+  }
+  if(aba === 'dm'){
+    pararVisto = onValue(ref(db, 'online/'+amigo.uid), s => {
+      if(s.exists()){ $('subTitulo').textContent = 'online agora'; return; }
+      get(ref(db,'visto/'+amigo.uid)).then(v => { $('subTitulo').textContent = tempoDesde(v.val()); }).catch(()=>{ $('subTitulo').textContent = ''; });
+    });
+  }
+  if(aba !== 'pessoas'){
+    pararDigitando = onValue(ref(db, 'digitando/'+salaKey()), s => {
+      const d = s.val() || {}, outros = Object.keys(d).filter(k => k !== uid);
+      $('digitandoTxt').textContent = outros.length ? (aba==='dm' ? amigo.nome+' está a escrever...' : outros.length+' pessoa(s) a escrever...') : '';
+    });
+  }
+
   const origem = aba === 'pessoas' ? ref(db, 'online') : query(ref(db, caminho()), limitToLast(100));
   const desenhar = aba === 'pessoas' ? carregarPessoas : carregarMensagens;
   let vistos = null, primeira = true;
@@ -296,7 +367,7 @@ function mostrarAba(aba){
     const dados = s.val() || {};
     if(aba !== 'pessoas'){
       const chaves = new Set(Object.keys(dados));
-      if(!primeira) chaves.forEach(k => { if(!vistos.has(k) && dados[k].uid !== uid) tocarSom(); });
+      if(!primeira) chaves.forEach(k => { if(!vistos.has(k) && dados[k].uid !== uid){ tocarSom(); notificar(dados[k]); } });
       vistos = chaves; primeira = false;
     }
     ultimas = () => desenhar(dados); ultimas();
@@ -309,25 +380,55 @@ function carregarMensagens(dados){
   if(!ids.length) return aviso('👋 Sê o primeiro a escrever.');
   box.innerHTML = ids.map(id => {
     const m = dados[id];
+    if(m.apagada) return '<div class="msg apagada'+(m.uid===uid?' eu':'')+'" data-id="'+id+'">🚫 Mensagem apagada</div>';
     const hora = new Date(m.hora).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
     const reacoes = m.reacoes || {}, contagem = {};
     Object.values(reacoes).forEach(e => contagem[e] = (contagem[e]||0)+1);
     const chips = Object.entries(contagem).map(([e,n]) => '<span class="chip'+(reacoes[uid]===e?' minha':'')+'">'+e+' '+n+'</span>').join('');
-    return '<div class="msg'+(m.uid===uid?' eu':'')+'" data-id="'+id+'"><b>'+esc(m.avatar)+' '+esc(m.nome)+' '+tipo(m.uid)+'</b>'+esc(m.texto)+
+    const citada = m.resposta ? '<div class="citada"><b>'+esc(m.resposta.nome)+'</b>'+esc(m.resposta.texto)+'</div>' : '';
+    return '<div class="msg'+(m.uid===uid?' eu':'')+'" data-id="'+id+'"><b>'+esc(m.avatar)+' '+esc(m.nome)+' '+tipo(m.uid)+'</b>'+citada+esc(m.texto)+
       (chips ? '<div class="reacoes">'+chips+'</div>' : '') + '<small>'+hora+'</small></div>';
   }).join('');
   if(noFim) box.scrollTop = box.scrollHeight;
 }
+function aoDigitar(){
+  if(abaAtual==='pessoas'||abaAtual==='amigos'||abaAtual==='conversas') return;
+  const p = ref(db, 'digitando/'+salaKey()+'/'+uid);
+  set(p, true).catch(()=>{});
+  clearTimeout(digitandoTimer);
+  digitandoTimer = setTimeout(() => remove(p).catch(()=>{}), 2500);
+}
 function enviar(){
   const inp = $('texto'), txt = inp.value.trim(); if(!txt) return;
   inp.value = '';
-  push(ref(db, caminho()), {uid, nome: meuNome, avatar: meuAvatar, texto: txt, hora: serverTimestamp()})
-    .catch(() => { inp.value = txt; alert('Não foi enviada.'); });
+  const dados = {uid, nome: meuNome, avatar: meuAvatar, texto: txt, hora: serverTimestamp()};
+  if(respostaAtual) dados.resposta = respostaAtual;
+  push(ref(db, caminho()), dados).catch(() => { inp.value = txt; alert('Não foi enviada.'); });
+  cancelarResposta();
+  clearTimeout(digitandoTimer); remove(ref(db,'digitando/'+salaKey()+'/'+uid)).catch(()=>{});
 }
 function reagir(emoji){
   if(!reagirAlvo) return;
   const atual = ultimoRender[reagirAlvo] && ultimoRender[reagirAlvo].reacoes ? ultimoRender[reagirAlvo].reacoes[uid] : null;
   set(ref(db, caminho()+'/'+reagirAlvo+'/reacoes/'+uid), atual === emoji ? null : emoji).catch(() => {});
+  fecharBarraReacao();
+}
+function responderA(){
+  if(!reagirAlvo) return;
+  const m = ultimoRender[reagirAlvo]; if(!m || m.apagada) return;
+  respostaAtual = {id: reagirAlvo, nome: m.nome, texto: (m.texto||'').slice(0,60)};
+  $('respostaNome').textContent = '↩️ '+m.nome;
+  $('respostaTexto').textContent = respostaAtual.texto;
+  $('respostaBar').style.display = 'flex';
+  fecharBarraReacao();
+  $('texto').focus();
+}
+function apagarMsg(){
+  if(!reagirAlvo) return;
+  const m = ultimoRender[reagirAlvo];
+  if(!m || m.uid !== uid){ alert('Só podes apagar as tuas próprias mensagens.'); fecharBarraReacao(); return; }
+  if(!confirm('Apagar esta mensagem para todos?')) { fecharBarraReacao(); return; }
+  update(ref(db, caminho()+'/'+reagirAlvo), {apagada: true, texto: '🚫 Mensagem apagada'}).catch(() => alert('Não foi possível apagar.'));
   fecharBarraReacao();
 }
 function linha(p, extra, status){
@@ -356,25 +457,53 @@ function carregarAmigos(){
   $('mensagens').innerHTML = '';
   lista.forEach(p => botao(linha(p, ''), '💬 Conversar', '', () => abrirDM(p)));
 }
+function carregarConversas(){
+  const itens = [
+    {nome:'Sala Geral', emoji:'🏠', ir:() => mostrarAba('geral'), caminho:'salas/geral'},
+    {nome:'Sala VIP Caio', emoji:'⭐', ir:() => mostrarAba('vip'), caminho:'salas/vip'},
+    ...lerAmigos().map(p => ({nome:p.nome, emoji:p.avatar, ir:() => abrirDM(p), caminho:'dm/'+[uid,p.uid].sort().join('_')}))
+  ];
+  $('mensagens').innerHTML = '';
+  itens.forEach(it => {
+    const div = document.createElement('div'); div.className = 'conversa'; div.onclick = it.ir;
+    div.innerHTML = '<span class="emoji">'+esc(it.emoji)+'</span><div class="prev"><b>'+esc(it.nome)+'</b><small>A carregar...</small></div>';
+    $('mensagens').appendChild(div);
+    const prevEl = div.querySelector('small');
+    get(query(ref(db, it.caminho), limitToLast(1))).then(s => {
+      const v = s.val();
+      if(!v){ prevEl.textContent = 'Sem mensagens ainda'; return; }
+      const ultima = Object.values(v)[0];
+      prevEl.textContent = (ultima.apagada ? '🚫 Mensagem apagada' : ultima.nome+': '+(ultima.texto||'')).slice(0,42);
+    }).catch(() => { prevEl.textContent = ''; });
+  });
+}
 function sair(){
-  desligar(); fecharBarraReacao(); if(pararLigacao) pararLigacao(); pararLigacao = null;
-  onDisconnect(ref(db, 'online/'+uid)).cancel(); remove(ref(db, 'online/'+uid));
+  desligar(); fecharBarraReacao(); cancelarResposta(); clearTimeout(digitandoTimer);
+  if(pararLigacao) pararLigacao(); pararLigacao = null;
+  const eu = ref(db, 'online/'+uid);
+  onDisconnect(eu).cancel().catch(()=>{});
+  set(ref(db,'visto/'+uid), serverTimestamp()).catch(()=>{});
+  remove(eu).catch(()=>{});
   fecharConfig(); $('mensagens').innerHTML = '';
   $('chat').style.display = 'none';
   $('login').style.display = 'flex';
 }
-Object.assign(window, {entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom});
+Object.assign(window, {entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarResposta, apagarMsg});
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
 $('texto').onkeydown = e => { if(e.key === 'Enter') enviar(); };
+$('texto').oninput = aoDigitar;
 $('statusConfig').onchange = e => {
   meuStatus = e.target.value.trim().slice(0,30); e.target.value = meuStatus;
   if(pararLigacao) marcarOnline();
 };
 $('mensagens').addEventListener('click', e => {
   const msg = e.target.closest('.msg');
-  if(!msg || abaAtual === 'pessoas' || abaAtual === 'amigos') return;
+  if(!msg || ['pessoas','amigos','conversas'].includes(abaAtual)) return;
   reagirAlvo = msg.dataset.id;
+  const m = ultimoRender[reagirAlvo];
+  if(m && m.apagada){ reagirAlvo = null; return; }
+  $('btnApagar').style.display = (m && m.uid === uid) ? 'inline-block' : 'none';
   $('barraReacao').classList.add('aberta');
 });
 </script>
