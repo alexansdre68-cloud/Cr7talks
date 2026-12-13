@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CR7 Social V8</title>
+<title>CR7 Social V9</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 :root{--cor1:#25D366;--cor2:#075E54;--bolha-eu:#d9fdd3;--bolha-outro:#fff;--texto:#111;--fundo:#efeae2;--fs:15px}
@@ -19,6 +19,7 @@ body[data-theme=rosa]{--cor1:#ec4899;--cor2:#9d174d;--bolha-eu:#fbcfe8}
 #chat{flex:1;flex-direction:column;min-height:0}
 input{width:100%;padding:14px;border:2px solid #ddd;border-radius:24px;font-size:16px;outline:none}
 input:focus{border-color:var(--cor1)}
+input[type=color]{width:54px;height:42px;padding:3px;border-radius:12px;cursor:pointer;background:none}
 button{cursor:pointer;border:none;border-radius:20px;padding:9px 12px;font-weight:bold}
 .principal{background:var(--cor1);color:#fff;padding:15px;font-size:17px;width:100%}
 header{background:var(--cor2);color:#fff;padding:11px;display:flex;align-items:center;gap:10px}
@@ -35,20 +36,28 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
 .wall-2{background:linear-gradient(135deg,#fef3c7,#fbcfe8)}
 .wall-3{background:linear-gradient(135deg,#0f172a,#1e293b)}
 .wall-4{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}
-.msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:var(--fs);overflow-wrap:anywhere;align-self:flex-start;background:var(--bolha-outro)}
-.msg.eu{align-self:flex-end;background:var(--bolha-eu)}
+.msg{max-width:85%;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:var(--fs);overflow-wrap:anywhere;align-self:flex-start;background:var(--bolha-outro);box-shadow:0 1px 3px rgba(0,0,0,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.msg.eu{align-self:flex-end;background:var(--bolha-eu);border-radius:16px 16px 4px 16px}
 .msg b{display:block;font-size:11px;color:var(--cor1)}
 .msg small{display:block;text-align:right;font-size:10px;opacity:.7}
+.reacoes{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:11px;background:rgba(0,0,0,.08);border-radius:10px;padding:2px 7px}
+.chip.minha{background:var(--cor1);color:#fff}
 .vazio,.pessoa{background:#fff;color:#111;border-radius:14px;padding:14px}
 .vazio{text-align:center;font-size:13px}
 .pessoa{display:flex;align-items:center;gap:8px;font-size:14px}
 .pessoa span{flex:1;overflow-wrap:anywhere}
+.status{font-size:11px;opacity:.6}
 #statusSync{font-size:11px;text-align:center;padding:3px}
+#barraReacao{display:none;gap:8px;align-items:center;justify-content:center;padding:8px;background:#fff}
+#barraReacao.aberta{display:flex}
+#barraReacao button{background:none;font-size:22px;padding:2px 6px;border-radius:10px}
+#barraReacao button:last-child{font-size:14px;color:#999}
 #inputArea{display:flex;gap:8px;padding:10px}
 #inputArea button{background:var(--cor1);color:#fff;font-size:20px;border-radius:50%;width:50px;flex:none}
 #modalConfig{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9;display:none;align-items:flex-end;justify-content:center}
 .modal-box{background:#fff;color:#111;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:20px;max-height:85vh;overflow-y:auto;text-align:center}
-.linha{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.linha{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;align-items:center}
 .ava{font-size:26px;background:#eee;border:3px solid transparent;border-radius:50%;width:54px;height:54px;padding:0}
 .ava.sel{border-color:var(--cor1);background:#d9fdd3}
 .tema-btn{width:38px;height:38px;border:3px solid transparent}
@@ -73,6 +82,7 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
     <p id="tipoNaFoto"></p>
     <p>Escolhe o teu avatar</p>
     <div id="avatares" class="linha"></div>
+    <input id="statusInicial" placeholder="Frase de status (opcional)" maxlength="30">
     <button class="principal" onclick="confirmarFoto()">CONTINUAR</button>
   </section>
 
@@ -90,6 +100,13 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
     </nav>
     <div id="mensagens"></div>
     <div id="statusSync"></div>
+    <div id="barraReacao">
+      <button onclick="reagir('❤️')">❤️</button>
+      <button onclick="reagir('😂')">😂</button>
+      <button onclick="reagir('👍')">👍</button>
+      <button onclick="reagir('😮')">😮</button>
+      <button onclick="fecharBarraReacao()">✕</button>
+    </div>
     <div id="inputArea">
       <input id="texto" placeholder="Mensagem" maxlength="300">
       <button onclick="enviar()" aria-label="Enviar">➤</button>
@@ -102,9 +119,14 @@ nav button.ativa,.font-btn.sel{background:var(--cor1);color:#fff}
     <h3>⚙️ Definições</h3>
     <p id="configQuemSou"></p>
     <div id="avataresConfig" class="linha"></div>
+    <p>Frase de status</p>
+    <input id="statusConfig" maxlength="30" placeholder="Ex: Jogando bola ⚽">
     <p>Tema</p><div id="temas" class="linha"></div>
+    <p>Cor personalizada</p>
+    <div class="linha"><input type="color" id="corCustom" value="#25d366"></div>
     <p>Fundo</p><div id="walls" class="linha"></div>
     <p>Letra</p><div id="fontes" class="linha"></div>
+    <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
     <button class="principal" onclick="fecharConfig()">Fechar</button>
     <p class="linha"><button onclick="sair()">Sair da conta</button></p>
   </div>
@@ -127,28 +149,63 @@ const firebaseConfig = {
 
 const SENHA = '123';
 const emojis = ['⚽','🎮','👾','😎','🦁','🐐','🔥','💎','👑','🎧'];
-let auth, db, uid = '', meuNome = '', meuAvatar = '⚽', abaAtual = 'geral', amigo = null;
+let auth, db, uid = '', meuNome = '', meuAvatar = '⚽', meuStatus = '', abaAtual = 'geral', amigo = null;
 let admins = {}, parar = null, pararLigacao = null, pararAdmins = null, ultimas = null;
+let reagirAlvo = null, ultimoRender = {}, somLigado = true, audioCtx = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const tipo = id => admins[id] === true ? '👑 ADMIN' : '👤 AMIGO';
 const aviso = t => { $('mensagens').innerHTML = '<div class="vazio">'+t+'</div>'; };
 const lerAmigos = () => { try { return JSON.parse(localStorage.getItem('cr7_fb_amigos_'+uid)) || []; } catch(e) { return []; } };
 const gravarAmigos = a => { try { localStorage.setItem('cr7_fb_amigos_'+uid, JSON.stringify(a)); } catch(e) {} };
+const salvarPref = (k,v) => { try { localStorage.setItem('cr7_pref_'+k, v); } catch(e) {} };
+const lerPref = (k,d) => { try { const v = localStorage.getItem('cr7_pref_'+k); return v===null ? d : v; } catch(e) { return d; } };
 function botao(pai, texto, classe, acao){
   const b = document.createElement('button'); b.textContent = texto; b.className = classe; b.onclick = acao; pai.appendChild(b); return b;
 }
 function escolher(pai, el){ [...pai.children].forEach(c => c.classList.remove('sel')); el.classList.add('sel'); }
 
+// ---- som ao chegar mensagem ----
+function iniciarSom(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+function tocarSom(){
+  if(!somLigado || !audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.value = 880;
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.3);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime+0.3);
+}
+function alternarSom(){
+  somLigado = !somLigado; salvarPref('som', somLigado ? '1' : '0');
+  $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
+}
+
+// ---- cor personalizada ----
+function sombrear(hex, qtd){
+  const n = hex.replace('#','').match(/.{2}/g).map(x => Math.min(255, Math.max(0, parseInt(x,16)+qtd)));
+  return '#'+n.map(x => x.toString(16).padStart(2,'0')).join('');
+}
+function aplicarCorCustom(hex){
+  document.body.dataset.theme = 'custom';
+  document.documentElement.style.setProperty('--cor1', hex);
+  document.documentElement.style.setProperty('--cor2', sombrear(hex,-70));
+  document.documentElement.style.setProperty('--bolha-eu', sombrear(hex,80));
+  [...$('temas').children].forEach(c => c.classList.remove('sel'));
+  salvarPref('tema','custom'); salvarPref('cor', hex);
+}
+
 async function entrar(){
+  iniciarSom();
   const nome = $('nome').value.trim();
-  if(!nome) return alert('Escreve o teu nome primeiro!');
-  if($('senha').value.trim() !== SENHA) return alert('Senha errada!');
-  if(firebaseConfig.databaseURL === 'COLE_AQUI') return alert('Falta colar a configuração do Firebase no ficheiro.');
+  if(!nome){ alert('Escreve o teu nome primeiro!'); return; }
+  if($('senha').value.trim() !== SENHA){ alert('Senha errada! Se és amigo, mete 123'); return; }
+  if(firebaseConfig.databaseURL === 'COLE_AQUI'){ alert('Falta colar a configuração do Firebase no ficheiro.'); return; }
   try {
     if(!db){ const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getDatabase(app); }
     uid = (await signInAnonymously(auth)).user.uid;
-  } catch(e) { return alert('Erro no Firebase: ' + (e.code || e.message)); }
+  } catch(e) { alert('Erro no Firebase: ' + (e.code || e.message)); return; }
   meuNome = nome;
   if(!pararAdmins) pararAdmins = onValue(ref(db, 'admins'), s => { admins = s.val() || {}; if(ultimas) ultimas(); });
   $('senha').value = '';
@@ -169,9 +226,11 @@ function montarAvatares(box){
 }
 function marcarOnline(){
   const eu = ref(db, 'online/'+uid);
-  onDisconnect(eu).remove().then(() => set(eu, {nome: meuNome, avatar: meuAvatar})).catch(() => {});
+  onDisconnect(eu).remove().then(() => set(eu, {nome: meuNome, avatar: meuAvatar, status: meuStatus})).catch(() => {});
 }
 function confirmarFoto(){
+  meuStatus = $('statusInicial').value.trim().slice(0,30);
+  $('statusConfig').value = meuStatus;
   $('telaFoto').style.display = 'none';
   $('chat').style.display = 'flex';
   $('meuAvatarTop').textContent = meuAvatar;
@@ -190,23 +249,39 @@ function abrirConfig(){
 function fecharConfig(){ $('modalConfig').style.display = 'none'; }
 function montarDefinicoes(){
   const cores = {verde:'#25D366',dark:'#111b21',roxo:'#a855f7',azul:'#0ea5e9',cr7:'#ef4444',rosa:'#ec4899'};
+  const botoesTema = {};
   Object.keys(cores).forEach(t => {
-    const b = botao($('temas'), '', 'tema-btn', () => { document.body.dataset.theme = t; escolher($('temas'), b); });
-    b.style.background = cores[t]; b.title = t;
+    const b = botao($('temas'), '', 'tema-btn', () => {
+      ['--cor1','--cor2','--bolha-eu'].forEach(p => document.documentElement.style.removeProperty(p));
+      document.body.dataset.theme = t; escolher($('temas'), b); salvarPref('tema', t);
+    });
+    b.style.background = cores[t]; b.title = t; botoesTema[t] = b;
   });
+  $('corCustom').oninput = e => aplicarCorCustom(e.target.value);
   [1,2,3,4].forEach(n => {
-    const b = botao($('walls'), '', 'wall wall-'+n, () => { $('mensagens').className = 'wall-'+n; escolher($('walls'), b); });
+    const b = botao($('walls'), '', 'wall wall-'+n, () => { $('mensagens').className = 'wall-'+n; escolher($('walls'), b); salvarPref('wall', n); });
   });
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
-    const b = botao($('fontes'), f[0], 'font-btn', () => { document.documentElement.style.setProperty('--fs', f[1]); escolher($('fontes'), b); });
+    const b = botao($('fontes'), f[0], 'font-btn', () => { document.documentElement.style.setProperty('--fs', f[1]); escolher($('fontes'), b); salvarPref('fs', f[1]); });
   });
+  // restaurar preferências guardadas neste aparelho
+  const temaSalvo = lerPref('tema','verde'), corSalva = lerPref('cor','#25d366');
+  if(temaSalvo === 'custom'){ $('corCustom').value = corSalva; aplicarCorCustom(corSalva); }
+  else if(botoesTema[temaSalvo]) botoesTema[temaSalvo].click();
+  const wallSalvo = lerPref('wall', null);
+  if(wallSalvo && $('walls').children[wallSalvo-1]) $('walls').children[wallSalvo-1].click();
+  const fsSalvo = lerPref('fs', null);
+  if(fsSalvo){ const idx = ['13px','15px','19px'].indexOf(fsSalvo); if(idx>=0) $('fontes').children[idx].click(); }
+  somLigado = lerPref('som','1') === '1';
+  $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
 }
 const caminho = () => abaAtual === 'dm' ? 'dm/'+[uid, amigo.uid].sort().join('_') : 'salas/'+abaAtual;
 function desligar(){ if(parar) parar(); parar = null; ultimas = null; }
+function fecharBarraReacao(){ $('barraReacao').classList.remove('aberta'); reagirAlvo = null; }
 const semAcesso = () => aviso('⚠️ Sem permissão. Publicaste as regras no Firebase?');
 
 function mostrarAba(aba){
-  desligar(); abaAtual = aba;
+  desligar(); fecharBarraReacao(); abaAtual = aba;
   const titulos = {geral:'🏠 Sala Geral', vip:'⭐ Sala VIP Caio', pessoas:'👥 Pessoas', amigos:'❤️ Amigos'};
   $('tituloChat').textContent = aba === 'dm' ? '💬 '+amigo.nome : titulos[aba];
   $('subTitulo').textContent = aba === 'dm' ? 'privado' : 'online';
@@ -216,15 +291,30 @@ function mostrarAba(aba){
   if(aba === 'amigos') return carregarAmigos();
   const origem = aba === 'pessoas' ? ref(db, 'online') : query(ref(db, caminho()), limitToLast(100));
   const desenhar = aba === 'pessoas' ? carregarPessoas : carregarMensagens;
-  parar = onValue(origem, s => { ultimas = () => desenhar(s.val() || {}); ultimas(); }, semAcesso);
+  let vistos = null, primeira = true;
+  parar = onValue(origem, s => {
+    const dados = s.val() || {};
+    if(aba !== 'pessoas'){
+      const chaves = new Set(Object.keys(dados));
+      if(!primeira) chaves.forEach(k => { if(!vistos.has(k) && dados[k].uid !== uid) tocarSom(); });
+      vistos = chaves; primeira = false;
+    }
+    ultimas = () => desenhar(dados); ultimas();
+  }, semAcesso);
 }
 function carregarMensagens(dados){
-  const box = $('mensagens'), msgs = Object.values(dados);
+  const box = $('mensagens'), ids = Object.keys(dados).sort();
+  ultimoRender = dados;
   const noFim = box.scrollHeight-box.scrollTop-box.clientHeight < 80 || box.textContent.includes('A carregar');
-  if(!msgs.length) return aviso('👋 Sê o primeiro a escrever.');
-  box.innerHTML = msgs.map(m => {
+  if(!ids.length) return aviso('👋 Sê o primeiro a escrever.');
+  box.innerHTML = ids.map(id => {
+    const m = dados[id];
     const hora = new Date(m.hora).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-    return '<div class="msg'+(m.uid===uid?' eu':'')+'"><b>'+esc(m.avatar)+' '+esc(m.nome)+' '+tipo(m.uid)+'</b>'+esc(m.texto)+'<small>'+hora+'</small></div>';
+    const reacoes = m.reacoes || {}, contagem = {};
+    Object.values(reacoes).forEach(e => contagem[e] = (contagem[e]||0)+1);
+    const chips = Object.entries(contagem).map(([e,n]) => '<span class="chip'+(reacoes[uid]===e?' minha':'')+'">'+e+' '+n+'</span>').join('');
+    return '<div class="msg'+(m.uid===uid?' eu':'')+'" data-id="'+id+'"><b>'+esc(m.avatar)+' '+esc(m.nome)+' '+tipo(m.uid)+'</b>'+esc(m.texto)+
+      (chips ? '<div class="reacoes">'+chips+'</div>' : '') + '<small>'+hora+'</small></div>';
   }).join('');
   if(noFim) box.scrollTop = box.scrollHeight;
 }
@@ -234,9 +324,15 @@ function enviar(){
   push(ref(db, caminho()), {uid, nome: meuNome, avatar: meuAvatar, texto: txt, hora: serverTimestamp()})
     .catch(() => { inp.value = txt; alert('Não foi enviada.'); });
 }
-function linha(p, extra){
+function reagir(emoji){
+  if(!reagirAlvo) return;
+  const atual = ultimoRender[reagirAlvo] && ultimoRender[reagirAlvo].reacoes ? ultimoRender[reagirAlvo].reacoes[uid] : null;
+  set(ref(db, caminho()+'/'+reagirAlvo+'/reacoes/'+uid), atual === emoji ? null : emoji).catch(() => {});
+  fecharBarraReacao();
+}
+function linha(p, extra, status){
   const div = document.createElement('div'); div.className = 'pessoa';
-  div.innerHTML = '<span>'+esc(p.avatar)+' <b>'+esc(p.nome)+'</b> '+extra+'</span>';
+  div.innerHTML = '<span>'+esc(p.avatar)+' <b>'+esc(p.nome)+'</b> '+extra+(status ? '<br><small class="status">'+esc(status)+'</small>' : '')+'</span>';
   $('mensagens').appendChild(div); return div;
 }
 function abrirDM(p){ amigo = p; mostrarAba('dm'); }
@@ -245,7 +341,7 @@ function carregarPessoas(dados){
   if(!lista.length) return aviso('😢 Ninguém online agora.');
   $('mensagens').innerHTML = '';
   lista.forEach(([id, v]) => {
-    const p = {uid: id, nome: v.nome, avatar: v.avatar}, div = linha(p, tipo(id));
+    const p = {uid: id, nome: v.nome, avatar: v.avatar}, div = linha(p, tipo(id), v.status);
     const ja = lerAmigos().some(a => a.uid === id);
     botao(div, ja ? '❤️' : '➕ Amigo', '', () => {
       if(ja) return;
@@ -261,16 +357,26 @@ function carregarAmigos(){
   lista.forEach(p => botao(linha(p, ''), '💬 Conversar', '', () => abrirDM(p)));
 }
 function sair(){
-  desligar(); if(pararLigacao) pararLigacao(); pararLigacao = null;
+  desligar(); fecharBarraReacao(); if(pararLigacao) pararLigacao(); pararLigacao = null;
   onDisconnect(ref(db, 'online/'+uid)).cancel(); remove(ref(db, 'online/'+uid));
   fecharConfig(); $('mensagens').innerHTML = '';
   $('chat').style.display = 'none';
   $('login').style.display = 'flex';
 }
-Object.assign(window, {entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair});
+Object.assign(window, {entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom});
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
 $('texto').onkeydown = e => { if(e.key === 'Enter') enviar(); };
+$('statusConfig').onchange = e => {
+  meuStatus = e.target.value.trim().slice(0,30); e.target.value = meuStatus;
+  if(pararLigacao) marcarOnline();
+};
+$('mensagens').addEventListener('click', e => {
+  const msg = e.target.closest('.msg');
+  if(!msg || abaAtual === 'pessoas' || abaAtual === 'amigos') return;
+  reagirAlvo = msg.dataset.id;
+  $('barraReacao').classList.add('aberta');
+});
 </script>
 </body>
 </html>
