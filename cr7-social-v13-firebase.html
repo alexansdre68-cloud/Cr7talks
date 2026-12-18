@@ -155,6 +155,13 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
 @media(prefers-reduced-motion:reduce){#login::before,#login::after,#login>*,.logo-flutua,#uiTituloApp,#login .principal,.coracao{animation:none!important}}
 #login{padding-top:calc(150px + env(safe-area-inset-top,0px))}
 #galaxia{position:absolute!important;top:0;left:0;width:100%;height:200px;z-index:0;animation:none!important;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#galaxia{height:230px}#login{padding-top:calc(165px + env(safe-area-inset-top,0px))}
+@media (min-width:700px){
+  .card{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+  header,nav,#mensagens,#inputArea,#respostaBar{padding-left:max(14px,calc((100% - 1000px)/2))!important;padding-right:max(14px,calc((100% - 1000px)/2))!important}
+  #login>:not(#galaxia),#telaFoto>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+  #galaxia{height:360px}#login{padding-top:calc(270px + env(safe-area-inset-top,0px))}
+}
 </style>
 </head>
 <body data-theme="verde">
@@ -1197,45 +1204,62 @@ document.addEventListener('visibilitychange', () => {
 <script>
 (function(){
   const cv = document.getElementById('galaxia'); if(!cv) return;
-  const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, cometa = null;
-  const rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now();
-  const estrelas = Array.from({length:110}, () => ({x:Math.random(), y:Math.random(), r:rnd(.4,1.5), f:rnd(0,6.3), v:rnd(.6,2.2)}));
-  const gal = Array.from({length:240}, (_,i) => { const r = Math.sqrt(Math.random())*62+3; return {r, a:(i%2)*Math.PI + r*.11 + rnd(-.35,.35), s:rnd(.5,1.3)}; });
-  const disco = Array.from({length:170}, () => ({r:rnd(1.5,3.6), a:rnd(0,6.3), s:rnd(.5,1.2)}));
-  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  const cx = cv.getContext('2d'), rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now(), TAU = 6.2832;
+  let W = 0, H = 0, dpr = 1, S = 1, px = 0, py = 0, tpx = 0, tpy = 0, cometas = [];
+  const estrelas = Array.from({length:200}, () => { const z = Math.random(); return {x:Math.random(), y:Math.random(), z, r:.3+z*1.2, f:rnd(0,TAU), v:rnd(.6,2.4), q:Math.random() < .1, m:Math.random()}; });
+  const braços = n => Array.from({length:n}, (_,i) => { const r = Math.sqrt(Math.random())*66+3; return {r, a:(i%3)*2.094 + r*.1 + rnd(-.3,.3), s:rnd(.5,1.4)}; });
+  const galA = braços(380), galB = braços(130);
+  const disco = Array.from({length:380}, () => ({r:rnd(1.45,3.8), a:rnd(0,TAU), s:rnd(.5,1.2)}));
+  const nebs = [{x:.12,y:.3,r:.55,k:0,v:.05}, {x:.6,y:.7,r:.6,k:1,v:.04}, {x:.92,y:.22,r:.45,k:2,v:.06}];
+  addEventListener('pointermove', e => { tpx = e.clientX/innerWidth - .5; tpy = e.clientY/innerHeight - .5; }, {passive:true});
+  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; S = Math.max(.9, Math.min(W/400, 2.4)); cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
   function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
   const mix = (a,b,k) => a.map((v,i) => Math.round(v + (b[i]-v)*k)), rgba = (c,al) => 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')', B = [255,255,255];
-  function giro(cxp, cyp, dx, dy, ang){ const c = Math.cos(ang), s = Math.sin(ang); return [cxp + dx*c - dy*s, cyp + dx*s + dy*c]; }
+  const giro = (x0,y0,dx,dy,ang) => { const c = Math.cos(ang), s = Math.sin(ang); return [x0 + dx*c - dy*s, y0 + dx*s + dy*c]; };
+  function brilho(x,y,r,c,al){ const g = cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,rgba(c,al)); g.addColorStop(1,rgba(c,0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x,y,r,0,TAU); cx.fill(); }
+  function galaxia(lista, x0, y0, esc, tilt, c1, c2, t, sentido){
+    cx.globalCompositeOperation = 'lighter'; brilho(x0, y0, 38*esc, mix(c1,B,.6), .75); brilho(x0, y0, 80*esc, c2, .22);
+    lista.forEach(p => { const a = p.a + sentido*t*.12*(1.2 - p.r/80), [x,y] = giro(x0, y0, Math.cos(a)*p.r*esc, Math.sin(a)*p.r*esc*.42, tilt);
+      cx.fillStyle = rgba(mix(c1,B,Math.max(0,1-p.r/62)), .75); cx.beginPath(); cx.arc(x,y,p.s*Math.max(.7,esc),0,TAU); cx.fill(); });
+    cx.globalCompositeOperation = 'source-over';
+  }
   function quadro(now){
     const t = (now - t0)/1000, cs = getComputedStyle(document.body);
-    const c1 = cor(cs.getPropertyValue('--cor1')), c2 = cor(cs.getPropertyValue('--cor2')), noite = mix(c2,[0,0,0],.82);
-    const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0, rgba(mix(noite,[0,0,0],.45),1)); g.addColorStop(1, rgba(noite,1));
-    cx.fillStyle = g; cx.fillRect(0,0,W,H);
-    estrelas.forEach(s => { cx.fillStyle = rgba(mix(B,c1,.25), .35 + .65*Math.abs(Math.sin(t*s.v + s.f))); cx.beginPath(); cx.arc(s.x*W, s.y*H, s.r, 0, 6.3); cx.fill(); });
-    const gx = W*.24, gy = H*.55;
-    let gl = cx.createRadialGradient(gx,gy,0,gx,gy,34); gl.addColorStop(0, rgba(mix(c1,B,.7),.9)); gl.addColorStop(1, rgba(c1,0));
-    cx.fillStyle = gl; cx.beginPath(); cx.arc(gx,gy,34,0,6.3); cx.fill();
-    gal.forEach(p => { const a = p.a + t*.12*(1.2 - p.r/80), [x,y] = giro(gx, gy, Math.cos(a)*p.r, Math.sin(a)*p.r*.42, -.35);
-      cx.fillStyle = rgba(mix(c1,B,Math.max(0,1-p.r/60)), .8); cx.beginPath(); cx.arc(x,y,p.s,0,6.3); cx.fill(); });
-    const bx = W*.74, by = H*.5, R = 15;
-    gl = cx.createRadialGradient(bx,by,R,bx,by,R*5); gl.addColorStop(0, rgba(c1,.35)); gl.addColorStop(1, rgba(c1,0));
-    cx.fillStyle = gl; cx.beginPath(); cx.arc(bx,by,R*5,0,6.3); cx.fill();
-    const pintar = frente => disco.forEach(p => { const a = p.a + t*p.s*1.6/Math.pow(p.r,1.5)*3; if((Math.sin(a) >= 0) !== frente) return;
-      const [x,y] = giro(bx, by, Math.cos(a)*p.r*R, Math.sin(a)*p.r*R*.28, -.25);
-      cx.fillStyle = rgba(mix(B,c1,Math.min(1,(p.r-1.5)/2)), frente ? .95 : .6); cx.beginPath(); cx.arc(x,y,1.2,0,6.3); cx.fill(); });
+    const c1 = cor(cs.getPropertyValue('--cor1')), c2 = cor(cs.getPropertyValue('--cor2')), acc = [c1[2],c1[0],c1[1]], noite = mix(c2,[0,0,0],.82);
+    px += (tpx - px)*.05; py += (tpy - py)*.05;
+    const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0, rgba(mix(noite,[0,0,0],.5),1)); g.addColorStop(1, rgba(noite,1)); cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    const bx = W*.76 + px*-10, by = H*.5 + py*-6, R = 15*S;
+    cx.globalCompositeOperation = 'lighter';
+    nebs.forEach(n => brilho(W*n.x + Math.sin(t*n.v*2+n.k)*30 + px*-18, H*n.y + Math.cos(t*n.v*2+n.k)*14, W*n.r*.55, n.k === 1 ? acc : n.k === 2 ? mix(c2,B,.45) : c1, .17));
+    cx.globalCompositeOperation = 'source-over';
+    estrelas.forEach(s => {
+      let x = s.x*W + px*s.z*-22, y = s.y*H + py*s.z*-12; const dx = x-bx, dy = y-by, d = Math.hypot(dx,dy);
+      if(d < R*6 && d > R*1.2){ const k = R*R*3.5/d/d; x += dx*k; y += dy*k; } else if(d <= R*1.2) return;
+      const al = .3 + .7*Math.abs(Math.sin(t*s.v + s.f)), tom = s.m < .18 ? acc : s.m < .4 ? c1 : B;
+      cx.fillStyle = rgba(mix(B,tom,.45), al); cx.beginPath(); cx.arc(x,y,s.r*Math.max(1,S*.7),0,TAU); cx.fill();
+      if(s.q){ const l = (3 + 4*Math.abs(Math.sin(t*s.v + s.f)))*S; cx.strokeStyle = rgba(mix(B,tom,.3), al*.7); cx.lineWidth = .8; cx.beginPath(); cx.moveTo(x-l,y); cx.lineTo(x+l,y); cx.moveTo(x,y-l); cx.lineTo(x,y+l); cx.stroke(); }
+    });
+    galaxia(galB, W*.5 + px*-14, H*.2, .4*S, .5, mix(c1,acc,.5), c2, t, -1);
+    galaxia(galA, W*.22 + px*-8, H*.58 + py*-4, S, -.35, c1, c2, t, 1);
+    cx.globalCompositeOperation = 'lighter'; brilho(bx,by,R*6,c1,.32);
+    const jt = .16 + .06*Math.sin(t*3);
+    [-1,1].forEach(d => { const j = cx.createLinearGradient(bx,by,bx,by + d*R*6); j.addColorStop(0,rgba(acc,jt*2)); j.addColorStop(1,rgba(acc,0)); cx.fillStyle = j; cx.fillRect(bx - R*.12, d>0 ? by : by - R*6, R*.24, R*6); });
+    cx.globalCompositeOperation = 'source-over';
+    const pintar = frente => disco.forEach(p => { const a = p.a + t*p.s*4.8/Math.pow(p.r,1.5); if((Math.sin(a) >= 0) !== frente) return;
+      const [x,y] = giro(bx, by, Math.cos(a)*p.r*R, Math.sin(a)*p.r*R*.28, -.25), dop = .55 + .45*(-Math.cos(a));
+      cx.fillStyle = rgba(mix(B,c1,Math.min(1,(p.r-1.4)/2.2)), (frente ? .95 : .6)*dop); cx.beginPath(); cx.arc(x,y,1.1*Math.max(1,S*.7),0,TAU); cx.fill(); });
     pintar(false);
-    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(bx,by,R,0,6.3); cx.fill();
-    cx.strokeStyle = rgba(mix(B,c1,.3),.85); cx.lineWidth = 1.4; cx.beginPath(); cx.arc(bx,by,R+1,0,6.3); cx.stroke();
+    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(bx,by,R,0,TAU); cx.fill();
+    cx.strokeStyle = rgba(mix(B,c1,.25),.9); cx.lineWidth = 1.5*Math.max(1,S*.6); cx.beginPath(); cx.arc(bx,by,R+1,0,TAU); cx.stroke();
     cx.strokeStyle = rgba(c1,.55); cx.lineWidth = 1; cx.beginPath(); cx.ellipse(bx,by-R*.15,R*2,R*.8,-.25,Math.PI*1.05,Math.PI*1.95); cx.stroke();
     pintar(true);
-    if(!cometa && Math.random() < .004) cometa = {x:rnd(.05,.6)*W, y:rnd(0,.3)*H, vx:rnd(230,330), vy:rnd(70,120), v:0};
-    if(cometa){ cometa.x += cometa.vx/60; cometa.y += cometa.vy/60; cometa.v += 1/60;
-      const l = cx.createLinearGradient(cometa.x,cometa.y,cometa.x-cometa.vx*.14,cometa.y-cometa.vy*.14); l.addColorStop(0,'rgba(255,255,255,.9)'); l.addColorStop(1,'rgba(255,255,255,0)');
-      cx.strokeStyle = l; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(cometa.x,cometa.y); cx.lineTo(cometa.x-cometa.vx*.14,cometa.y-cometa.vy*.14); cx.stroke(); if(cometa.v > .9) cometa = null; }
+    if(cometas.length < 2 && Math.random() < .006) cometas.push({x:rnd(.05,.7)*W, y:rnd(0,.35)*H, vx:rnd(230,340)*S*.8, vy:rnd(70,130)*S*.8, v:0});
+    cometas = cometas.filter(c => { c.x += c.vx/60; c.y += c.vy/60; c.v += 1/60; const lx = c.x - c.vx*.14, ly = c.y - c.vy*.14, l = cx.createLinearGradient(c.x,c.y,lx,ly);
+      l.addColorStop(0,'rgba(255,255,255,.95)'); l.addColorStop(1,'rgba(255,255,255,0)'); cx.strokeStyle = l; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(c.x,c.y); cx.lineTo(lx,ly); cx.stroke(); return c.v < 1; });
   }
   function ciclo(now){
     if(!document.getElementById('login').offsetParent){ setTimeout(() => requestAnimationFrame(ciclo), 600); return; }
-    if(cv.width !== Math.round(cv.clientWidth*dpr)) ajustar();
+    if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
     quadro(now); requestAnimationFrame(ciclo);
   }
   ajustar(); addEventListener('resize', ajustar);
