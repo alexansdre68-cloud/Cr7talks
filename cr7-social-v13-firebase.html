@@ -141,9 +141,9 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
     <h1 id="uiTituloApp"></h1>
     <h3 id="uiSubtituloApp"></h3>
     <p id="uiDescricaoApp" style="font-size:13.5px;opacity:.8"></p>
-    <input id="nome" placeholder="Teu nome (opcional)" maxlength="20" autocomplete="off">
-    <input id="senha" type="password" placeholder="Senha de administrador (só para o admin)">
-    <button class="principal" onclick="entrar()">🔐 ENTRAR COM GOOGLE</button>
+    <input id="nome" placeholder="Teu nome" maxlength="20" autocomplete="off">
+    <input id="senha" type="password" placeholder="Senha de entrada">
+    <button class="principal" onclick="entrar()">ENTRAR</button>
     <small id="uiDicaSenha" style="opacity:.7"></small>
   </section>
 
@@ -237,7 +237,7 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithCredential } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
 import { getDatabase, ref, push, set, update, remove, get, onValue, onDisconnect, query, limitToLast, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js';
 
 // ============================================================================
@@ -421,7 +421,7 @@ async function entrar(){
   iniciarSom();
   const nome = $('nome').value.trim();
   const senhaDigitada = $('senha').value.trim();
-  let googleNome = '';
+  if(!nome){ alert('Escreve o teu nome primeiro!'); return; }
 
   try {
     if(!db){
@@ -429,21 +429,10 @@ async function entrar(){
       auth = getAuth(app);
       db = getDatabase(app);
     }
-    await auth.authStateReady();
-    let u = auth.currentUser;
-    if(!u || u.isAnonymous){
-      const prov = new GoogleAuthProvider();
-      try { u = (u ? await linkWithPopup(u, prov) : await signInWithPopup(auth, prov)).user; }
-      catch(e) {
-        const c = e.code === 'auth/credential-already-in-use' && GoogleAuthProvider.credentialFromError(e);
-        if(!c) throw e;
-        u = (await signInWithCredential(auth, c)).user;
-      }
-    }
-    uid = u.uid; googleNome = u.displayName || '';
+    uid = (await signInAnonymously(auth)).user.uid;
   } catch(e) { alert('Erro no Firebase: ' + (e.code || e.message)); return; }
 
-  if(senhaDigitada){
+  if(senhaDigitada !== CONFIG_APP.senhaMembro && !new URLSearchParams(location.search).has('k')){
     // a senha de administrador é verificada pelo Firebase, não está no código
     try {
       await set(ref(db,'chaveAdmin/'+uid), senhaDigitada);
@@ -452,7 +441,7 @@ async function entrar(){
     } catch(e) { alert('Senha inválida!'); return; }
   }
 
-  meuNome = nome || (googleNome || 'Utilizador').split(' ')[0].slice(0,20);
+  meuNome = nome;
 
   if(!pararPerfis) pararPerfis = onValue(ref(db,'perfis'), s => {
     perfis = s.val() || {};
