@@ -132,7 +132,7 @@ label.secundario{display:inline-block;border-radius:20px;cursor:pointer;font-wei
 select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--texto);border:1px solid var(--borda)}
 .corpo *{font-family:inherit}.msg .f1,.msg .f1 *{font-family:'Playfair Display',serif}.msg .f2,.msg .f2 *{font-family:'Dancing Script',cursive;font-size:1.3em}.msg .f3,.msg .f3 *{font-family:'Bebas Neue',sans-serif;font-size:1.25em}.msg .f4,.msg .f4 *{font-family:monospace}
 .e1{text-shadow:0 0 8px currentColor}.e2{background:linear-gradient(90deg,#9d3f68,#7b5bd6,#b7791f);-webkit-background-clip:text;background-clip:text;color:transparent!important}.e3{text-shadow:2px 2px 0 rgba(0,0,0,.25)}.e4{animation:pulsar 1.6s infinite}
-@keyframes pulsar{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.e4{animation:none}}
+@keyframes pulsar{50%{opacity:.55}}
 
 #login{position:relative;overflow:hidden}
 #login::before,#login::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(55px);opacity:.38;pointer-events:none;animation:flutuar 11s ease-in-out infinite alternate}
@@ -152,7 +152,7 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
 @keyframes brilho{to{background-position:250% 0}}
 @keyframes pulso{70%{box-shadow:0 0 0 14px rgba(176,96,127,0)}100%{box-shadow:0 0 0 0 rgba(176,96,127,0)}}
 @keyframes batida{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
-@media(prefers-reduced-motion:reduce){#login::before,#login::after,#login>*,.logo-flutua,#uiTituloApp,#login .principal,.coracao{animation:none!important}}
+
 #login{padding-top:calc(150px + env(safe-area-inset-top,0px))}
 #galaxia{position:absolute!important;top:0;left:0;width:100%;height:200px;z-index:0;animation:none!important;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 #galaxia{height:230px}#login{padding-top:calc(165px + env(safe-area-inset-top,0px))}
@@ -180,8 +180,27 @@ body[data-theme=gelo] header,body[data-theme=gelo] nav{background:linear-gradien
 .conversa{transition:transform .15s,box-shadow .2s,border-color .2s}.conversa:hover{border-color:var(--cor1);box-shadow:0 0 18px -4px var(--cor1)}.conversa:active{transform:scale(.98)}
 .conversa .emoji{box-shadow:0 0 0 2px var(--cor1),0 0 12px -2px var(--cor1);animation:orbita 3.5s ease-in-out infinite alternate}
 @keyframes orbita{to{box-shadow:0 0 0 2px var(--cor1),0 0 22px 2px var(--cor1)}}
-@media(prefers-reduced-motion:reduce){#luzes,.conversa .emoji{animation:none}}
+
 @media (min-width:700px){#hiper{height:380px}}
+body[data-theme=galaxia]{--cor1:#8b5cf6;--cor2:#1e1b4b;--bolha-eu:#4c1d95;--bolha-outro:#1a1740;--fundo:#0b0a24;--barra:#12103a;--texto:#ede9fe;--subtexto:#a5a0d0;--borda:rgba(255,255,255,.09)}
+body[data-theme=galaxia] header,body[data-theme=galaxia] nav{background:linear-gradient(110deg,#1e1b4b,#4c1d95 50%,#1e3a8a)}
+body[data-theme=buraco]{--cor1:#ff8a1f;--cor2:#0a0a0a;--bolha-eu:#7a3a07;--bolha-outro:#161616;--fundo:#050505;--barra:#0d0d0d;--texto:#f5ede3;--subtexto:#a89885;--borda:rgba(255,255,255,.1)}
+body[data-theme=buraco] header,body[data-theme=buraco] nav{background:linear-gradient(110deg,#000,#1a0f05 50%,#3d1d05)}
+body[data-theme=nebulosa]{--cor1:#ec4899;--cor2:#2e1065;--bolha-eu:#831843;--bolha-outro:#1b1238;--fundo:#0e0826;--barra:#160c36;--texto:#fce7f3;--subtexto:#c4a5d6;--borda:rgba(255,255,255,.09)}
+body[data-theme=nebulosa] header,body[data-theme=nebulosa] nav{background:linear-gradient(110deg,#2e1065,#831843 55%,#0e7490)}
+body[data-theme=warp]{--cor1:#22d3ee;--cor2:#082f49;--bolha-eu:#0e5a78;--bolha-outro:#0b2235;--fundo:#040f1c;--barra:#07182a;--texto:#e0f7ff;--subtexto:#8bb8cc;--borda:rgba(255,255,255,.09)}
+body[data-theme=warp] header,body[data-theme=warp] nav{background:linear-gradient(110deg,#082f49,#0369a1 50%,#0891b2)}
+body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-theme=warp] .principal{color:#1a1204}
+.wall-9{background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/48px 48px,radial-gradient(circle,rgba(160,200,255,.8) 0 1px,transparent 1.8px) 17px 23px/71px 71px,linear-gradient(180deg,#02030a,#0b1030)}
+.wall-10{background:radial-gradient(ellipse at 30% 35%,rgba(139,92,246,.55),transparent 55%),radial-gradient(ellipse at 75% 70%,rgba(56,189,248,.35),transparent 50%),radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/60px 60px,#0b0a24}
+.wall-11{background:radial-gradient(circle at 50% 42%,#000 0 9%,rgba(255,138,31,.9) 10%,rgba(255,138,31,.25) 16%,transparent 34%),radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/52px 52px,#030303}
+.wall-12{background:radial-gradient(ellipse at 20% 20%,rgba(236,72,153,.5),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(34,211,238,.4),transparent 55%),#0e0826}
+.sem-anim *,.sem-anim *::before,.sem-anim *::after{animation:none!important}
+#uiTituloApp{background-image:linear-gradient(90deg,var(--cor1),#fff 45%,var(--cor1) 90%);background-size:250% 100%}
+#galaxia{height:clamp(230px,34vh,520px)}
+#hiper{height:clamp(260px,46vh,900px)}
+#login{justify-content:flex-start;padding-top:calc(clamp(230px,34vh,520px) - 50px + env(safe-area-inset-top,0px))}
+@media (min-width:700px){#galaxia{height:clamp(300px,36vh,560px)}#hiper{height:clamp(300px,46vh,900px)}#login{padding-top:calc(clamp(300px,36vh,560px) - 60px + env(safe-area-inset-top,0px))}}
 </style>
 </head>
 <body data-theme="verde">
@@ -200,6 +219,7 @@ body[data-theme=gelo] header,body[data-theme=gelo] nav{background:linear-gradien
     <small id="uiDicaSenha" style="opacity:.7"></small>
     <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
     <p id="natalContador" style="font-weight:700"></p>
+    <button id="btnAnimLogin" class="secundario" onclick="alternarAnim()" style="font-size:12px;padding:6px 14px;width:auto;margin-left:auto;margin-right:auto">✨ Animações: Ligadas</button>
   </section>
 
   <section id="telaFoto">
@@ -282,11 +302,13 @@ body[data-theme=gelo] header,body[data-theme=gelo] nav{background:linear-gradien
     <p>Tema</p><div id="temas" class="linha"></div>
     <p>Cor personalizada</p>
     <div class="linha"><input type="color" id="corCustom" value="#25d366"></div>
+    <p>🌌 Espaço</p><p class="linha"><button id="btnEspaco" class="secundario">🚀 Ativar modo Galáctico</button></p>
     <p>🎄 Natal</p><div class="linha"><label><input type="checkbox" id="nNeve"> ❄️ Neve</label><label><input type="checkbox" id="nLuzes"> 💡 Luzes</label></div>
     <p class="linha"><button id="btnNatal" class="secundario">🎅 Ativar modo Natal completo</button></p>
     <p>Papel de parede</p><div id="walls" class="linha"></div>
     <p>Tamanho da letra</p><div id="fontes" class="linha"></div>
     <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
+    <p class="linha"><button id="btnAnim" onclick="alternarAnim()">✨ Animações: Ligadas</button></p>
     <p class="linha"><button id="btnNotif" onclick="pedirNotificacao()">🔔 Ativar notificações</button></p>
     <button class="principal" style="margin-top:10px" onclick="fecharConfig()">Fechar</button>
     <p class="linha"><button style="background:rgba(239,68,68,.12);color:#ef4444" onclick="sair()">Sair da conta</button></p>
@@ -371,10 +393,11 @@ function sincronizarPrefs(){
   clearTimeout(tPrefs);
   tPrefs = setTimeout(() => {
     const o = {};
-    ['tema','cor','wall','fs','som','estilo','natal'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
+    ['tema','cor','wall','fs','som','estilo','natal','anim'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
     update(ref(db,'perfis/'+uid), {uid, nome: meuNome, prefs: JSON.stringify(o)}).catch(() => {});
   }, 600);
 }
+window._salvarPref = (k,v) => salvarPref(k,v);
 function aplicarTextosMarca(){
   document.title = CONFIG_APP.nomeApp;
   $('uiTituloApp').textContent = CONFIG_APP.nomeApp;
@@ -693,7 +716,7 @@ function removerMembroFamilia(idMem, nomeMem){
 }
 
 function montarDefinicoes(){
-  const cores = {natal:'#c62828',noel:'#f5c542',gelo:'#38bdf8',quartzo:'#b0607f',verde:'#25D366',dark:'#111b21',roxo:'#a855f7',azul:'#0ea5e9',cr7:'#ef4444',rosa:'#ec4899'};
+  const cores = {galaxia:'linear-gradient(135deg,#1e1b4b,#8b5cf6)',buraco:'radial-gradient(circle,#000 35%,#ff8a1f)',nebulosa:'linear-gradient(135deg,#831843,#ec4899,#22d3ee)',warp:'linear-gradient(135deg,#082f49,#22d3ee)',natal:'#c62828',noel:'#f5c542',gelo:'#38bdf8',quartzo:'#b0607f',verde:'#25D366',dark:'#111b21',roxo:'#a855f7',azul:'#0ea5e9',cr7:'#ef4444',rosa:'#ec4899'};
   const botoesTema = {};
   Object.keys(cores).forEach(t => {
     const b = botao($('temas'), '', 'tema-btn', () => {
@@ -703,7 +726,7 @@ function montarDefinicoes(){
     b.style.background = cores[t]; b.title = t; botoesTema[t] = b;
   });
   $('corCustom').oninput = e => aplicarCorCustom(e.target.value);
-  [1,2,3,4,5,6,7,8].forEach(n => {
+  [1,2,3,4,5,6,7,8,9,10,11,12].forEach(n => {
     const b = botao($('walls'), '', 'wall wall-'+n, () => { $('mensagens').className = 'wall-'+n; escolher($('walls'), b); salvarPref('wall', n); });
   });
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
@@ -721,10 +744,12 @@ function montarDefinicoes(){
   $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
   try { const e = JSON.parse(lerPref('estilo','') || '{}'); $('eF').value = e.f || 0; $('eE').value = e.e || 0; $('eU').checked = !!e.u; if(e.c) $('eC').value = e.c; } catch(x) {}
   try { const n = JSON.parse(lerPref('natal','') || '{}'); $('nNeve').checked = !!n.n; $('nLuzes').checked = !!n.l; if(window.natalEfeitos) window.natalEfeitos(n.n, n.l); } catch(x) {}
+  if(window.animAplicar) window.animAplicar();
   };
   aplicarPrefsSalvas(); reaplicarPrefs = aplicarPrefsSalvas;
   const salvaNatal = () => { salvarPref('natal', JSON.stringify({n:$('nNeve').checked, l:$('nLuzes').checked})); window.natalEfeitos($('nNeve').checked, $('nLuzes').checked); };
   ['nNeve','nLuzes'].forEach(i => $(i).addEventListener('change', salvaNatal));
+  $('btnEspaco').onclick = () => { botoesTema.galaxia.click(); $('walls').children[9].click(); toast('🌌 Modo Galáctico ativado'); };
   $('btnNatal').onclick = () => { botoesTema.natal.click(); $('walls').children[5].click(); $('nNeve').checked = $('nLuzes').checked = true; salvaNatal(); toast('🎅 Feliz Natal!'); };
   ['eF','eE','eU','eC'].forEach(i => ['change','input'].forEach(ev => $(i).addEventListener(ev, () =>
     salvarPref('estilo', JSON.stringify({f:$('eF').value, e:$('eE').value, u:$('eU').checked, c:$('eC').value})))));
@@ -1235,6 +1260,7 @@ document.addEventListener('visibilitychange', () => {
 <script>
 (function(){
   const cv = document.getElementById('galaxia'); if(!cv) return;
+  const semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
   const cx = cv.getContext('2d'), rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now(), TAU = 6.2832;
   let W = 0, H = 0, dpr = 1, S = 1, px = 0, py = 0, tpx = 0, tpy = 0, cometas = [];
   const estrelas = Array.from({length:200}, () => { const z = Math.random(); return {x:Math.random(), y:Math.random(), z, r:.3+z*1.2, f:rnd(0,TAU), v:rnd(.6,2.4), q:Math.random() < .1, m:Math.random()}; });
@@ -1291,16 +1317,17 @@ document.addEventListener('visibilitychange', () => {
   function ciclo(now){
     if(!document.getElementById('login').offsetParent){ setTimeout(() => requestAnimationFrame(ciclo), 600); return; }
     if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
+    if(semAnim()){ quadro(t0 + 4000); setTimeout(() => requestAnimationFrame(ciclo), 700); return; }
     quadro(now); requestAnimationFrame(ciclo);
   }
   ajustar(); addEventListener('resize', ajustar);
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) quadro(performance.now()); else requestAnimationFrame(ciclo);
+  requestAnimationFrame(ciclo);
 })();
 </script>
 <script>
 (function(){
-  const $ = id => document.getElementById(id), TAU = 6.2832, reduz = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let cc = [176,96,127], ca = [96,127,176], t1 = -1e9, tw = null, neveOn = false;
+  const $ = id => document.getElementById(id), TAU = 6.2832, semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
+  let cc = [176,96,127], ca = [96,127,176], t1 = -1e9, tw = null, neveOn = false, neveWanted = false;
   function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
   function tema(now){ if(now - t1 < 400) return; t1 = now; cc = cor(getComputedStyle(document.body).getPropertyValue('--cor1')); ca = [cc[2],cc[0],cc[1]]; }
   function Warp(cv, n, oy){
@@ -1325,9 +1352,9 @@ document.addEventListener('visibilitychange', () => {
       }
     };
   }
-  const hiper = Warp($('hiper'), 170, .12), cos = Warp($('cosmos'), 90, .5); cos.alvo = .3;
+  const hiper = Warp($('hiper'), 170, .12), cos = Warp($('cosmos'), 90, .5); cos.alvo = .3; hiper.alvo = 1.6;
   const nebulosa = (cx,W,H) => [[.1,.15,cc],[.9,.85,ca]].forEach(([x,y,c]) => { const g = cx.createRadialGradient(W*x,H*y,0,W*x,H*y,Math.max(W,H)*.5); g.addColorStop(0,'rgba('+c+',.16)'); g.addColorStop(1,'rgba('+c+',0)'); cx.fillStyle = g; cx.fillRect(0,0,W,H); });
-  setInterval(() => { hiper.alvo = 5; setTimeout(() => hiper.alvo = 1, 1500); }, 9000);
+  setInterval(() => { hiper.alvo = 6; setTimeout(() => hiper.alvo = 1.6, 1500); }, 9000);
   window.cosmosTab = aba => {
     const on = ['conversas','amigosGrupo','familia','grupo'].includes(aba), cv = $('cosmos');
     cv.style.display = on ? 'block' : 'none'; cv.style.opacity = aba === 'conversas' ? .55 : .3;
@@ -1340,15 +1367,21 @@ document.addEventListener('visibilitychange', () => {
     nx.clearRect(0,0,nW,nH); nx.fillStyle = 'rgba(255,255,255,.88)';
     flocos.forEach(f => { f.y += f.v*dt; if(f.y > 1.02){ f.y = -.02; f.x = Math.random(); } nx.beginPath(); nx.arc((f.x + Math.sin(t*f.w + f.s)*.012)*nW, f.y*nH, f.r, 0, TAU); nx.fill(); });
   }
-  window.natalEfeitos = (neve, luzes) => { neveOn = !!neve && !reduz; nv.style.display = neveOn ? 'block' : 'none'; $('luzes').style.display = luzes ? 'block' : 'none'; };
+  window.natalEfeitos = (neve, luzes) => { neveWanted = !!neve; $('luzes').style.display = luzes ? 'block' : 'none'; };
+  function rotulos(){ const s = semAnim(); document.body.classList.toggle('sem-anim', s); ['btnAnim','btnAnimLogin'].forEach(i => { const b = $(i); if(b) b.textContent = s ? '✨ Animações: Desligadas' : '✨ Animações: Ligadas'; }); }
+  window.animAplicar = rotulos;
+  window.alternarAnim = () => { const v = semAnim() ? '1' : '0'; try { localStorage.setItem('chat_tpl_v2_anim', v); } catch(e) {} if(window._salvarPref) window._salvarPref('anim', v); rotulos(); };
+  rotulos();
   const hoje = new Date(), d = Math.round((new Date(hoje.getFullYear(),11,25) - new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/864e5);
   if(hoje.getMonth() === 11 && d >= 0) $('natalContador').textContent = d === 0 ? '🎅 Feliz Natal! 🎄' : '🎄 Faltam ' + d + ' dia' + (d === 1 ? '' : 's') + ' para o Natal!';
   let ult = performance.now();
   function ciclo(now){
     const dt = Math.min(.05, (now - ult)/1000); ult = now; tema(now);
     const login = $('login').offsetParent, chat = $('cosmos').style.display === 'block' && $('chat').offsetParent;
-    if(login && !reduz) hiper.draw(dt);
-    if(chat && !reduz) cos.draw(dt, nebulosa);
+    const animar = !semAnim(), nOn = neveWanted && animar;
+    if(nOn !== neveOn){ neveOn = nOn; nv.style.display = nOn ? 'block' : 'none'; }
+    if(login && animar) hiper.draw(dt);
+    if(chat && animar) cos.draw(dt, nebulosa);
     if(neveOn) neveQuadro(dt, now/1000);
     if(login || chat || neveOn) requestAnimationFrame(ciclo); else setTimeout(() => requestAnimationFrame(ciclo), 500);
   }
