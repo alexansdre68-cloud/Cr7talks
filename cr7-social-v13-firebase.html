@@ -133,19 +133,44 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
 .corpo *{font-family:inherit}.msg .f1,.msg .f1 *{font-family:'Playfair Display',serif}.msg .f2,.msg .f2 *{font-family:'Dancing Script',cursive;font-size:1.3em}.msg .f3,.msg .f3 *{font-family:'Bebas Neue',sans-serif;font-size:1.25em}.msg .f4,.msg .f4 *{font-family:monospace}
 .e1{text-shadow:0 0 8px currentColor}.e2{background:linear-gradient(90deg,#9d3f68,#7b5bd6,#b7791f);-webkit-background-clip:text;background-clip:text;color:transparent!important}.e3{text-shadow:2px 2px 0 rgba(0,0,0,.25)}.e4{animation:pulsar 1.6s infinite}
 @keyframes pulsar{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.e4{animation:none}}
+
+#login{position:relative;overflow:hidden}
+#login::before,#login::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(55px);opacity:.38;pointer-events:none;animation:flutuar 11s ease-in-out infinite alternate}
+#login::before{background:#d98aa6;top:-70px;left:-80px}#login::after{background:#8d6ad0;bottom:-90px;right:-80px;animation-delay:-5s}
+#login>*{position:relative;z-index:1;animation:subir .7s cubic-bezier(.2,.8,.2,1) both}
+#login>:nth-child(2){animation-delay:.08s}#login>:nth-child(3){animation-delay:.16s}#login>:nth-child(4){animation-delay:.24s}#login>:nth-child(5){animation-delay:.32s}#login>:nth-child(6){animation-delay:.4s}#login>:nth-child(n+7){animation-delay:.5s}
+.logo-flutua{font-size:46px;animation:subir .7s both,balancar 3.2s ease-in-out .7s infinite}
+#uiTituloApp{background:linear-gradient(90deg,#6e3f55,#c0698d,#7b5bd6,#6e3f55);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:subir .7s both,brilho 6s linear infinite}
+#login .principal{box-shadow:0 0 0 0 rgba(176,96,127,.55);animation:subir .7s .4s both,pulso 2.4s ease-out 1.2s infinite;transition:transform .15s}
+#login .principal:active{transform:scale(.96)}
+#login input{transition:box-shadow .2s,transform .2s}#login input:focus{transform:translateY(-2px);box-shadow:0 6px 18px rgba(176,96,127,.28);outline:none}
+.aviso-login{font-size:12.5px;line-height:1.4;padding:10px 12px;border-radius:14px;background:rgba(176,96,127,.12);border:1px dashed rgba(176,96,127,.5)}
+.coracao{display:inline-block;animation:batida 1.3s ease-in-out infinite}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes flutuar{to{transform:translate(40px,50px) scale(1.15)}}
+@keyframes balancar{50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes brilho{to{background-position:250% 0}}
+@keyframes pulso{70%{box-shadow:0 0 0 14px rgba(176,96,127,0)}100%{box-shadow:0 0 0 0 rgba(176,96,127,0)}}
+@keyframes batida{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#login::before,#login::after,#login>*,.logo-flutua,#uiTituloApp,#login .principal,.coracao{animation:none!important}}
+#login{padding-top:calc(150px + env(safe-area-inset-top,0px))}
+#galaxia{position:absolute!important;top:0;left:0;width:100%;height:200px;z-index:0;animation:none!important;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 </style>
 </head>
 <body data-theme="verde">
 <main class="card">
   <section id="login">
+    <canvas id="galaxia" aria-hidden="true"></canvas>
+    <div class="logo-flutua">💬</div>
     <h1 id="uiTituloApp"></h1>
     <h3 id="uiSubtituloApp"></h3>
     <p id="uiDescricaoApp" style="font-size:13.5px;opacity:.8"></p>
     <input id="nome" placeholder="Teu nome" maxlength="20" autocomplete="off">
     <input id="senha" type="password" placeholder="Senha de entrada">
     <button class="principal" onclick="entrar()">ENTRAR</button>
+    <div class="aviso-login">🔑 <b>Não sabes a senha?</b> Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.</div>
     <small id="uiDicaSenha" style="opacity:.7"></small>
-    <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com ❤️</p>
+    <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
   </section>
 
   <section id="telaFoto">
@@ -305,9 +330,19 @@ const ehAdmin = id => admins[id] === true;
 const temAcessoFamilia = () => ehAdmin(uid) || membrosFamilia[uid] === true || Boolean(membrosFamilia[uid]);
 const tipo = id => ehAdmin(id) ? '👑 ADMIN' : '👤 MEMBRO';
 const aviso = t => { $('mensagens').innerHTML = '<div class="vazio">'+t+'</div>'; };
-const salvarPref = (k,v) => { try { localStorage.setItem(CONFIG_APP.prefixoStorage+k, v); } catch(e) {} };
+const salvarPref = (k,v) => { try { localStorage.setItem(CONFIG_APP.prefixoStorage+k, v); } catch(e) {} sincronizarPrefs(); };
 const lerPref = (k,d) => { try { const v = localStorage.getItem(CONFIG_APP.prefixoStorage+k); return v===null ? d : v; } catch(e) { return d; } };
 
+let reaplicarPrefs = null, restaurando = false, prefsOk = false, tPrefs = null;
+function sincronizarPrefs(){
+  if(restaurando || !uid || !db) return;
+  clearTimeout(tPrefs);
+  tPrefs = setTimeout(() => {
+    const o = {};
+    ['tema','cor','wall','fs','som','estilo'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
+    update(ref(db,'perfis/'+uid), {uid, nome: meuNome, prefs: JSON.stringify(o)}).catch(() => {});
+  }, 600);
+}
 function aplicarTextosMarca(){
   document.title = CONFIG_APP.nomeApp;
   $('uiTituloApp').textContent = CONFIG_APP.nomeApp;
@@ -441,13 +476,16 @@ async function entrar(){
       await set(ref(db,'chaveAdmin/'+uid), senhaDigitada);
       await set(ref(db,'admins/'+uid), true);
       await remove(ref(db,'chaveAdmin/'+uid));
-    } catch(e) { alert('Senha inválida!'); return; }
+    } catch(e) { alert('Senha incorreta.\n\nSe és o Administrador: confirma que o campo segredoAdmin existe na raiz do Firebase e que publicaste as regras v4.'); return; }
   }
 
   meuNome = nome;
 
   if(!pararPerfis) pararPerfis = onValue(ref(db,'perfis'), s => {
     perfis = s.val() || {};
+    if(!prefsOk){ prefsOk = true; const pr = perfis[uid]?.prefs;
+      if(pr){ try { restaurando = true; Object.entries(JSON.parse(pr)).forEach(([k,v]) => { try { localStorage.setItem(CONFIG_APP.prefixoStorage+k, v); } catch(e) {} }); if(reaplicarPrefs) reaplicarPrefs(); } catch(e) {} restaurando = false; }
+      else sincronizarPrefs(); }
     $('meuAvatarTop').innerHTML = abaAtual==='dm' ? avatarHtml(amigo.uid, amigo.avatar) : avatarHtml(uid, meuAvatar);
     if(ultimas) ultimas();
   });
@@ -639,6 +677,7 @@ function montarDefinicoes(){
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
     const b = botao($('fontes'), f[0], 'font-btn', () => { document.documentElement.style.setProperty('--fs', f[1]); escolher($('fontes'), b); salvarPref('fs', f[1]); });
   });
+  const aplicarPrefsSalvas = () => {
   const temaSalvo = lerPref('tema', CONFIG_APP.temaInicial), corSalva = lerPref('cor', CONFIG_APP.corHexInicial);
   if(temaSalvo === 'custom'){ $('corCustom').value = corSalva; aplicarCorCustom(corSalva); }
   else if(botoesTema[temaSalvo]) botoesTema[temaSalvo].click();
@@ -648,6 +687,11 @@ function montarDefinicoes(){
   if(fsSalvo){ const idx = ['13px','15px','19px'].indexOf(fsSalvo); if(idx>=0) $('fontes').children[idx].click(); }
   somLigado = lerPref('som','1') === '1';
   $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
+  try { const e = JSON.parse(lerPref('estilo','') || '{}'); $('eF').value = e.f || 0; $('eE').value = e.e || 0; $('eU').checked = !!e.u; if(e.c) $('eC').value = e.c; } catch(x) {}
+  };
+  aplicarPrefsSalvas(); reaplicarPrefs = aplicarPrefsSalvas;
+  ['eF','eE','eU','eC'].forEach(i => ['change','input'].forEach(ev => $(i).addEventListener(ev, () =>
+    salvarPref('estilo', JSON.stringify({f:$('eF').value, e:$('eE').value, u:$('eU').checked, c:$('eC').value})))));
 }
 function desligar(){
   [parar, pararDigitando, pararVisto].forEach(p => { if(p) p(); });
@@ -987,7 +1031,7 @@ function carregarConversas(){
 }
 function sair(){
   desligar(); fecharBarraReacao(); cancelarModoBarra(); clearTimeout(digitandoTimer);
-  if(pararPerfis) pararPerfis(); pararPerfis = null;
+  if(pararPerfis) pararPerfis(); pararPerfis = null; prefsOk = false;
   [pararLigacao, pararAmigos, pararOnlineGlobal, pararMembrosFam, pararPedidosFam].forEach(p => { if(p) p(); });
   pararLigacao = pararAmigos = pararOnlineGlobal = pararMembrosFam = pararPedidosFam = null;
   const eu = ref(db, 'online/'+uid);
@@ -1150,5 +1194,53 @@ document.addEventListener('visibilitychange', () => {
 });
 </script>
 <div id="modalGrupo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:50"></div>
+<script>
+(function(){
+  const cv = document.getElementById('galaxia'); if(!cv) return;
+  const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, cometa = null;
+  const rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now();
+  const estrelas = Array.from({length:110}, () => ({x:Math.random(), y:Math.random(), r:rnd(.4,1.5), f:rnd(0,6.3), v:rnd(.6,2.2)}));
+  const gal = Array.from({length:240}, (_,i) => { const r = Math.sqrt(Math.random())*62+3; return {r, a:(i%2)*Math.PI + r*.11 + rnd(-.35,.35), s:rnd(.5,1.3)}; });
+  const disco = Array.from({length:170}, () => ({r:rnd(1.5,3.6), a:rnd(0,6.3), s:rnd(.5,1.2)}));
+  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
+  const mix = (a,b,k) => a.map((v,i) => Math.round(v + (b[i]-v)*k)), rgba = (c,al) => 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')', B = [255,255,255];
+  function giro(cxp, cyp, dx, dy, ang){ const c = Math.cos(ang), s = Math.sin(ang); return [cxp + dx*c - dy*s, cyp + dx*s + dy*c]; }
+  function quadro(now){
+    const t = (now - t0)/1000, cs = getComputedStyle(document.body);
+    const c1 = cor(cs.getPropertyValue('--cor1')), c2 = cor(cs.getPropertyValue('--cor2')), noite = mix(c2,[0,0,0],.82);
+    const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0, rgba(mix(noite,[0,0,0],.45),1)); g.addColorStop(1, rgba(noite,1));
+    cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    estrelas.forEach(s => { cx.fillStyle = rgba(mix(B,c1,.25), .35 + .65*Math.abs(Math.sin(t*s.v + s.f))); cx.beginPath(); cx.arc(s.x*W, s.y*H, s.r, 0, 6.3); cx.fill(); });
+    const gx = W*.24, gy = H*.55;
+    let gl = cx.createRadialGradient(gx,gy,0,gx,gy,34); gl.addColorStop(0, rgba(mix(c1,B,.7),.9)); gl.addColorStop(1, rgba(c1,0));
+    cx.fillStyle = gl; cx.beginPath(); cx.arc(gx,gy,34,0,6.3); cx.fill();
+    gal.forEach(p => { const a = p.a + t*.12*(1.2 - p.r/80), [x,y] = giro(gx, gy, Math.cos(a)*p.r, Math.sin(a)*p.r*.42, -.35);
+      cx.fillStyle = rgba(mix(c1,B,Math.max(0,1-p.r/60)), .8); cx.beginPath(); cx.arc(x,y,p.s,0,6.3); cx.fill(); });
+    const bx = W*.74, by = H*.5, R = 15;
+    gl = cx.createRadialGradient(bx,by,R,bx,by,R*5); gl.addColorStop(0, rgba(c1,.35)); gl.addColorStop(1, rgba(c1,0));
+    cx.fillStyle = gl; cx.beginPath(); cx.arc(bx,by,R*5,0,6.3); cx.fill();
+    const pintar = frente => disco.forEach(p => { const a = p.a + t*p.s*1.6/Math.pow(p.r,1.5)*3; if((Math.sin(a) >= 0) !== frente) return;
+      const [x,y] = giro(bx, by, Math.cos(a)*p.r*R, Math.sin(a)*p.r*R*.28, -.25);
+      cx.fillStyle = rgba(mix(B,c1,Math.min(1,(p.r-1.5)/2)), frente ? .95 : .6); cx.beginPath(); cx.arc(x,y,1.2,0,6.3); cx.fill(); });
+    pintar(false);
+    cx.fillStyle = '#000'; cx.beginPath(); cx.arc(bx,by,R,0,6.3); cx.fill();
+    cx.strokeStyle = rgba(mix(B,c1,.3),.85); cx.lineWidth = 1.4; cx.beginPath(); cx.arc(bx,by,R+1,0,6.3); cx.stroke();
+    cx.strokeStyle = rgba(c1,.55); cx.lineWidth = 1; cx.beginPath(); cx.ellipse(bx,by-R*.15,R*2,R*.8,-.25,Math.PI*1.05,Math.PI*1.95); cx.stroke();
+    pintar(true);
+    if(!cometa && Math.random() < .004) cometa = {x:rnd(.05,.6)*W, y:rnd(0,.3)*H, vx:rnd(230,330), vy:rnd(70,120), v:0};
+    if(cometa){ cometa.x += cometa.vx/60; cometa.y += cometa.vy/60; cometa.v += 1/60;
+      const l = cx.createLinearGradient(cometa.x,cometa.y,cometa.x-cometa.vx*.14,cometa.y-cometa.vy*.14); l.addColorStop(0,'rgba(255,255,255,.9)'); l.addColorStop(1,'rgba(255,255,255,0)');
+      cx.strokeStyle = l; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(cometa.x,cometa.y); cx.lineTo(cometa.x-cometa.vx*.14,cometa.y-cometa.vy*.14); cx.stroke(); if(cometa.v > .9) cometa = null; }
+  }
+  function ciclo(now){
+    if(!document.getElementById('login').offsetParent){ setTimeout(() => requestAnimationFrame(ciclo), 600); return; }
+    if(cv.width !== Math.round(cv.clientWidth*dpr)) ajustar();
+    quadro(now); requestAnimationFrame(ciclo);
+  }
+  ajustar(); addEventListener('resize', ajustar);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) quadro(performance.now()); else requestAnimationFrame(ciclo);
+})();
+</script>
 </body>
 </html>
