@@ -162,12 +162,33 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
   #login>:not(#galaxia),#telaFoto>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
   #galaxia{height:360px}#login{padding-top:calc(270px + env(safe-area-inset-top,0px))}
 }
+body[data-theme=natal]{--cor1:#c62828;--cor2:#14532d;--bolha-eu:#ffe0e0;--bolha-outro:#fffdf8;--fundo:#fff6ee;--barra:#fbe9e0;--texto:#2b1a14;--subtexto:#7a5a50}
+body[data-theme=natal] header,body[data-theme=natal] nav{background:linear-gradient(110deg,#0f4c2a,#1b7a43 45%,#a11a1a 56%,#7d1212)}
+body[data-theme=noel]{--cor1:#f5c542;--cor2:#0f3d2a;--bolha-eu:#8e2323;--bolha-outro:#143325;--fundo:#0a1f16;--barra:#0d2a1d;--texto:#f4efe2;--subtexto:#b9c8b8;--borda:rgba(255,255,255,.1)}
+body[data-theme=noel] header,body[data-theme=noel] nav{background:linear-gradient(110deg,#0f3d2a,#14532d 50%,#7a1f1f)}
+body[data-theme=gelo]{--cor1:#38bdf8;--cor2:#0c4a6e;--bolha-eu:#d6f0ff;--bolha-outro:#fff;--fundo:#eef7fd;--barra:#dcecf7;--texto:#0b2a3c;--subtexto:#5b7f94}
+body[data-theme=gelo] header,body[data-theme=gelo] nav{background:linear-gradient(110deg,#0c4a6e,#0284c7 50%,#38bdf8)}
+.wall-5{background:radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 3px) 0 0/70px 70px,radial-gradient(circle at 70% 75%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px) 0 0/45px 45px,linear-gradient(160deg,#cfe6fb,#f3f9ff)}
+.wall-6{background-color:#e6f4ea;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='6' y='38' font-size='26' opacity='.25'%3E🎄%3C/text%3E%3Ctext x='52' y='78' font-size='22' opacity='.25'%3E⭐%3C/text%3E%3Ctext x='56' y='28' font-size='16' opacity='.22'%3E🎁%3C/text%3E%3C/svg%3E")}
+.wall-7{background:radial-gradient(circle at 15% 20%,rgba(255,80,80,.4) 0 14px,transparent 15px) 0 0/260px 260px,radial-gradient(circle at 60% 40%,rgba(255,214,90,.4) 0 18px,transparent 19px) 0 0/260px 260px,radial-gradient(circle at 85% 15%,rgba(90,220,140,.4) 0 12px,transparent 13px) 0 0/260px 260px,radial-gradient(circle at 35% 75%,rgba(120,170,255,.35) 0 16px,transparent 17px) 0 0/260px 260px,linear-gradient(160deg,#0b2a1c,#14402b)}
+.wall-8{background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/55px 55px,radial-gradient(circle,rgba(255,230,150,.9) 0 1.2px,transparent 2px) 20px 28px/83px 83px,linear-gradient(180deg,#0a1230,#1b2a5c 60%,#2b1b4a)}
+#hiper{position:absolute!important;left:0;bottom:0;width:100%;height:300px;z-index:0;animation:none!important;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+#cosmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none;opacity:.5}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
+#luzes{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:none;background:radial-gradient(circle at 50% 14px,#ff4d4d 0 5px,transparent 6px) 0 0/96px 26px,radial-gradient(circle at 50% 14px,#ffd84d 0 5px,transparent 6px) 24px 4px/96px 26px,radial-gradient(circle at 50% 14px,#4dff88 0 5px,transparent 6px) 48px 0/96px 26px,radial-gradient(circle at 50% 14px,#4da6ff 0 5px,transparent 6px) 72px 4px/96px 26px;background-repeat:repeat-x;filter:drop-shadow(0 0 5px rgba(255,255,255,.6));animation:luz 1.4s steps(2) infinite alternate}
+@keyframes luz{from{opacity:1}to{opacity:.5}}
+.conversa{transition:transform .15s,box-shadow .2s,border-color .2s}.conversa:hover{border-color:var(--cor1);box-shadow:0 0 18px -4px var(--cor1)}.conversa:active{transform:scale(.98)}
+.conversa .emoji{box-shadow:0 0 0 2px var(--cor1),0 0 12px -2px var(--cor1);animation:orbita 3.5s ease-in-out infinite alternate}
+@keyframes orbita{to{box-shadow:0 0 0 2px var(--cor1),0 0 22px 2px var(--cor1)}}
+@media(prefers-reduced-motion:reduce){#luzes,.conversa .emoji{animation:none}}
+@media (min-width:700px){#hiper{height:380px}}
 </style>
 </head>
 <body data-theme="verde">
 <main class="card">
   <section id="login">
     <canvas id="galaxia" aria-hidden="true"></canvas>
+    <canvas id="hiper" aria-hidden="true"></canvas>
     <div class="logo-flutua">💬</div>
     <h1 id="uiTituloApp"></h1>
     <h3 id="uiSubtituloApp"></h3>
@@ -178,6 +199,7 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
     <div class="aviso-login">🔑 <b>Não sabes a senha?</b> Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.</div>
     <small id="uiDicaSenha" style="opacity:.7"></small>
     <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
+    <p id="natalContador" style="font-weight:700"></p>
   </section>
 
   <section id="telaFoto">
@@ -190,6 +212,7 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
   </section>
 
   <section id="chat">
+    <canvas id="cosmos" aria-hidden="true"></canvas>
     <header>
       <button id="btnVoltar" onclick="mostrarAba('conversas')" aria-label="Voltar">←</button>
       <div class="avatar-top" id="meuAvatarTop">💬</div>
@@ -259,6 +282,8 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
     <p>Tema</p><div id="temas" class="linha"></div>
     <p>Cor personalizada</p>
     <div class="linha"><input type="color" id="corCustom" value="#25d366"></div>
+    <p>🎄 Natal</p><div class="linha"><label><input type="checkbox" id="nNeve"> ❄️ Neve</label><label><input type="checkbox" id="nLuzes"> 💡 Luzes</label></div>
+    <p class="linha"><button id="btnNatal" class="secundario">🎅 Ativar modo Natal completo</button></p>
     <p>Papel de parede</p><div id="walls" class="linha"></div>
     <p>Tamanho da letra</p><div id="fontes" class="linha"></div>
     <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
@@ -346,7 +371,7 @@ function sincronizarPrefs(){
   clearTimeout(tPrefs);
   tPrefs = setTimeout(() => {
     const o = {};
-    ['tema','cor','wall','fs','som','estilo'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
+    ['tema','cor','wall','fs','som','estilo','natal'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
     update(ref(db,'perfis/'+uid), {uid, nome: meuNome, prefs: JSON.stringify(o)}).catch(() => {});
   }, 600);
 }
@@ -668,7 +693,7 @@ function removerMembroFamilia(idMem, nomeMem){
 }
 
 function montarDefinicoes(){
-  const cores = {quartzo:'#b0607f',verde:'#25D366',dark:'#111b21',roxo:'#a855f7',azul:'#0ea5e9',cr7:'#ef4444',rosa:'#ec4899'};
+  const cores = {natal:'#c62828',noel:'#f5c542',gelo:'#38bdf8',quartzo:'#b0607f',verde:'#25D366',dark:'#111b21',roxo:'#a855f7',azul:'#0ea5e9',cr7:'#ef4444',rosa:'#ec4899'};
   const botoesTema = {};
   Object.keys(cores).forEach(t => {
     const b = botao($('temas'), '', 'tema-btn', () => {
@@ -678,7 +703,7 @@ function montarDefinicoes(){
     b.style.background = cores[t]; b.title = t; botoesTema[t] = b;
   });
   $('corCustom').oninput = e => aplicarCorCustom(e.target.value);
-  [1,2,3,4].forEach(n => {
+  [1,2,3,4,5,6,7,8].forEach(n => {
     const b = botao($('walls'), '', 'wall wall-'+n, () => { $('mensagens').className = 'wall-'+n; escolher($('walls'), b); salvarPref('wall', n); });
   });
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
@@ -695,8 +720,12 @@ function montarDefinicoes(){
   somLigado = lerPref('som','1') === '1';
   $('btnSom').textContent = somLigado ? '🔔 Som: Ligado' : '🔕 Som: Desligado';
   try { const e = JSON.parse(lerPref('estilo','') || '{}'); $('eF').value = e.f || 0; $('eE').value = e.e || 0; $('eU').checked = !!e.u; if(e.c) $('eC').value = e.c; } catch(x) {}
+  try { const n = JSON.parse(lerPref('natal','') || '{}'); $('nNeve').checked = !!n.n; $('nLuzes').checked = !!n.l; if(window.natalEfeitos) window.natalEfeitos(n.n, n.l); } catch(x) {}
   };
   aplicarPrefsSalvas(); reaplicarPrefs = aplicarPrefsSalvas;
+  const salvaNatal = () => { salvarPref('natal', JSON.stringify({n:$('nNeve').checked, l:$('nLuzes').checked})); window.natalEfeitos($('nNeve').checked, $('nLuzes').checked); };
+  ['nNeve','nLuzes'].forEach(i => $(i).addEventListener('change', salvaNatal));
+  $('btnNatal').onclick = () => { botoesTema.natal.click(); $('walls').children[5].click(); $('nNeve').checked = $('nLuzes').checked = true; salvaNatal(); toast('🎅 Feliz Natal!'); };
   ['eF','eE','eU','eC'].forEach(i => ['change','input'].forEach(ev => $(i).addEventListener(ev, () =>
     salvarPref('estilo', JSON.stringify({f:$('eF').value, e:$('eE').value, u:$('eU').checked, c:$('eC').value})))));
 }
@@ -751,6 +780,7 @@ function mostrarAba(aba){
   $('meuAvatarTop').innerHTML = aba === 'dm' ? avatarHtml(amigo.uid, amigo.avatar) : avatarHtml(uid, meuAvatar);
   $('btnVoltar').style.display = (aba==='dm'||aba==='grupo') ? 'inline-block' : 'none';
   $('btnGrupo').style.display = aba==='grupo' ? 'inline-block' : 'none';
+  if(window.cosmosTab) window.cosmosTab(aba);
   textoSubBase = aba === 'dm' ? 'a verificar...' : ((aba==='amigosGrupo'||aba==='familia') ? 'grupo aberto · '+Object.keys(onlineMap).length+' online' : meuNome);
   if(aba === 'grupo') textoSubBase = 'grupo · toca em ⓘ para convidar';
   if(aba === 'familia') textoSubBase = temAcessoFamilia() ? 'grupo privado · '+Object.keys(onlineMap).length+' online' : 'acesso restrito';
@@ -1200,6 +1230,7 @@ document.addEventListener('visibilitychange', () => {
   if(!document.hidden && Object.keys(ultimoRender).length) marcarComoLidas(ultimoRender);
 });
 </script>
+<canvas id="neve" aria-hidden="true"></canvas><div id="luzes"></div>
 <div id="modalGrupo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:50"></div>
 <script>
 (function(){
@@ -1264,6 +1295,64 @@ document.addEventListener('visibilitychange', () => {
   }
   ajustar(); addEventListener('resize', ajustar);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) quadro(performance.now()); else requestAnimationFrame(ciclo);
+})();
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), TAU = 6.2832, reduz = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cc = [176,96,127], ca = [96,127,176], t1 = -1e9, tw = null, neveOn = false;
+  function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
+  function tema(now){ if(now - t1 < 400) return; t1 = now; cc = cor(getComputedStyle(document.body).getPropertyValue('--cor1')); ca = [cc[2],cc[0],cc[1]]; }
+  function Warp(cv, n, oy){
+    const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, boost = 1, alvo = 1;
+    const L = Array.from({length:n}, () => ({a:Math.random()*TAU, d:Math.random(), v:.3+Math.random()*.9, c:Math.random()}));
+    return {
+      set alvo(v){ alvo = v; },
+      draw(dt, fundo){
+        if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)){ dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+        cx.clearRect(0,0,W,H); if(fundo) fundo(cx,W,H);
+        boost += (alvo - boost)*Math.min(1, dt*3);
+        const ox = W/2, y0 = H*oy, mx = Math.hypot(W,H)*.75;
+        cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+        L.forEach(l => {
+          l.d += l.v*dt*(.05 + l.d*1.6)*boost;
+          if(l.d > 1){ l.d = .015 + Math.random()*.05; l.a = Math.random()*TAU; l.v = .3 + Math.random()*.9; }
+          const r1 = l.d*mx, r2 = r1 + 2 + l.d*70*boost*l.v, co = Math.cos(l.a), si = Math.sin(l.a), al = Math.min(1, l.d*2.2)*Math.min(1, .25 + boost*.2);
+          cx.strokeStyle = 'rgba(' + (l.c < .3 ? cc : l.c < .55 ? ca : [255,255,255]) + ',' + al + ')'; cx.lineWidth = .5 + l.d*1.9;
+          cx.beginPath(); cx.moveTo(ox + co*r1, y0 + si*r1); cx.lineTo(ox + co*r2, y0 + si*r2); cx.stroke();
+        });
+        cx.globalCompositeOperation = 'source-over';
+      }
+    };
+  }
+  const hiper = Warp($('hiper'), 170, .12), cos = Warp($('cosmos'), 90, .5); cos.alvo = .3;
+  const nebulosa = (cx,W,H) => [[.1,.15,cc],[.9,.85,ca]].forEach(([x,y,c]) => { const g = cx.createRadialGradient(W*x,H*y,0,W*x,H*y,Math.max(W,H)*.5); g.addColorStop(0,'rgba('+c+',.16)'); g.addColorStop(1,'rgba('+c+',0)'); cx.fillStyle = g; cx.fillRect(0,0,W,H); });
+  setInterval(() => { hiper.alvo = 5; setTimeout(() => hiper.alvo = 1, 1500); }, 9000);
+  window.cosmosTab = aba => {
+    const on = ['conversas','amigosGrupo','familia','grupo'].includes(aba), cv = $('cosmos');
+    cv.style.display = on ? 'block' : 'none'; cv.style.opacity = aba === 'conversas' ? .55 : .3;
+    if(on){ cos.alvo = 7; clearTimeout(tw); tw = setTimeout(() => cos.alvo = .3, 650); }
+  };
+  const nv = $('neve'), nx = nv.getContext('2d'); let nW = 0, nH = 0;
+  const flocos = Array.from({length:90}, () => ({x:Math.random(), y:Math.random(), r:1 + Math.random()*2.6, v:.06 + Math.random()*.14, s:Math.random()*TAU, w:.3 + Math.random()*.8}));
+  function neveQuadro(dt, t){
+    if(nv.width !== nv.clientWidth || nv.height !== nv.clientHeight){ nW = nv.width = nv.clientWidth; nH = nv.height = nv.clientHeight; }
+    nx.clearRect(0,0,nW,nH); nx.fillStyle = 'rgba(255,255,255,.88)';
+    flocos.forEach(f => { f.y += f.v*dt; if(f.y > 1.02){ f.y = -.02; f.x = Math.random(); } nx.beginPath(); nx.arc((f.x + Math.sin(t*f.w + f.s)*.012)*nW, f.y*nH, f.r, 0, TAU); nx.fill(); });
+  }
+  window.natalEfeitos = (neve, luzes) => { neveOn = !!neve && !reduz; nv.style.display = neveOn ? 'block' : 'none'; $('luzes').style.display = luzes ? 'block' : 'none'; };
+  const hoje = new Date(), d = Math.round((new Date(hoje.getFullYear(),11,25) - new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/864e5);
+  if(hoje.getMonth() === 11 && d >= 0) $('natalContador').textContent = d === 0 ? '🎅 Feliz Natal! 🎄' : '🎄 Faltam ' + d + ' dia' + (d === 1 ? '' : 's') + ' para o Natal!';
+  let ult = performance.now();
+  function ciclo(now){
+    const dt = Math.min(.05, (now - ult)/1000); ult = now; tema(now);
+    const login = $('login').offsetParent, chat = $('cosmos').style.display === 'block' && $('chat').offsetParent;
+    if(login && !reduz) hiper.draw(dt);
+    if(chat && !reduz) cos.draw(dt, nebulosa);
+    if(neveOn) neveQuadro(dt, now/1000);
+    if(login || chat || neveOn) requestAnimationFrame(ciclo); else setTimeout(() => requestAnimationFrame(ciclo), 500);
+  }
+  requestAnimationFrame(ciclo);
 })();
 </script>
 </body>
