@@ -275,8 +275,20 @@ body:not(.sem-metal) header::after,body:not(.sem-metal) nav::after{content:"";po
 @media (min-width:900px){
   #chat>#papel.on{display:block;grid-column:2;grid-row:2/4;width:100%;height:100%;z-index:0;pointer-events:none}
   #chat>#mensagens{position:relative;z-index:1}
-  #chat>#mensagens.wall-13,#chat>#mensagens.wall-14{background:transparent}
+  body:not(.classico) #chat>#mensagens.wall-13,body:not(.classico) #chat>#mensagens.wall-14{background:transparent}
 }
+#btnClassico{flex:none;align-self:center;display:block;width:auto!important;margin:6px auto 0!important;white-space:nowrap;font-size:12px;padding:6px 14px}
+body.perf-baixa #login::before,body.perf-baixa #login::after,body.classico #login::before,body.classico #login::after{display:none}
+body.perf-baixa header::after,body.perf-baixa nav::after{animation:none;mix-blend-mode:normal;opacity:.45}
+body.perf-baixa #mensagens.troca{animation:trocaLeve .25s ease}
+@keyframes trocaLeve{from{opacity:0}}
+body.perf-baixa :is(.conversa,.principal,.secundario,nav button,header button,#inputArea button,.mo,.pessoa,.msg){box-shadow:0 3px 8px -4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)!important}
+body.perf-baixa :is(.mold,.conversa .emoji,#luzes){animation:none!important;filter:none!important}
+body.classico *,body.classico *::before,body.classico *::after{animation:none!important;transition:none!important;filter:none!important;mix-blend-mode:normal!important}
+body.classico :is(.conversa,.principal,.secundario,nav button,header button,#inputArea button,.mo,.cq,.pessoa,.msg){background-image:none!important;box-shadow:none!important}
+body.classico :is(header,nav)::after{display:none!important}
+body.classico :is(#hiper,#cosmos,#neve,#papel){display:none!important}
+body.classico #mensagens.wall-13,body.classico #mensagens.wall-14{background:revert-layer}
 </style>
 </head>
 <body data-theme="verde">
@@ -299,6 +311,7 @@ body:not(.sem-metal) header::after,body:not(.sem-metal) nav::after{content:"";po
     <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
     <p id="natalContador" style="font-weight:700"></p>
     <button id="btnAnimLogin" class="secundario" onclick="alternarAnim()" style="font-size:12px;padding:6px 14px;width:auto;margin-left:auto;margin-right:auto">✨ Animações: Ligadas</button>
+    <button id="btnClassico" class="secundario" onclick="alternarClassico()">🪶 Modo clássico: Desligado</button>
   </section>
 
   <section id="telaFoto">
@@ -393,6 +406,7 @@ body:not(.sem-metal) header::after,body:not(.sem-metal) nav::after{content:"";po
     <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
     <p class="linha"><button id="btnAnim" onclick="alternarAnim()">✨ Animações: Ligadas</button></p>
     <p class="linha"><button id="btnMetal" onclick="alternarMetal()">🪞 Metal líquido 3D: Ligado</button></p>
+    <p class="linha"><button id="btnPerf" onclick="ciclarPerf()">⚡ Desempenho: Automático</button></p>
     <p class="linha"><button id="btnNotif" onclick="pedirNotificacao()">🔔 Ativar notificações</button></p>
     <button class="principal" style="margin-top:10px" onclick="fecharConfig()">Fechar</button>
     <p class="linha"><button style="background:rgba(239,68,68,.12);color:#ef4444" onclick="sair()">Sair da conta</button></p>
@@ -477,7 +491,7 @@ function sincronizarPrefs(){
   clearTimeout(tPrefs);
   tPrefs = setTimeout(() => {
     const o = {};
-    ['tema','cor','wall','fs','som','estilo','natal','anim','idioma','metal'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
+    ['tema','cor','wall','fs','som','estilo','natal','anim','idioma','metal','perf'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
     update(ref(db,'perfis/'+uid), {uid, nome: meuNome, prefs: JSON.stringify(o)}).catch(() => {});
   }, 600);
 }
@@ -1440,7 +1454,7 @@ async function infoGrupo(){
     $('gMembros').appendChild(d);
   });
 }
-Object.assign(window, {filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
@@ -1478,6 +1492,51 @@ document.addEventListener('visibilitychange', () => {
 <div id="modalGrupo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:50"></div>
 <script>
 (function(){
+  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id);
+  const get = k => { try { return localStorage.getItem(k); } catch(e) { return null; } }, set = (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} };
+  window.PERF = {nivel:'alta', pref:'auto', fps:60, q:1};
+  window.__calm = () => document.body.classList.contains('classico');
+  window.__lim = a => PERF.q >= 1 ? a : a.slice(0, Math.max(8, Math.floor(a.length*PERF.q)));
+  window.__PD = m => PERF.nivel === 'baixa' ? 1 : m;
+  window.__skip = (o, now) => { if(PERF.fps >= 60) return false; if(now - o.t < 1000/PERF.fps - 3) return true; o.t = now; return false; };
+  function detetar(){
+    const mem = navigator.deviceMemory || 8, cpu = navigator.hardwareConcurrency || 8, movel = matchMedia('(pointer:coarse)').matches;
+    return (movel ? (mem < 8 || cpu < 8) : (mem <= 4 || cpu <= 4)) ? 'baixa' : 'alta';
+  }
+  function calcular(){
+    const pref = get(K+'perf') || 'auto', auto = get(K+'perfauto');
+    const nivel = pref === 'classico' ? 'classico' : pref === 'leve' ? 'baixa' : (auto || detetar());
+    window.PERF = {nivel, pref, fps: nivel === 'alta' ? 60 : 30, q: nivel === 'alta' ? 1 : .3};
+    document.body.classList.toggle('classico', nivel === 'classico'); document.body.classList.toggle('perf-baixa', nivel === 'baixa');
+    const t = {auto:'⚡ Desempenho: Automático', leve:'⚡ Desempenho: Leve', classico:'⚡ Desempenho: Clássico'}[pref];
+    if($('btnPerf')) $('btnPerf').textContent = t;
+    if($('btnClassico')) $('btnClassico').textContent = nivel === 'classico' ? '🪶 Modo clássico: Ligado' : '🪶 Modo clássico: Desligado';
+    ['galaxia','hiper','cosmos','papel'].forEach(i => { if($(i)) $(i).width = 0; });
+    dispatchEvent(new Event('perfmudou'));
+  }
+  function definir(v){ set(K+'perf', v); if(v === 'auto') try { localStorage.removeItem(K+'perfauto'); } catch(e) {} if(window._salvarPref) window._salvarPref('perf', v); calcular(); }
+  window.perfAplicar = calcular;
+  window.alternarClassico = () => definir(PERF.pref === 'classico' ? 'auto' : 'classico');
+  window.ciclarPerf = () => definir({auto:'leve', leve:'classico', classico:'auto'}[PERF.pref] || 'auto');
+  const aviso = t => { if(window.toast) window.toast(t); };
+  let fr = 0, ini = performance.now();
+  function vigiar(now){
+    fr++;
+    if(now - ini >= 3000){
+      const gap = now - ini, fps = fr*1000/gap; fr = 0; ini = now;
+      const ativo = ($('login') && $('login').offsetParent) || ($('papel') && $('papel').classList.contains('on')) || ($('cosmos') && $('cosmos').style.display === 'block');
+      if(gap < 6000 && !document.hidden && ativo && PERF.pref === 'auto' && now > 8000){
+        if(PERF.nivel === 'alta' && fps < 26){ set(K+'perfauto','baixa'); calcular(); aviso('⚡ Modo leve ativado automaticamente'); }
+        else if(PERF.nivel === 'baixa' && fps < 15){ set(K+'perfauto','classico'); calcular(); aviso('🪶 Modo clássico ativado automaticamente'); }
+      }
+    }
+    requestAnimationFrame(vigiar);
+  }
+  calcular(); requestAnimationFrame(vigiar);
+})();
+</script>
+<script>
+(function(){
   const cv = document.getElementById('galaxia'); if(!cv) return;
   const semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
   const cx = cv.getContext('2d'), rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now(), TAU = 6.2832;
@@ -1488,14 +1547,14 @@ document.addEventListener('visibilitychange', () => {
   const disco = Array.from({length:380}, () => ({r:rnd(1.45,3.8), a:rnd(0,TAU), s:rnd(.5,1.2)}));
   const nebs = [{x:.12,y:.3,r:.55,k:0,v:.05}, {x:.6,y:.7,r:.6,k:1,v:.04}, {x:.92,y:.22,r:.45,k:2,v:.06}];
   addEventListener('pointermove', e => { tpx = e.clientX/innerWidth - .5; tpy = e.clientY/innerHeight - .5; }, {passive:true});
-  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; S = Math.max(.9, Math.min(W/400, 2.4)); cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  function ajustar(){ dpr = __PD(2); W = cv.clientWidth; H = cv.clientHeight; S = Math.max(.9, Math.min(W/400, 2.4)); cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
   function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
   const mix = (a,b,k) => a.map((v,i) => Math.round(v + (b[i]-v)*k)), rgba = (c,al) => 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')', B = [255,255,255];
   const giro = (x0,y0,dx,dy,ang) => { const c = Math.cos(ang), s = Math.sin(ang); return [x0 + dx*c - dy*s, y0 + dx*s + dy*c]; };
   function brilho(x,y,r,c,al){ const g = cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,rgba(c,al)); g.addColorStop(1,rgba(c,0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x,y,r,0,TAU); cx.fill(); }
   function galaxia(lista, x0, y0, esc, tilt, c1, c2, t, sentido){
     cx.globalCompositeOperation = 'lighter'; brilho(x0, y0, 38*esc, mix(c1,B,.6), .75); brilho(x0, y0, 80*esc, c2, .22);
-    lista.forEach(p => { const a = p.a + sentido*t*.12*(1.2 - p.r/80), [x,y] = giro(x0, y0, Math.cos(a)*p.r*esc, Math.sin(a)*p.r*esc*.42, tilt);
+    __lim(lista).forEach(p => { const a = p.a + sentido*t*.12*(1.2 - p.r/80), [x,y] = giro(x0, y0, Math.cos(a)*p.r*esc, Math.sin(a)*p.r*esc*.42, tilt);
       cx.fillStyle = rgba(mix(c1,B,Math.max(0,1-p.r/62)), .75); cx.beginPath(); cx.arc(x,y,p.s*Math.max(.7,esc),0,TAU); cx.fill(); });
     cx.globalCompositeOperation = 'source-over';
   }
@@ -1508,7 +1567,7 @@ document.addEventListener('visibilitychange', () => {
     cx.globalCompositeOperation = 'lighter';
     nebs.forEach(n => brilho(W*n.x + Math.sin(t*n.v*2+n.k)*30 + px*-18, H*n.y + Math.cos(t*n.v*2+n.k)*14, W*n.r*.55, n.k === 1 ? acc : n.k === 2 ? mix(c2,B,.45) : c1, .17));
     cx.globalCompositeOperation = 'source-over';
-    estrelas.forEach(s => {
+    __lim(estrelas).forEach(s => {
       let x = s.x*W + px*s.z*-22, y = s.y*H + py*s.z*-12; const dx = x-bx, dy = y-by, d = Math.hypot(dx,dy);
       if(d < R*6 && d > R*1.2){ const k = R*R*3.5/d/d; x += dx*k; y += dy*k; } else if(d <= R*1.2) return;
       const al = .3 + .7*Math.abs(Math.sin(t*s.v + s.f)), tom = s.m < .18 ? acc : s.m < .4 ? c1 : B;
@@ -1521,7 +1580,7 @@ document.addEventListener('visibilitychange', () => {
     const jt = .16 + .06*Math.sin(t*3);
     [-1,1].forEach(d => { const j = cx.createLinearGradient(bx,by,bx,by + d*R*6); j.addColorStop(0,rgba(acc,jt*2)); j.addColorStop(1,rgba(acc,0)); cx.fillStyle = j; cx.fillRect(bx - R*.12, d>0 ? by : by - R*6, R*.24, R*6); });
     cx.globalCompositeOperation = 'source-over';
-    const pintar = frente => disco.forEach(p => { const a = p.a + t*p.s*4.8/Math.pow(p.r,1.5); if((Math.sin(a) >= 0) !== frente) return;
+    const pintar = frente => __lim(disco).forEach(p => { const a = p.a + t*p.s*4.8/Math.pow(p.r,1.5); if((Math.sin(a) >= 0) !== frente) return;
       const [x,y] = giro(bx, by, Math.cos(a)*p.r*R, Math.sin(a)*p.r*R*.28, -.25), dop = .55 + .45*(-Math.cos(a));
       cx.fillStyle = rgba(mix(B,c1,Math.min(1,(p.r-1.4)/2.2)), (frente ? .95 : .6)*dop); cx.beginPath(); cx.arc(x,y,1.1*Math.max(1,S*.7),0,TAU); cx.fill(); });
     pintar(false);
@@ -1533,10 +1592,12 @@ document.addEventListener('visibilitychange', () => {
     cometas = cometas.filter(c => { c.x += c.vx/60; c.y += c.vy/60; c.v += 1/60; const lx = c.x - c.vx*.14, ly = c.y - c.vy*.14, l = cx.createLinearGradient(c.x,c.y,lx,ly);
       l.addColorStop(0,'rgba(255,255,255,.95)'); l.addColorStop(1,'rgba(255,255,255,0)'); cx.strokeStyle = l; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(c.x,c.y); cx.lineTo(lx,ly); cx.stroke(); return c.v < 1; });
   }
+  const __s0 = {t:0};
   function ciclo(now){
+    if(__skip(__s0, now)){ requestAnimationFrame(ciclo); return; }
     if(!document.getElementById('login').offsetParent){ setTimeout(() => requestAnimationFrame(ciclo), 600); return; }
     if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
-    if(semAnim()){ quadro(t0 + 4000); setTimeout(() => requestAnimationFrame(ciclo), 700); return; }
+    if(semAnim() || __calm()){ quadro(t0 + 4000); setTimeout(() => requestAnimationFrame(ciclo), 700); return; }
     quadro(now); requestAnimationFrame(ciclo);
   }
   ajustar(); addEventListener('resize', ajustar);
@@ -1555,12 +1616,12 @@ document.addEventListener('visibilitychange', () => {
     return {
       set alvo(v){ alvo = v; },
       draw(dt, fundo){
-        if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)){ dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+        if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)){ dpr = __PD(2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
         cx.clearRect(0,0,W,H); if(fundo) fundo(cx,W,H);
         boost += (alvo - boost)*Math.min(1, dt*3);
         const ox = W/2, y0 = H*oy, mx = Math.hypot(W,H)*.75;
         cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
-        L.forEach(l => {
+        __lim(L).forEach(l => {
           l.d += l.v*dt*(.05 + l.d*1.6)*boost;
           if(l.d > 1){ l.d = .015 + Math.random()*.05; l.a = Math.random()*TAU; l.v = .3 + Math.random()*.9; }
           const r1 = l.d*mx, r2 = r1 + 2 + l.d*70*boost*l.v, co = Math.cos(l.a), si = Math.sin(l.a), al = Math.min(1, l.d*2.2)*Math.min(1, .25 + boost*.2);
@@ -1584,7 +1645,7 @@ document.addEventListener('visibilitychange', () => {
   function neveQuadro(dt, t){
     if(nv.width !== nv.clientWidth || nv.height !== nv.clientHeight){ nW = nv.width = nv.clientWidth; nH = nv.height = nv.clientHeight; }
     nx.clearRect(0,0,nW,nH); nx.fillStyle = 'rgba(255,255,255,.88)';
-    flocos.forEach(f => { f.y += f.v*dt; if(f.y > 1.02){ f.y = -.02; f.x = Math.random(); } nx.beginPath(); nx.arc((f.x + Math.sin(t*f.w + f.s)*.012)*nW, f.y*nH, f.r, 0, TAU); nx.fill(); });
+    __lim(flocos).forEach(f => { f.y += f.v*dt; if(f.y > 1.02){ f.y = -.02; f.x = Math.random(); } nx.beginPath(); nx.arc((f.x + Math.sin(t*f.w + f.s)*.012)*nW, f.y*nH, f.r, 0, TAU); nx.fill(); });
   }
   window.natalEfeitos = (neve, luzes) => { neveWanted = !!neve; $('luzes').style.display = luzes ? 'block' : 'none'; };
   function rotulos(){ const s = semAnim(); document.body.classList.toggle('sem-anim', s); ['btnAnim','btnAnimLogin'].forEach(i => { const b = $(i); if(b) b.textContent = s ? '✨ Animações: Desligadas' : '✨ Animações: Ligadas'; }); }
@@ -1594,10 +1655,12 @@ document.addEventListener('visibilitychange', () => {
   const hoje = new Date(), d = Math.round((new Date(hoje.getFullYear(),11,25) - new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/864e5);
   if(hoje.getMonth() === 11 && d >= 0) $('natalContador').textContent = d === 0 ? '🎅 Feliz Natal! 🎄' : '🎄 Faltam ' + d + ' dia' + (d === 1 ? '' : 's') + ' para o Natal!';
   let ult = performance.now();
+  const __s1 = {t:0};
   function ciclo(now){
+    if(__skip(__s1, now)){ requestAnimationFrame(ciclo); return; }
     const dt = Math.min(.05, (now - ult)/1000); ult = now; tema(now);
     const login = $('login').offsetParent, chat = $('cosmos').style.display === 'block' && $('chat').offsetParent;
-    const animar = !semAnim(), nOn = neveWanted && animar;
+    const animar = !semAnim() && !__calm(), nOn = neveWanted && animar;
     if(nOn !== neveOn){ neveOn = nOn; nv.style.display = nOn ? 'block' : 'none'; }
     if(login && animar) hiper.draw(dt);
     if(chat && animar) cos.draw(dt, nebulosa);
@@ -1609,7 +1672,7 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 (function(){
-  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
+  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["🪶 Modo clássico: Desligado", "🪶 Classic mode: Off", "🪶 Modo clásico: Desactivado", "🪶 Mode classique : désactivé"], ["🪶 Modo clássico: Ligado", "🪶 Classic mode: On", "🪶 Modo clásico: Activado", "🪶 Mode classique : activé"], ["⚡ Desempenho: Automático", "⚡ Performance: Automatic", "⚡ Rendimiento: Automático", "⚡ Performances : automatique"], ["⚡ Desempenho: Leve", "⚡ Performance: Light", "⚡ Rendimiento: Ligero", "⚡ Performances : léger"], ["⚡ Desempenho: Clássico", "⚡ Performance: Classic", "⚡ Rendimiento: Clásico", "⚡ Performances : classique"], ["⚡ Modo leve ativado automaticamente", "⚡ Light mode turned on automatically", "⚡ Modo ligero activado automáticamente", "⚡ Mode léger activé automatiquement"], ["🪶 Modo clássico ativado automaticamente", "🪶 Classic mode turned on automatically", "🪶 Modo clásico activado automáticamente", "🪶 Mode classique activé automatiquement"],["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
   const MAP = {en:{}, es:{}, fr:{}}; D.forEach(r => { MAP.en[r[0]] = r[1]; MAP.es[r[0]] = r[2]; MAP.fr[r[0]] = r[3]; });
   let L = 'pt'; try { L = localStorage.getItem(K+'idioma') || 'pt'; } catch(e) {} if(!MAP[L]) L = 'pt';
   const rec = new WeakMap(), arec = new WeakMap(), ATTR = ['placeholder','title','aria-label'];
@@ -1650,11 +1713,11 @@ document.addEventListener('visibilitychange', () => {
   window.metalAplicar = ap;
   window.alternarMetal = () => { const v = off() ? '1' : '0'; try { localStorage.setItem(k, v); } catch(e) {} if(window._salvarPref) window._salvarPref('metal', v); ap(); };
   ap();
-  const antiga = window.animAplicar; window.animAplicar = () => { if(antiga) antiga(); ap(); if(window.idiomaAplicar) window.idiomaAplicar(); };
+  const antiga = window.animAplicar; window.animAplicar = () => { if(antiga) antiga(); ap(); if(window.perfAplicar) window.perfAplicar(); if(window.idiomaAplicar) window.idiomaAplicar(); };
   let el = null;
   const semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
   document.addEventListener('pointermove', e => {
-    if(e.pointerType !== 'mouse' || off() || semAnim()) return;
+    if(e.pointerType !== 'mouse' || off() || semAnim() || __calm()) return;
     const alvo = e.target.closest && e.target.closest('.conversa,.mo,.cq,.pessoa,.principal,#btnGoogle');
     if(el && el !== alvo) el.style.transform = '';
     el = alvo; if(!alvo) return;
@@ -1678,7 +1741,7 @@ document.addEventListener('visibilitychange', () => {
     .map(g => ({...g, pts:Array.from({length:260}, (_,i) => { const r = Math.sqrt(Math.random())*70 + 3; return {r, a:(i%2)*Math.PI + r*.11 + rnd(-.3,.3), s:rnd(.5,1.3)}; })}));
   const mix = (a,b,k) => a.map((v,i) => Math.round(v + (b[i]-v)*k)), rgba = (c,al) => 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')', B = [255,255,255], acc = c => [c[2],c[0],c[1]];
   function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
-  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, Math.round(W*dpr)); cv.height = Math.max(1, Math.round(H*dpr)); cx.setTransform(dpr,0,0,dpr,0,0); }
+  function ajustar(){ dpr = __PD(1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, Math.round(W*dpr)); cv.height = Math.max(1, Math.round(H*dpr)); cx.setTransform(dpr,0,0,dpr,0,0); }
   function brilho(x,y,r,c,al){ const g = cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,rgba(c,al)); g.addColorStop(1,rgba(c,0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x,y,r,0,TAU); cx.fill(); }
   function fundo(t){
     const g = cx.createLinearGradient(0,0,W,H); g.addColorStop(0, rgba(mix([2,3,12],c1,.07),1)); g.addColorStop(1, rgba(mix([6,4,20],c1,.12),1)); cx.fillStyle = g; cx.fillRect(0,0,W,H);
@@ -1687,7 +1750,7 @@ document.addEventListener('visibilitychange', () => {
     cx.globalCompositeOperation = 'source-over';
   }
   function estrelas(t, hole){
-    stars.forEach(s => {
+    __lim(stars).forEach(s => {
       let x = ((s.x + t*.002*(.3 + s.z))%1)*W, y = s.y*H;
       if(hole){ const dx = x - hole.x, dy = y - hole.y, d = Math.hypot(dx,dy); if(d < hole.R*1.05) return; if(d < hole.R*5){ const k = hole.R*hole.R*2.2/d/d; x += dx*k; y += dy*k; } }
       cx.fillStyle = 'rgba(255,255,255,' + (.3 + .7*Math.abs(Math.sin(t*s.v + s.f))) + ')'; cx.beginPath(); cx.arc(x,y,.4 + s.z*1.1,0,TAU); cx.fill();
@@ -1696,7 +1759,7 @@ document.addEventListener('visibilitychange', () => {
   function galaxia(g, t){
     const sc = g.sz*Math.min(W,H)/300, x0 = (((g.x + t*g.sp*.4)%1) + 1)%1*W, y0 = g.y*H + Math.sin(t*.1 + g.hue)*H*.02, cs = Math.cos(-.4), sn = Math.sin(-.4);
     cx.globalCompositeOperation = 'lighter'; brilho(x0,y0,40*sc,mix(c1,B,.6),.7); brilho(x0,y0,90*sc,g.hue%2 ? acc(c1) : c1,.18);
-    g.pts.forEach(p => { const a = p.a + t*g.rot*(1.2 - p.r/90), dx = Math.cos(a)*p.r*sc, dy = Math.sin(a)*p.r*sc*.45;
+    __lim(g.pts).forEach(p => { const a = p.a + t*g.rot*(1.2 - p.r/90), dx = Math.cos(a)*p.r*sc, dy = Math.sin(a)*p.r*sc*.45;
       cx.fillStyle = rgba(mix(c1,B,Math.max(0,1 - p.r/65)), .7); cx.beginPath(); cx.arc(x0 + dx*cs - dy*sn, y0 + dx*sn + dy*cs, p.s*Math.max(.7,sc*.8), 0, TAU); cx.fill(); });
     cx.globalCompositeOperation = 'source-over';
   }
@@ -1707,21 +1770,21 @@ document.addEventListener('visibilitychange', () => {
     cx.globalCompositeOperation = 'lighter'; cx.fillStyle = g; cx.beginPath(); cx.arc(0,0,R*5,0,TAU); cx.fill(); cx.restore();
   }
   function particulas(bx,by,R,frente){
-    disk.forEach(p => { if((Math.sin(p.a) >= 0) !== frente) return;
+    __lim(disk).forEach(p => { if((Math.sin(p.a) >= 0) !== frente) return;
       const x = bx + Math.cos(p.a)*p.r*R, y = by + Math.sin(p.a)*p.r*R*.11 + (p.w - .5)*R*.04, dop = .5 + .5*(-Math.cos(p.a));
       cx.fillStyle = rgba(p.r < 1.9 ? [255,245,225] : p.r < 3 ? [255,185,95] : [220,110,45], .35 + .5*dop); cx.fillRect(x,y,1.4,1.4); });
   }
   function gargantua(t, dt){
     const R = Math.min(W*.2, H*.26), bx = W*.62 + Math.sin(t*.07)*W*.015, by = H*.5 + Math.cos(t*.05)*H*.012;
-    disk.forEach(p => p.a += dt*p.s*1.1/Math.pow(p.r,1.5));
+    __lim(disk).forEach(p => p.a += dt*p.s*1.1/Math.pow(p.r,1.5));
     cx.globalCompositeOperation = 'lighter'; brilho(bx,by,R*7,[255,140,50],.22); brilho(bx,by,R*3.2,[255,190,110],.28); cx.globalCompositeOperation = 'source-over';
     galaxia({...gal[2], sz:.45, x:.2, y:.78}, t);
     estrelas(t, {x:bx, y:by, R});
     banda(bx,by,R,true); particulas(bx,by,R,false);
     cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#000'; cx.beginPath(); cx.arc(bx,by,R,0,TAU); cx.fill();
-    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.shadowColor = 'rgba(255,170,70,.95)'; cx.shadowBlur = R*.22;
+    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.shadowColor = 'rgba(255,170,70,.95)'; cx.shadowBlur = PERF.nivel === 'baixa' ? 0 : R*.22;
     cx.strokeStyle = 'rgba(255,236,200,.9)'; cx.lineWidth = Math.max(1.5, R*.022); cx.beginPath(); cx.arc(bx,by,R*1.015,0,TAU); cx.stroke();
-    [[-1,1],[1,.6]].forEach(([d,f]) => { for(let i = 0; i < 6; i++){
+    [[-1,1],[1,.6]].forEach(([d,f]) => { for(let i = 0; i < (PERF.nivel === 'baixa' ? 3 : 6); i++){
       cx.strokeStyle = 'rgba(255,' + (200 - i*18) + ',' + (120 - i*12) + ',' + ((.55 - i*.08)*f) + ')'; cx.lineWidth = R*(.075 - i*.009)*f;
       cx.beginPath(); if(d < 0) cx.arc(bx,by,R*(1.04 + i*.05),Math.PI*1.1,Math.PI*1.9); else cx.arc(bx,by,R*(1.04 + i*.05),Math.PI*.1,Math.PI*.9); cx.stroke(); } });
     cx.restore(); cx.globalCompositeOperation = 'source-over';
@@ -1734,8 +1797,10 @@ document.addEventListener('visibilitychange', () => {
       l.addColorStop(0,'rgba(255,255,255,.95)'); l.addColorStop(1,'rgba(255,255,255,0)'); cx.strokeStyle = l; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(c.x,c.y); cx.lineTo(lx,ly); cx.stroke(); return c.v < 1; });
   }
   function tipo(){ const c = (document.getElementById('mensagens') || {}).className || ''; return /wall-13/.test(c) ? 13 : /wall-14/.test(c) ? 14 : 0; }
+  const __s3 = {t:0};
   function ciclo(now){
-    const ch = document.getElementById('chat'), tp = tipo(), ok = desk() && ch && ch.offsetParent && tp && !document.hidden;
+    if(__skip(__s3, now)){ requestAnimationFrame(ciclo); return; }
+    const ch = document.getElementById('chat'), tp = tipo(), ok = desk() && ch && ch.offsetParent && tp && !document.hidden && !__calm();
     cv.classList.toggle('on', !!ok);
     if(!ok){ setTimeout(() => requestAnimationFrame(ciclo), 400); return; }
     if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
