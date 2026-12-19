@@ -256,6 +256,27 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
   #mensagens,#inputArea,#respostaBar{padding-left:max(18px,calc((100% - 860px)/2))!important;padding-right:max(18px,calc((100% - 860px)/2))!important}
   .conversa.ativa-c{background:var(--barra);border-color:var(--cor1)}
 }
+html{scroll-behavior:smooth}
+.idioma{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:5px 6px;font-size:12px;cursor:pointer;flex:none}
+.idioma option{color:#111;background:#fff}
+#login>.idioma-login{position:absolute!important;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5;width:auto;background:rgba(0,0,0,.35)}
+@keyframes troca{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#mensagens.troca{animation:troca .45s cubic-bezier(.2,.8,.2,1)}
+#chat{animation:aparece .5s ease both}@keyframes aparece{from{opacity:0}}
+body:not(.sem-metal) :is(.conversa,.principal,.secundario,nav button,header button,#inputArea button,.mo,.cq,.pessoa,.msg){background-image:linear-gradient(165deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 34%,rgba(255,255,255,0) 50%,rgba(0,0,0,.2) 100%),radial-gradient(130% 90% at 18% 0%,rgba(255,255,255,.38),transparent 55%);box-shadow:0 8px 18px -8px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .3s}
+body:not(.sem-metal) :is(.conversa,.principal,.secundario,nav button,header button,#inputArea button,.mo,.pessoa):hover{box-shadow:0 14px 26px -10px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(0,0,0,.3)}
+body:not(.sem-metal) :is(.conversa,.principal,.secundario,nav button,header button,#inputArea button):active{transform:translateY(1px) scale(.97)}
+body:not(.sem-metal) header,body:not(.sem-metal) nav{position:relative;isolation:isolate}
+body:not(.sem-metal) header::after,body:not(.sem-metal) nav::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.1) 52%,transparent 66%) 0 0/250% 100%,linear-gradient(180deg,rgba(255,255,255,.4),transparent 48%,rgba(0,0,0,.3));animation:metal 7s linear infinite}
+@keyframes metal{to{background-position:-150% 0,0 0}}
+.wall-13{background:radial-gradient(circle at 62% 50%,#000 0 11%,#fff3d6 12%,#ff9d3c 17%,rgba(160,60,15,.5) 26%,transparent 46%),#03030c}
+.wall-14{background:radial-gradient(ellipse at 25% 30%,rgba(120,150,255,.6),transparent 28%),radial-gradient(ellipse at 78% 70%,rgba(255,120,200,.5),transparent 30%),radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/50px 50px,#05061a}
+#papel{display:none}
+@media (min-width:900px){
+  #chat>#papel.on{display:block;grid-column:2;grid-row:2/4;width:100%;height:100%;z-index:0;pointer-events:none}
+  #chat>#mensagens{position:relative;z-index:1}
+  #chat>#mensagens.wall-13,#chat>#mensagens.wall-14{background:transparent}
+}
 </style>
 </head>
 <body data-theme="verde">
@@ -263,6 +284,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
   <section id="login">
     <canvas id="galaxia" aria-hidden="true"></canvas>
     <canvas id="hiper" aria-hidden="true"></canvas>
+    <select id="selIdiomaLogin" class="idioma idioma-login" onchange="mudarIdioma(this.value)" aria-label="Idioma"><option value="pt">🇵🇹 PT</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option></select>
     <div class="logo-flutua">💬</div>
     <h1 id="uiTituloApp"></h1>
     <h3 id="uiSubtituloApp"></h3>
@@ -301,6 +323,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
       <button class="btn-top" onclick="abrirConfig()" aria-label="Definições">
         ⚙️<span class="badge-top" id="badgeAdmin">0</span>
       </button>
+      <select id="selIdioma" class="idioma" onchange="mudarIdioma(this.value)" aria-label="Idioma"><option value="pt">🇵🇹 PT</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option></select>
       <button id="btnGrupo" onclick="infoGrupo()" aria-label="Info do grupo" style="display:none;background:none;color:#fff;font-size:20px">ⓘ</button>
     </header>
     <nav>
@@ -310,6 +333,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
       <button id="navPessoas" onclick="mostrarAba('pessoas')">👥 Online</button>
       <button id="navAmigos" onclick="mostrarAba('amigos')">❤️ Contatos</button>
     </nav>
+    <canvas id="papel" aria-hidden="true"></canvas>
     <div id="lateral"><input id="buscaLista" type="search" placeholder="🔎 Pesquisar conversas, pessoas, grupos..." autocomplete="off" oninput="filtrarLateral()"><div id="lista"></div></div>
     <div id="mensagens"></div>
     <button id="btnDescer" onclick="irParaFim()" aria-label="Ir para o fim">↓<span id="badgeNovas" style="display:none">0</span></button>
@@ -368,6 +392,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
     <p>Tamanho da letra</p><div id="fontes" class="linha"></div>
     <p class="linha"><button id="btnSom" onclick="alternarSom()">🔔 Som: Ligado</button></p>
     <p class="linha"><button id="btnAnim" onclick="alternarAnim()">✨ Animações: Ligadas</button></p>
+    <p class="linha"><button id="btnMetal" onclick="alternarMetal()">🪞 Metal líquido 3D: Ligado</button></p>
     <p class="linha"><button id="btnNotif" onclick="pedirNotificacao()">🔔 Ativar notificações</button></p>
     <button class="principal" style="margin-top:10px" onclick="fecharConfig()">Fechar</button>
     <p class="linha"><button style="background:rgba(239,68,68,.12);color:#ef4444" onclick="sair()">Sair da conta</button></p>
@@ -452,7 +477,7 @@ function sincronizarPrefs(){
   clearTimeout(tPrefs);
   tPrefs = setTimeout(() => {
     const o = {};
-    ['tema','cor','wall','fs','som','estilo','natal','anim'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
+    ['tema','cor','wall','fs','som','estilo','natal','anim','idioma','metal'].forEach(k => { const v = lerPref(k, null); if(v !== null) o[k] = v; });
     update(ref(db,'perfis/'+uid), {uid, nome: meuNome, prefs: JSON.stringify(o)}).catch(() => {});
   }, 600);
 }
@@ -911,7 +936,7 @@ function montarDefinicoes(){
     b.style.background = cores[t]; b.title = t; botoesTema[t] = b;
   });
   $('corCustom').oninput = e => aplicarCorCustom(e.target.value);
-  [1,2,3,4,5,6,7,8,9,10,11,12].forEach(n => {
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(n => {
     const b = botao($('walls'), '', 'wall wall-'+n, () => { $('mensagens').className = 'wall-'+n; escolher($('walls'), b); salvarPref('wall', n); });
   });
   [['Pequena','13px'],['Média','15px'],['Grande','19px']].forEach(f => {
@@ -921,7 +946,7 @@ function montarDefinicoes(){
   const temaSalvo = lerPref('tema', CONFIG_APP.temaInicial), corSalva = lerPref('cor', CONFIG_APP.corHexInicial);
   if(temaSalvo === 'custom'){ $('corCustom').value = corSalva; aplicarCorCustom(corSalva); }
   else if(botoesTema[temaSalvo]) botoesTema[temaSalvo].click();
-  const wallSalvo = lerPref('wall', null);
+  const wallSalvo = (lerPref('wall', null) || (matchMedia('(min-width:900px)').matches ? 13 : null));
   if(wallSalvo && $('walls').children[wallSalvo-1]) $('walls').children[wallSalvo-1].click();
   const fsSalvo = lerPref('fs', null);
   if(fsSalvo){ const idx = ['13px','15px','19px'].indexOf(fsSalvo); if(idx>=0) $('fontes').children[idx].click(); }
@@ -977,6 +1002,7 @@ function mostrarTelaBloqueioFamilia(){
 }
 
 function mostrarAba(aba){
+  { const mm = $('mensagens'); mm.classList.remove('troca'); void mm.offsetWidth; mm.classList.add('troca'); }
   if(aba === 'conversas' && desk() && !abriuDesk){ abriuDesk = true; aba = 'amigosGrupo'; }
   desligar(); fecharBarraReacao(); cancelarModoBarra(); abaAtual = aba;
   novasNaoVistas = 0; $('btnDescer').style.display = 'none';
@@ -1579,6 +1605,146 @@ document.addEventListener('visibilitychange', () => {
     if(login || chat || neveOn) requestAnimationFrame(ciclo); else setTimeout(() => requestAnimationFrame(ciclo), 500);
   }
   requestAnimationFrame(ciclo);
+})();
+</script>
+<script>
+(function(){
+  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
+  const MAP = {en:{}, es:{}, fr:{}}; D.forEach(r => { MAP.en[r[0]] = r[1]; MAP.es[r[0]] = r[2]; MAP.fr[r[0]] = r[3]; });
+  let L = 'pt'; try { L = localStorage.getItem(K+'idioma') || 'pt'; } catch(e) {} if(!MAP[L]) L = 'pt';
+  const rec = new WeakMap(), arec = new WeakMap(), ATTR = ['placeholder','title','aria-label'];
+  function conv(o){ if(L === 'pt') return o; const t = o.trim(), v = MAP[L][t]; return v ? o.replace(t, v) : o; }
+  function texto(n){
+    if(n.parentElement && n.parentElement.closest('.msg,.corpo,textarea,script,style')) return;
+    let r = rec.get(n); if(!r || n.nodeValue !== r.t){ r = {o:n.nodeValue, t:n.nodeValue}; rec.set(n, r); }
+    const d = conv(r.o); if(d !== n.nodeValue){ n.nodeValue = d; r.t = d; }
+  }
+  function attrs(el){
+    ATTR.forEach(a => { const v = el.getAttribute(a); if(v == null) return;
+      let m = arec.get(el); if(!m){ m = {}; arec.set(el, m); }
+      let r = m[a]; if(!r || v !== r.t){ r = m[a] = {o:v, t:v}; }
+      const d = conv(r.o); if(d !== v){ el.setAttribute(a, d); r.t = d; } });
+  }
+  function varrer(raiz){
+    if(raiz.nodeType === 3) return texto(raiz);
+    if(raiz.nodeType !== 1 || SKIP.includes(raiz.tagName)) return;
+    attrs(raiz);
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n;
+    while((n = w.nextNode())){ if(n.nodeType === 3) texto(n); else if(!SKIP.includes(n.tagName)) attrs(n); }
+  }
+  new MutationObserver(ms => { if(L === 'pt') return;
+    ms.forEach(m => { if(m.type === 'characterData') texto(m.target); else if(m.type === 'attributes') attrs(m.target); else m.addedNodes.forEach(varrer); });
+  }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATTR});
+  function aplicar(){
+    try { L = localStorage.getItem(K+'idioma') || 'pt'; } catch(e) {} if(!MAP[L]) L = 'pt';
+    ['selIdioma','selIdiomaLogin'].forEach(i => { const s = $(i); if(s) s.value = L; });
+    document.documentElement.lang = L; varrer(document.body);
+  }
+  window.idiomaAplicar = aplicar;
+  window.mudarIdioma = v => { try { localStorage.setItem(K+'idioma', v); } catch(e) {} if(window._salvarPref) window._salvarPref('idioma', v); aplicar(); };
+  aplicar();
+})();
+(function(){
+  const k = 'chat_tpl_v2_metal', off = () => { try { return localStorage.getItem(k) === '0'; } catch(e) { return false; } };
+  function ap(){ document.body.classList.toggle('sem-metal', off()); const b = document.getElementById('btnMetal'); if(b) b.textContent = off() ? '🪞 Metal líquido 3D: Desligado' : '🪞 Metal líquido 3D: Ligado'; }
+  window.metalAplicar = ap;
+  window.alternarMetal = () => { const v = off() ? '1' : '0'; try { localStorage.setItem(k, v); } catch(e) {} if(window._salvarPref) window._salvarPref('metal', v); ap(); };
+  ap();
+  const antiga = window.animAplicar; window.animAplicar = () => { if(antiga) antiga(); ap(); if(window.idiomaAplicar) window.idiomaAplicar(); };
+  let el = null;
+  const semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
+  document.addEventListener('pointermove', e => {
+    if(e.pointerType !== 'mouse' || off() || semAnim()) return;
+    const alvo = e.target.closest && e.target.closest('.conversa,.mo,.cq,.pessoa,.principal,#btnGoogle');
+    if(el && el !== alvo) el.style.transform = '';
+    el = alvo; if(!alvo) return;
+    const b = alvo.getBoundingClientRect(), x = (e.clientX - b.left)/b.width - .5, y = (e.clientY - b.top)/b.height - .5;
+    alvo.style.transform = 'perspective(700px) rotateX(' + (-y*7) + 'deg) rotateY(' + (x*9) + 'deg) translateZ(6px)';
+  }, {passive:true});
+  document.addEventListener('pointerout', e => { if(el && e.target === el){ el.style.transform = ''; el = null; } });
+})();
+</script>
+<script>
+(function(){
+  const cv = document.getElementById('papel'); if(!cv) return;
+  const cx = cv.getContext('2d'), TAU = 6.2832, rnd = (a,b) => a + Math.random()*(b-a), t0 = performance.now();
+  const semAnim = () => { try { return localStorage.getItem('chat_tpl_v2_anim') === '0'; } catch(e) { return false; } };
+  const desk = () => matchMedia('(min-width:900px)').matches;
+  let W = 0, H = 0, dpr = 1, last = 0, c1 = [176,96,127], tc = -1e9, cometas = [];
+  const stars = Array.from({length:260}, () => ({x:Math.random(), y:Math.random(), z:Math.random(), f:rnd(0,TAU), v:rnd(.5,2)}));
+  const disk = Array.from({length:1100}, () => ({r:1.25 + Math.pow(Math.random(),1.6)*3.6, a:rnd(0,TAU), s:rnd(.7,1.3), w:Math.random()}));
+  const nebs = [{x:.2,y:.25,r:.45,v:.05,k:0}, {x:.75,y:.8,r:.5,v:.04,k:1}, {x:.5,y:.5,r:.35,v:.06,k:2}];
+  const gal = [{x:.2,y:.3,sz:.9,sp:.012,rot:.1,hue:0}, {x:.8,y:.7,sz:.7,sp:-.009,rot:-.08,hue:1}, {x:.55,y:.15,sz:.5,sp:.006,rot:.06,hue:2}]
+    .map(g => ({...g, pts:Array.from({length:260}, (_,i) => { const r = Math.sqrt(Math.random())*70 + 3; return {r, a:(i%2)*Math.PI + r*.11 + rnd(-.3,.3), s:rnd(.5,1.3)}; })}));
+  const mix = (a,b,k) => a.map((v,i) => Math.round(v + (b[i]-v)*k)), rgba = (c,al) => 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')', B = [255,255,255], acc = c => [c[2],c[0],c[1]];
+  function cor(v){ const m = (v||'').trim(); if(m[0] === '#'){ const x = m.length === 4 ? m.slice(1).split('').map(c => c+c).join('') : m.slice(1); return [0,2,4].map(i => parseInt(x.slice(i,i+2),16)); } const n = m.match(/\d+/g); return n ? n.slice(0,3).map(Number) : [176,96,127]; }
+  function ajustar(){ dpr = Math.min(devicePixelRatio||1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, Math.round(W*dpr)); cv.height = Math.max(1, Math.round(H*dpr)); cx.setTransform(dpr,0,0,dpr,0,0); }
+  function brilho(x,y,r,c,al){ const g = cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,rgba(c,al)); g.addColorStop(1,rgba(c,0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x,y,r,0,TAU); cx.fill(); }
+  function fundo(t){
+    const g = cx.createLinearGradient(0,0,W,H); g.addColorStop(0, rgba(mix([2,3,12],c1,.07),1)); g.addColorStop(1, rgba(mix([6,4,20],c1,.12),1)); cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation = 'lighter';
+    nebs.forEach(n => brilho(W*(n.x + Math.sin(t*n.v + n.k)*.04), H*(n.y + Math.cos(t*n.v*.8 + n.k)*.04), Math.max(W,H)*n.r, n.k%2 ? acc(c1) : c1, .11));
+    cx.globalCompositeOperation = 'source-over';
+  }
+  function estrelas(t, hole){
+    stars.forEach(s => {
+      let x = ((s.x + t*.002*(.3 + s.z))%1)*W, y = s.y*H;
+      if(hole){ const dx = x - hole.x, dy = y - hole.y, d = Math.hypot(dx,dy); if(d < hole.R*1.05) return; if(d < hole.R*5){ const k = hole.R*hole.R*2.2/d/d; x += dx*k; y += dy*k; } }
+      cx.fillStyle = 'rgba(255,255,255,' + (.3 + .7*Math.abs(Math.sin(t*s.v + s.f))) + ')'; cx.beginPath(); cx.arc(x,y,.4 + s.z*1.1,0,TAU); cx.fill();
+    });
+  }
+  function galaxia(g, t){
+    const sc = g.sz*Math.min(W,H)/300, x0 = (((g.x + t*g.sp*.4)%1) + 1)%1*W, y0 = g.y*H + Math.sin(t*.1 + g.hue)*H*.02, cs = Math.cos(-.4), sn = Math.sin(-.4);
+    cx.globalCompositeOperation = 'lighter'; brilho(x0,y0,40*sc,mix(c1,B,.6),.7); brilho(x0,y0,90*sc,g.hue%2 ? acc(c1) : c1,.18);
+    g.pts.forEach(p => { const a = p.a + t*g.rot*(1.2 - p.r/90), dx = Math.cos(a)*p.r*sc, dy = Math.sin(a)*p.r*sc*.45;
+      cx.fillStyle = rgba(mix(c1,B,Math.max(0,1 - p.r/65)), .7); cx.beginPath(); cx.arc(x0 + dx*cs - dy*sn, y0 + dx*sn + dy*cs, p.s*Math.max(.7,sc*.8), 0, TAU); cx.fill(); });
+    cx.globalCompositeOperation = 'source-over';
+  }
+  function banda(bx,by,R,topo){
+    cx.save(); cx.beginPath(); cx.rect(0, topo ? 0 : by, W, topo ? by : H - by); cx.clip(); cx.translate(bx,by); cx.scale(1,.11);
+    const g = cx.createRadialGradient(0,0,R,0,0,R*5);
+    g.addColorStop(0,'rgba(255,250,235,1)'); g.addColorStop(.12,'rgba(255,225,170,.95)'); g.addColorStop(.35,'rgba(255,160,70,.7)'); g.addColorStop(.65,'rgba(190,70,25,.3)'); g.addColorStop(1,'rgba(120,30,10,0)');
+    cx.globalCompositeOperation = 'lighter'; cx.fillStyle = g; cx.beginPath(); cx.arc(0,0,R*5,0,TAU); cx.fill(); cx.restore();
+  }
+  function particulas(bx,by,R,frente){
+    disk.forEach(p => { if((Math.sin(p.a) >= 0) !== frente) return;
+      const x = bx + Math.cos(p.a)*p.r*R, y = by + Math.sin(p.a)*p.r*R*.11 + (p.w - .5)*R*.04, dop = .5 + .5*(-Math.cos(p.a));
+      cx.fillStyle = rgba(p.r < 1.9 ? [255,245,225] : p.r < 3 ? [255,185,95] : [220,110,45], .35 + .5*dop); cx.fillRect(x,y,1.4,1.4); });
+  }
+  function gargantua(t, dt){
+    const R = Math.min(W*.2, H*.26), bx = W*.62 + Math.sin(t*.07)*W*.015, by = H*.5 + Math.cos(t*.05)*H*.012;
+    disk.forEach(p => p.a += dt*p.s*1.1/Math.pow(p.r,1.5));
+    cx.globalCompositeOperation = 'lighter'; brilho(bx,by,R*7,[255,140,50],.22); brilho(bx,by,R*3.2,[255,190,110],.28); cx.globalCompositeOperation = 'source-over';
+    galaxia({...gal[2], sz:.45, x:.2, y:.78}, t);
+    estrelas(t, {x:bx, y:by, R});
+    banda(bx,by,R,true); particulas(bx,by,R,false);
+    cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#000'; cx.beginPath(); cx.arc(bx,by,R,0,TAU); cx.fill();
+    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.shadowColor = 'rgba(255,170,70,.95)'; cx.shadowBlur = R*.22;
+    cx.strokeStyle = 'rgba(255,236,200,.9)'; cx.lineWidth = Math.max(1.5, R*.022); cx.beginPath(); cx.arc(bx,by,R*1.015,0,TAU); cx.stroke();
+    [[-1,1],[1,.6]].forEach(([d,f]) => { for(let i = 0; i < 6; i++){
+      cx.strokeStyle = 'rgba(255,' + (200 - i*18) + ',' + (120 - i*12) + ',' + ((.55 - i*.08)*f) + ')'; cx.lineWidth = R*(.075 - i*.009)*f;
+      cx.beginPath(); if(d < 0) cx.arc(bx,by,R*(1.04 + i*.05),Math.PI*1.1,Math.PI*1.9); else cx.arc(bx,by,R*(1.04 + i*.05),Math.PI*.1,Math.PI*.9); cx.stroke(); } });
+    cx.restore(); cx.globalCompositeOperation = 'source-over';
+    banda(bx,by,R,false); particulas(bx,by,R,true); cx.globalCompositeOperation = 'source-over';
+  }
+  function cena14(t, dt){
+    estrelas(t, null); gal.forEach(g => galaxia(g, t));
+    if(cometas.length < 2 && Math.random() < .006) cometas.push({x:rnd(.05,.7)*W, y:rnd(0,.35)*H, vx:rnd(230,340), vy:rnd(70,130), v:0});
+    cometas = cometas.filter(c => { c.x += c.vx*dt; c.y += c.vy*dt; c.v += dt; const lx = c.x - c.vx*.14, ly = c.y - c.vy*.14, l = cx.createLinearGradient(c.x,c.y,lx,ly);
+      l.addColorStop(0,'rgba(255,255,255,.95)'); l.addColorStop(1,'rgba(255,255,255,0)'); cx.strokeStyle = l; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(c.x,c.y); cx.lineTo(lx,ly); cx.stroke(); return c.v < 1; });
+  }
+  function tipo(){ const c = (document.getElementById('mensagens') || {}).className || ''; return /wall-13/.test(c) ? 13 : /wall-14/.test(c) ? 14 : 0; }
+  function ciclo(now){
+    const ch = document.getElementById('chat'), tp = tipo(), ok = desk() && ch && ch.offsetParent && tp && !document.hidden;
+    cv.classList.toggle('on', !!ok);
+    if(!ok){ setTimeout(() => requestAnimationFrame(ciclo), 400); return; }
+    if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
+    if(now - tc > 500){ tc = now; c1 = cor(getComputedStyle(document.body).getPropertyValue('--cor1')); }
+    const parado = semAnim(), t = parado ? 40 : (now - t0)/1000, dt = parado ? 0 : Math.min(.05, (now - last)/1000); last = now;
+    fundo(t); if(tp === 13) gargantua(t, dt); else cena14(t, dt);
+    if(parado) setTimeout(() => requestAnimationFrame(ciclo), 800); else requestAnimationFrame(ciclo);
+  }
+  ajustar(); addEventListener('resize', ajustar); requestAnimationFrame(ciclo);
 })();
 </script>
 </body>
