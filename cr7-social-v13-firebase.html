@@ -236,6 +236,26 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
 @keyframes chama{to{filter:drop-shadow(0 -2px 8px #ef4444)}}
 .e9{background:linear-gradient(100deg,#8a6d1d,#fde68a 30%,#b8860b 55%,#fff3b0 75%,#8a6d1d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:brilho 4s linear infinite}
 .e10{color:#fff!important;text-shadow:0 0 2px #000,0 0 8px #000,0 0 14px #ff8a1f,0 0 26px #ff8a1f;animation:pulsar 2.4s infinite}
+#btnGoogle{width:100%;max-width:440px;margin:0 auto;text-transform:none;font-size:14px}
+.nota-google{display:block;max-width:440px;margin:0 auto;font-size:11px;line-height:1.4;opacity:.75;text-transform:lowercase}
+#btnAnimLogin{flex:none;align-self:center;display:block;width:auto!important;margin:10px auto 0!important;white-space:nowrap}
+#login{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#lateral{display:none}
+@media (min-width:900px){
+  #chat[style*="flex"]{display:grid!important;grid-template-columns:350px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto}
+  #chat>header{grid-column:1/3;grid-row:1}
+  #chat>nav{grid-column:1;grid-row:2;padding:6px 8px!important}
+  #lateral{display:flex;flex-direction:column;grid-column:1;grid-row:3/6;min-height:0;border-right:1px solid var(--borda);background:var(--fundo)}
+  #buscaLista{margin:10px;border-radius:14px;padding:10px 14px;width:auto}
+  #lista{flex:1;min-height:0;overflow-y:auto;padding:0 10px 12px;display:flex;flex-direction:column;gap:6px}
+  #chat>#mensagens{grid-column:2;grid-row:2/4}
+  #chat>#respostaBar,#chat>#statusSync{grid-column:2;grid-row:4}
+  #chat>#inputArea{grid-column:2;grid-row:5}
+  #btnVoltar{display:none!important}
+  header{padding-left:18px!important;padding-right:18px!important}
+  #mensagens,#inputArea,#respostaBar{padding-left:max(18px,calc((100% - 860px)/2))!important;padding-right:max(18px,calc((100% - 860px)/2))!important}
+  .conversa.ativa-c{background:var(--barra);border-color:var(--cor1)}
+}
 </style>
 </head>
 <body data-theme="verde">
@@ -250,6 +270,8 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
     <input id="nome" placeholder="Teu nome" maxlength="20" autocomplete="off">
     <input id="senha" type="password" placeholder="Senha de entrada">
     <button class="principal" onclick="entrar()">ENTRAR</button>
+    <button id="btnGoogle" class="secundario" onclick="entrar(true)">🔐 entrar com google (opcional)</button>
+    <small class="nota-google">opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.</small>
     <div class="aviso-login">🔑 <b>Não sabes a senha?</b> Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.</div>
     <small id="uiDicaSenha" style="opacity:.7"></small>
     <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
@@ -288,6 +310,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
       <button id="navPessoas" onclick="mostrarAba('pessoas')">👥 Online</button>
       <button id="navAmigos" onclick="mostrarAba('amigos')">❤️ Contatos</button>
     </nav>
+    <div id="lateral"><input id="buscaLista" type="search" placeholder="🔎 Pesquisar conversas, pessoas, grupos..." autocomplete="off" oninput="filtrarLateral()"><div id="lista"></div></div>
     <div id="mensagens"></div>
     <button id="btnDescer" onclick="irParaFim()" aria-label="Ir para o fim">↓<span id="badgeNovas" style="display:none">0</span></button>
     <div id="statusSync"></div>
@@ -353,7 +376,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
-import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
+import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithCredential } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
 import { getDatabase, ref, push, set, update, remove, get, onValue, onDisconnect, query, limitToLast, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-database.js';
 
 // ============================================================================
@@ -525,7 +548,7 @@ function faixaEstados(){
   let html = chip(uid, meu, vivo(meu) ? 'Meu estado' : '➕ Estado', vivo(meu) ? "verEstado('"+uid+"')" : 'abrirEstado()', vivo(meu));
   Object.entries(estadosMap).filter(([id,e]) => id !== uid && vivo(e)).sort((a,b) => b[1].h - a[1].h).forEach(([id,e]) => html += chip(id, e, esc((perfis[id]?.nome||'').split(' ')[0]), "verEstado('"+id+"')", true));
   Object.entries(perfis).filter(([id,x]) => x.niver === md).forEach(([id,x]) => html += chip(id, null, '🎂 '+esc((x.nome||'').split(' ')[0]), 'confete(80)', true));
-  const d = document.createElement('div'); d.className = 'faixa'; d.innerHTML = html; $('mensagens').appendChild(d);
+  const d = document.createElement('div'); d.className = 'faixa'; d.innerHTML = html; ALVO().appendChild(d);
 }
 function abrirEstado(){
   bgSel = 0; abrirX('<div class="cx"><h4>🌙 Novo estado (dura 24 h)</h4><textarea id="eTxt" maxlength="140" rows="3" placeholder="O que se passa no teu universo?" style="width:100%;border-radius:14px;padding:10px"></textarea><div class="linha" id="eBgs">'
@@ -654,11 +677,11 @@ function atualizarBadgeAdmin(){
   renderPainelFamiliaAdmin();
 }
 
-async function entrar(){
-  iniciarSom();
+async function entrar(viaGoogle){
+  iniciarSom(); viaGoogle = viaGoogle === true; let googleNome = '';
   const nome = $('nome').value.trim();
   const senhaDigitada = $('senha').value.trim();
-  if(!nome){ alert('Escreve o teu nome primeiro!'); return; }
+  if(!nome && !viaGoogle){ alert('Escreve o teu nome primeiro!'); return; }
 
   try {
     if(!db){
@@ -666,7 +689,19 @@ async function entrar(){
       auth = getAuth(app);
       db = getDatabase(app);
     }
-    uid = (await signInAnonymously(auth)).user.uid;
+    await auth.authStateReady();
+    let u = auth.currentUser;
+    if(viaGoogle && (!u || u.isAnonymous)){
+      const prov = new GoogleAuthProvider();
+      try { u = (u ? await linkWithPopup(u, prov) : await signInWithPopup(auth, prov)).user; }
+      catch(e) {
+        const c = e.code === 'auth/credential-already-in-use' && GoogleAuthProvider.credentialFromError(e);
+        if(!c) throw e;
+        u = (await signInWithCredential(auth, c)).user;
+      }
+    }
+    if(!u) u = (await signInAnonymously(auth)).user;
+    uid = u.uid; googleNome = u.displayName || '';
   } catch(e) { alert('Erro no Firebase: ' + (e.code || e.message)); return; }
 
   if(senhaDigitada !== CONFIG_APP.senhaMembro && !new URLSearchParams(location.search).has('k')){
@@ -678,7 +713,7 @@ async function entrar(){
     } catch(e) { alert('Senha incorreta.\n\nSe és o Administrador: confirma que o campo segredoAdmin existe na raiz do Firebase e que publicaste as regras v4.'); return; }
   }
 
-  meuNome = nome;
+  meuNome = nome || (googleNome || 'Utilizador').split(' ')[0].slice(0,20);
 
   if(!pararPerfis) pararPerfis = onValue(ref(db,'perfis'), s => {
     perfis = s.val() || {};
@@ -693,16 +728,16 @@ async function entrar(){
   if(!obsGrupos._estados) obsGrupos._estados = onValue(ref(db,'estados'), s => {
     estadosMap = s.val() || {};
     if(estadosMap[uid] && !vivo(estadosMap[uid])) remove(ref(db,'estados/'+uid)).catch(() => {});
-    if(abaAtual === 'conversas' && ultimas) ultimas();
+    if(abaAtual === 'conversas' && ultimas) ultimas(); else atualizarLateral();
   });
   if(!obsGrupos._lista) obsGrupos._lista = onValue(ref(db,'usuarioGrupos/'+uid), s => {
     const ids = Object.keys(s.val() || {});
     Object.keys(meusGrupos).filter(i => !ids.includes(i)).forEach(i => delete meusGrupos[i]);
     ids.filter(i => !obsGrupos[i]).forEach(i => obsGrupos[i] = onValue(ref(db,'grupoInfo/'+i), x => {
       if(x.exists() && ids.includes(i)) meusGrupos[i] = x.val(); else delete meusGrupos[i];
-      if(abaAtual === 'conversas' && ultimas) ultimas();
+      if(abaAtual === 'conversas' && ultimas) ultimas(); else atualizarLateral();
     }));
-    if(abaAtual === 'conversas' && ultimas) ultimas();
+    if(abaAtual === 'conversas' && ultimas) ultimas(); else atualizarLateral();
   });
   if(!pararAdmins) pararAdmins = onValue(ref(db, 'admins'), s => {
     admins = s.val() || {};
@@ -721,7 +756,7 @@ async function entrar(){
     if(abaAtual === 'familia' && antesTinha !== temAcessoFamilia()){
       mostrarAba('familia');
     }
-    if(abaAtual === 'conversas' && ultimas) ultimas();
+    if(abaAtual === 'conversas' && ultimas) ultimas(); else atualizarLateral();
   });
 
   if(!pararPedidosFam) pararPedidosFam = onValue(ref(db, 'familia/pedidos'), s => {
@@ -734,7 +769,7 @@ async function entrar(){
     amigosMap = s.val() || {};
     if(abaAtual === 'amigos' || abaAtual === 'pessoas' || abaAtual === 'conversas'){
       if(ultimas) ultimas();
-    }
+    } atualizarLateral();
   });
 
   if(!pararOnlineGlobal) pararOnlineGlobal = onValue(ref(db, 'online'), s => {
@@ -743,7 +778,7 @@ async function entrar(){
       textoSubBase = Object.keys(onlineMap).length + ' online agora';
       if(!$('subTitulo').classList.contains('digitando')) atualizarSubHeader('');
     }
-    if(abaAtual === 'conversas' || abaAtual === 'amigos') { if(ultimas) ultimas(); }
+    if(abaAtual === 'conversas' || abaAtual === 'amigos') { if(ultimas) ultimas(); } atualizarLateral();
   });
 
   $('senha').value = '';
@@ -942,6 +977,7 @@ function mostrarTelaBloqueioFamilia(){
 }
 
 function mostrarAba(aba){
+  if(aba === 'conversas' && desk() && !abriuDesk){ abriuDesk = true; aba = 'amigosGrupo'; }
   desligar(); fecharBarraReacao(); cancelarModoBarra(); abaAtual = aba;
   novasNaoVistas = 0; $('btnDescer').style.display = 'none';
   const titulos = {
@@ -959,14 +995,14 @@ function mostrarAba(aba){
   textoSubBase = aba === 'dm' ? 'a verificar...' : ((aba==='amigosGrupo'||aba==='familia') ? 'grupo aberto · '+Object.keys(onlineMap).length+' online' : meuNome);
   if(aba === 'grupo') textoSubBase = 'grupo · toca em ⓘ para convidar';
   if(aba === 'familia') textoSubBase = temAcessoFamilia() ? 'grupo privado · '+Object.keys(onlineMap).length+' online' : 'acesso restrito';
-  atualizarSubHeader('');
+  atualizarSubHeader(''); atualizarLateral();
 
   ['conversas','amigosGrupo','familia','pessoas','amigos'].forEach(a => $('nav'+a[0].toUpperCase()+a.slice(1)).classList.toggle('ativa', a===aba || ((aba==='dm'||aba==='grupo')&&a==='conversas')));
   $('inputArea').style.display = (aba==='pessoas'||aba==='amigos'||aba==='conversas') ? 'none' : 'flex';
   aviso('🔄 A carregar...');
 
   if(aba === 'amigos'){ ultimas = () => carregarAmigos(); ultimas(); return; }
-  if(aba === 'conversas'){ ultimas = () => carregarConversas(); ultimas(); return; }
+  if(aba === 'conversas'){ if(desk()){ aviso('💬 Seleciona uma conversa na lista'); ultimas = () => atualizarLateral(); } else ultimas = () => carregarConversas(); ultimas(); return; }
   if(aba === 'familia' && !temAcessoFamilia()){
     mostrarTelaBloqueioFamilia();
     return;
@@ -1010,7 +1046,7 @@ function mostrarAba(aba){
       vistos = chaves; primeira = false;
       marcarComoLidas(dados);
     }
-    ultimas = () => desenhar(dados); ultimas();
+    ultimas = () => desenhar(dados); ultimas(); if(aba !== 'pessoas') atualizarLateral();
   }, semAcesso);
 }
 
@@ -1206,6 +1242,10 @@ function carregarAmigos(){
     botao(div, '🗑️', '', () => removerAmigoFirebase(p.uid, p.nome));
   });
 }
+const desk = () => matchMedia('(min-width:900px)').matches, ALVO = () => desk() ? $('lista') : $('mensagens');
+let tLat = null, abriuDesk = false;
+function atualizarLateral(){ if(!desk() || !uid || !db) return; clearTimeout(tLat); tLat = setTimeout(carregarConversas, 300); }
+function filtrarLateral(){ const q = ($('buscaLista').value || '').toLowerCase().trim(); document.querySelectorAll('#lista .conversa').forEach(e => e.style.display = !q || e.textContent.toLowerCase().includes(q) ? '' : 'none'); }
 function carregarConversas(){
   const listaAmigos = Object.values(amigosMap);
   const podeFamilia = temAcessoFamilia();
@@ -1216,16 +1256,16 @@ function carregarConversas(){
     ...gs,
     ...listaAmigos.map(p => ({id:p.uid, nome:p.nome, emoji:p.avatar, online:Boolean(onlineMap[p.uid]), ir:() => abrirDM(p), caminho:'dm/'+[uid,p.uid].sort().join('_'), liberado:true}))
   ];
-  $('mensagens').innerHTML = '';
-  const titulo = t => $('mensagens').insertAdjacentHTML('beforeend','<div class="grupo-h">'+t+'</div>');
+  ALVO().innerHTML = '';
+  const titulo = t => ALVO().insertAdjacentHTML('beforeend','<div class="grupo-h">'+t+'</div>');
   itens.forEach((it, i) => {
     if(i === 0){ faixaEstados(); titulo('Grupos'); }
     if(i === 2 + gs.length) titulo('Contactos');
-    const div = document.createElement('div'); div.className = 'conversa'; div.onclick = it.ir;
+    const div = document.createElement('div'); div.className = 'conversa' + (desk() && it.caminho === caminho() ? ' ativa-c' : ''); div.onclick = it.ir;
     const tagHtml = it.tag ? '<span class="tag-grupo '+it.tagClass+'">'+esc(it.tag)+'</span>' : '';
     div.innerHTML = '<div class="emoji">'+avatarHtml(it.id, it.emoji)+(it.online?'<span class="ponto-on"></span>':'')+'</div>'+
       '<div class="prev"><div class="prev-top"><b>'+esc(it.nome)+tagHtml+'</b><span class="hora-c"></span></div><small>'+esc(cachePrev[it.caminho]||'…')+'</small></div>';
-    $('mensagens').appendChild(div);
+    ALVO().appendChild(div);
     const prevEl = div.querySelector('small'), horaEl = div.querySelector('.hora-c');
     if(!it.liberado){
       prevEl.textContent = 'Toca para pedir permissão de entrada';
@@ -1240,8 +1280,9 @@ function carregarConversas(){
       cachePrev[it.caminho] = prevEl.textContent;
     }).catch(() => { prevEl.textContent = ''; });
   });
-  botao($('mensagens'), '➕ Criar grupo', 'secundario', criarGrupo);
-  botao($('mensagens'), '📇 Convidar contacto do telefone', 'secundario', convidar);
+  botao(ALVO(), '➕ Criar grupo', 'secundario', criarGrupo);
+  botao(ALVO(), '📇 Convidar contacto do telefone', 'secundario', convidar);
+  filtrarLateral();
 }
 function sair(){
   desligar(); fecharBarraReacao(); cancelarModoBarra(); clearTimeout(digitandoTimer);
@@ -1373,7 +1414,7 @@ async function infoGrupo(){
     $('gMembros').appendChild(d);
   });
 }
-Object.assign(window, {equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
