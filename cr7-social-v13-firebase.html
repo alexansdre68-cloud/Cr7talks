@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Social Chat Template</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Pacifico&family=Bebas+Neue&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 :root{--cor1:#25D366;--cor2:#075E54;--bolha-eu:#d9fdd3;--bolha-outro:#fff;--texto:#111b21;--subtexto:#667781;--fundo:#efeae2;--barra:#f0f2f5;--borda:rgba(0,0,0,.08);--fs:15px}
@@ -201,6 +201,41 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
 #hiper{height:clamp(260px,46vh,900px)}
 #login{justify-content:flex-start;padding-top:calc(clamp(230px,34vh,520px) - 50px + env(safe-area-inset-top,0px))}
 @media (min-width:700px){#galaxia{height:clamp(300px,36vh,560px)}#hiper{height:clamp(300px,46vh,900px)}#login{padding-top:calc(clamp(300px,36vh,560px) - 60px + env(safe-area-inset-top,0px))}}
+.mold{position:absolute;inset:0;border-radius:50%;pointer-events:none;--e:3px;background:var(--g);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--e)),#000 calc(100% - var(--e) + 1px));mask:radial-gradient(farthest-side,transparent calc(100% - var(--e)),#000 calc(100% - var(--e) + 1px))}
+.autor .mold{--e:2px}.conversa .emoji,.ava-item,.avatar-top,.autor,.avaG{position:relative}.autor{display:inline-flex;align-items:center;gap:4px}
+.m1{--g:#9aa0a6}.m2{--g:conic-gradient(#7dd3fc,#e0f2fe,#7dd3fc)}.m3{--g:conic-gradient(#e5e7eb,#9ca3af,#f3f4f6,#9ca3af,#e5e7eb)}.m4{--g:conic-gradient(#22c55e,#0ea5e9,#22c55e)}.m5{--g:conic-gradient(#fde047,#f59e0b,#fde047);filter:drop-shadow(0 0 4px #fbbf24)}
+.m6{--g:conic-gradient(#ef4444,#f97316,#fde047,#ef4444);animation:gira 4s linear infinite;filter:drop-shadow(0 0 5px #f97316)}.m7{--g:conic-gradient(#ec4899,#22d3ee,#8b5cf6,#ec4899);animation:gira 5s linear infinite;filter:drop-shadow(0 0 5px #ec4899)}
+.m8{--g:conic-gradient(#22d3ee,#0e7490,#22d3ee);animation:gira 3s linear infinite,pulsoR 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #22d3ee)}.m9{--g:conic-gradient(red,orange,yellow,lime,cyan,blue,violet,red);animation:gira 3s linear infinite;filter:drop-shadow(0 0 6px #fff)}
+.m10{--g:conic-gradient(#8b5cf6,#1e1b4b,#60a5fa,#1e1b4b,#8b5cf6);animation:gira 6s linear infinite;filter:drop-shadow(0 0 8px #8b5cf6)}.m11{--g:conic-gradient(#000,#ff8a1f,#fff3c4,#ff8a1f,#000);animation:gira 2.5s linear infinite;filter:drop-shadow(0 0 9px #ff8a1f)}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes pulsoR{50%{filter:drop-shadow(0 0 13px #22d3ee)}}
+.selo{font-size:11px}.e5{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,violet,red);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:arco 4s linear infinite}
+.e6{background:linear-gradient(90deg,#8b5cf6,#22d3ee,#fff,#ec4899,#8b5cf6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:arco 6s linear infinite}@keyframes arco{to{background-position:300% 0}}
+#modalX{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:55}#modalX.cheio{background:none}
+.cx{background:var(--fundo);color:var(--texto);border-radius:22px;padding:16px;width:min(94vw,440px);max-height:88vh;overflow:auto;text-align:left}.cx h4{margin:14px 0 6px;color:var(--cor1)}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:10px}.avaG{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--barra);flex:none;font-size:20px}.avaG.grande{width:72px;height:72px;font-size:36px}.avaG.grande .mold{--e:5px}
+.xpbar{height:12px;border-radius:9px;background:var(--barra);overflow:hidden;margin:6px 0}.xpbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cor1),#fff);box-shadow:0 0 10px var(--cor1)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.grade.c{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.mo,.cq{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:8px 4px;border-radius:14px;background:var(--barra);font-size:12px}.cq span{font-size:26px}.bloq{opacity:.4;filter:grayscale(.8)}.cq small,.mo small{font-size:10.5px;color:var(--subtexto)}
+.rk{display:flex;align-items:center;gap:8px;padding:5px 0}.rkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .avaG{width:30px;height:30px;font-size:15px}
+.faixa{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 10px}.chip-e{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:none;width:58px}.chip-e small{font-size:11px;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--subtexto)}
+.avaG.ring{box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--cor1)}.chip-e .avaG{width:48px;height:48px}
+.eb{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;color:#fff;text-align:center;z-index:56}.etop{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:16px;display:flex;align-items:center;gap:10px}.etxt{font-size:26px;font-weight:700;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.6);max-width:90%}
+.eb0,.sw.eb0{background:radial-gradient(circle at 30% 30%,#8b5cf6,transparent 55%),radial-gradient(circle at 75% 75%,rgba(34,211,238,.55),transparent 50%),radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/50px 50px,#0b0a24}
+.eb1,.sw.eb1{background:radial-gradient(circle at 50% 45%,#000 0 10%,rgba(255,138,31,.95) 11%,rgba(255,138,31,.25) 18%,transparent 36%),radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/48px 48px,#030303}
+.eb2,.sw.eb2{background:radial-gradient(ellipse at 20% 20%,rgba(236,72,153,.7),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(34,211,238,.6),transparent 55%),#0e0826}.eb3,.sw.eb3{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(34,211,238,.35) 0 2deg,transparent 2deg 12deg),#04101e}
+.eb4,.sw.eb4{background:linear-gradient(160deg,#052e16,#0f766e 55%,#5b21b6)}.eb5,.sw.eb5{background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 0 0/60px 60px,linear-gradient(160deg,#14532d,#991b1b)}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--borda)}.sw.sel{border:3px solid var(--texto)}
+.mo{cursor:pointer}.mo.bloq{cursor:default}.mo.sel{outline:2px solid var(--cor1);outline-offset:2px;border-radius:12px}
+.m12,.m13,.m14{--e:4px}
+.m12{--g:conic-gradient(#fde047,#f59e0b,#fff7c2,#f59e0b,#fde047);animation:gira 2.5s linear infinite;filter:drop-shadow(0 0 7px #fbbf24)}
+.m13{--g:conic-gradient(#dc2626,#fff,#16a34a,#dc2626);animation:gira 3s linear infinite;filter:drop-shadow(0 0 6px #ef4444)}
+.m14{--g:conic-gradient(#22d3ee,#a78bfa,#f472b6,#fde047,#4ade80,#22d3ee);animation:gira 1.8s linear infinite;filter:drop-shadow(0 0 8px #a78bfa)}
+.msg .f5,.msg .f5 *{font-family:'Orbitron',sans-serif;letter-spacing:.5px}.msg .f6,.msg .f6 *{font-family:'Pacifico',cursive}
+.e7{color:#fff!important;text-shadow:0 0 4px #fff,0 0 10px #22d3ee,0 0 20px #22d3ee,0 0 32px #0ea5e9}
+.e8{background:linear-gradient(0deg,#ef4444,#f97316,#fde047);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 4px #f97316);animation:chama 1.2s ease-in-out infinite alternate}
+@keyframes chama{to{filter:drop-shadow(0 -2px 8px #ef4444)}}
+.e9{background:linear-gradient(100deg,#8a6d1d,#fde68a 30%,#b8860b 55%,#fff3b0 75%,#8a6d1d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:brilho 4s linear infinite}
+.e10{color:#fff!important;text-shadow:0 0 2px #000,0 0 8px #000,0 0 14px #ff8a1f,0 0 26px #ff8a1f;animation:pulsar 2.4s infinite}
 </style>
 </head>
 <body data-theme="verde">
@@ -240,6 +275,7 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
         <b id="tituloChat"></b>
         <span class="head-sub" id="subTitulo"></span>
       </div>
+      <button class="btn-top" onclick="abrirXP()" aria-label="Progresso">🏆</button>
       <button class="btn-top" onclick="abrirConfig()" aria-label="Definições">
         ⚙️<span class="badge-top" id="badgeAdmin">0</span>
       </button>
@@ -286,9 +322,9 @@ body[data-theme=noel] .principal,body[data-theme=buraco] .principal,body[data-th
     <h3>⚙️ Definições</h3>
     <div id="configQuemSou" style="margin-top:6px;font-size:13.5px"></div>
     <div id="avataresConfig" class="linha"></div><label class="secundario">📷 Foto da galeria<input type="file" accept="image/*" hidden onchange="escolherFoto(this)"></label>
-<div id="painelEstilo" class="admin-box" style="display:none"><h4>👑 Estilo das minhas mensagens</h4><div class="linha">
+<div id="painelEstilo" class="admin-box" style="display:none"><h4>✨ Estilo das minhas mensagens <small>(desbloqueia com XP e conquistas)</small></h4><div class="linha">
 <select id="eF" aria-label="Fonte"><option value="0">Fonte padrão</option><option value="1">Elegante</option><option value="2">Manuscrita</option><option value="3">Impacto</option><option value="4">Máquina</option></select>
-<select id="eE" aria-label="Efeito"><option value="0">Sem efeito</option><option value="1">Brilho</option><option value="2">Degradê</option><option value="3">Sombra</option><option value="4">Pulsar</option></select>
+<select id="eE" aria-label="Efeito"><option value="0">Sem efeito</option><option value="1">Brilho</option><option value="2">Degradê</option><option value="3">Sombra</option><option value="4">Pulsar</option><option value="5">Arco-íris</option><option value="6">Galáxia</option></select>
 <label><input type="checkbox" id="eU"> Cor</label><input type="color" id="eC" value="#9d3f68"></div></div>
 
     <div id="painelFamiliaAdmin" class="admin-box" style="display:none">
@@ -376,7 +412,7 @@ let somLigado = true, audioCtx = null, novasNaoVistas = 0, textoSubBase = '';
 let grupoAtual = null, meusGrupos = {}, obsGrupos = {}, perfis = {}, pararPerfis = null, gravador = null;
 const cachePrev = {};
 const fotoOk = f => typeof f === 'string' && f.startsWith('data:image/jpeg;base64,');
-const avatarHtml = (id, emoji) => fotoOk(perfis[id]?.foto) ? '<img class="foto" alt="" src="'+esc(perfis[id].foto)+'">' : esc(emoji);
+const avatarHtml = (id, emoji) => (fotoOk(perfis[id]?.foto) ? '<img class="foto" alt="" src="'+esc(perfis[id].foto)+'">' : esc(emoji)) + moldura(id);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const linkificar = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -398,6 +434,114 @@ function sincronizarPrefs(){
   }, 600);
 }
 window._salvarPref = (k,v) => salvarPref(k,v);
+const NIVEIS = [['Poeira Estelar','✨',0],['Asteroide','☄️',50],['Cometa','🌠',150],['Lua','🌙',300],['Planeta','🪐',500],['Estrela','⭐',800],['Supernova','💥',1200],['Nebulosa','🌌',1800],['Pulsar','📡',2600],['Quasar','💫',3600],['Galáxia','🌀',5000],['Buraco Negro','🕳️',7000]];
+const CONQ = [['primeira','💬','Primeiro Contacto','Envia a tua 1ª mensagem','msgs',1,10],['tagarela','🗣️','Tagarela','100 mensagens','msgs',100,50],['lenda','👑','Lenda do Chat','1000 mensagens','msgs',1000,250],
+ ['voz','🎙️','Voz Astral','10 áudios','audios',10,40],['reativo','😍','Reativo','25 reações','reacoes',25,30],['criador','🛰️','Capitão de Nave','Cria um grupo','grupos',1,30],['lider','🚀','Comandante de Frota','Cria 3 grupos','grupos',3,60],
+ ['estado','🌙','Cronista Lunar','Publica 3 estados','estados',3,25],['dias7','📅','Viajante Constante','Visita 7 dias','dias',7,50],['dias30','🗓️','Habitante Espacial','Visita 30 dias','dias',30,150],
+ ['niver','🎂','Data Estelar','Define o teu aniversário','niver',1,20],['natal','🎅','Espírito Natalino','Fala no chat a 24 ou 25 de dezembro','natal',1,40],['noite','🦉','Coruja Cósmica','Escreve entre 0h e 5h','noite',1,20]];
+const REQF = {1:['n',2],2:['c','tagarela'],3:['n',5],4:['c','voz'],5:['n',9],6:['c','dias30']}, REQE = {1:['n',3],2:['c','reativo'],3:['n',4],4:['n',6],5:['c','lenda'],6:['n',10],7:['n',8],8:['n',10],9:['c','lider'],10:['n',11]};
+let xpIni = false, localXP = {}, xpPend = 0, xpTimer = null, ultXp = 0, ultMsg = 0, gravTimer = null, estadosMap = {}, bgSel = 0;
+const nivelDe = xp => NIVEIS.reduce((n,v,i) => xp >= v[2] ? i : n, 0), xpDe = id => perfis[id]?.xp || 0, nivelId = id => nivelDe(xpDe(id));
+const semanaKey = () => { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay()||7)); return t.getUTCFullYear()+'-'+Math.ceil(((t - Date.UTC(t.getUTCFullYear(),0,1))/864e5 + 1)/7); };
+const hojeMD = () => new Date().toLocaleDateString('sv').slice(5), vivo = e => !!e && Date.now() - e.h < 864e5;
+const NM = [...NIVEIS.slice(1).map(v => v[1]+' '+v[0]), '👑 Lenda Dourada', '🎅 Eclipse Natalino', '🌌 Constelação Viva'];
+function moldOk(id, n){ if(n <= 0) return false; if(n <= 11) return nivelId(id) >= n; return !!perfis[id]?.conq?.[{12:'lenda',13:'natal',14:'dias30'}[n]]; }
+function moldAtiva(id){ const s = perfis[id]?.mold; if(s === 0) return 0; return s > 0 && moldOk(id, s) ? s : nivelId(id); }
+function equiparMold(n){ perfis[uid] = {...perfis[uid], mold:n}; update(ref(db,'perfis/'+uid), {uid, nome: meuNome, mold:n}).catch(() => {}); toast(n ? 'Moldura equipada' : 'Moldura removida'); abrirXP(); }
+function moldura(id){ const n = moldAtiva(id); return n > 0 ? '<i class="mold m'+n+'"></i>' : ''; }
+function seloNivel(id){ const n = nivelId(id); return n > 0 ? ' <span class="selo" title="'+NIVEIS[n][0]+'">'+NIVEIS[n][1]+'</span>' : ''; }
+function gravarLocal(){ clearTimeout(gravTimer); gravTimer = setTimeout(() => update(ref(db,'perfis/'+uid), {uid, nome: meuNome, stats: localXP.stats, conq: localXP.conq, ultDia: localXP.ultDia || '', niverAno: localXP.niverAno || 0}).catch(() => {}), 2500); }
+function ganharXP(n, espera){ const ag = Date.now(); if(espera){ if(ag - ultXp < espera) return; ultXp = ag; } xpPend += n; clearTimeout(xpTimer); xpTimer = setTimeout(salvarXP, 3000); }
+function salvarXP(){
+  if(!xpPend || !uid || !xpIni) return;
+  const ant = nivelDe(localXP.xp), g = Math.min(xpPend, 60), k = semanaKey(); xpPend -= g;
+  localXP.xp += g; localXP.sem = {k, n: (localXP.sem?.k === k ? localXP.sem.n : 0) + g};
+  update(ref(db,'perfis/'+uid), {uid, nome: meuNome, xp: localXP.xp, sem: localXP.sem}).then(() => { perfis[uid] = {...perfis[uid], ...localXP}; }).catch(() => {});
+  if(nivelDe(localXP.xp) > ant){ const n = nivelDe(localXP.xp); toast('🎉 Nível '+(n+1)+': '+NIVEIS[n][1]+' '+NIVEIS[n][0]+'! Nova moldura desbloqueada'); confete(160); }
+  if(xpPend) xpTimer = setTimeout(salvarXP, 1500);
+}
+function contar(stat, n = 1){ if(!xpIni) return; localXP.stats[stat] = (localXP.stats[stat]||0) + n; perfis[uid] = {...perfis[uid], ...localXP}; verConquistas(); gravarLocal(); }
+function verConquistas(){ CONQ.forEach(c => { if(!localXP.conq[c[0]] && (localXP.stats[c[4]]||0) >= c[5]){ localXP.conq[c[0]] = Date.now(); ganharXP(c[6]); toast('🏆 Conquista: '+c[1]+' '+c[2]+(c[6] ? ' (+'+c[6]+' XP)' : '')); confete(90); gravarLocal(); } }); }
+function registrarMensagem(txt){
+  const ag = Date.now(), d = new Date();
+  if(ag - ultMsg > 3000){ ultMsg = ag; contar('msgs'); if(d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25)) contar('natal'); if(d.getHours() < 5) contar('noite'); }
+  ganharXP(2, 20000);
+  if(/[🎉🎊🎂]/u.test(txt)) confete(110);
+}
+function iniciarXP(){
+  const p = perfis[uid] || {}, dia = new Date().toLocaleDateString('sv'), ano = new Date().getFullYear();
+  localXP = {xp: p.xp||0, sem: p.sem || {k:'',n:0}, stats: {...(p.stats||{})}, conq: {...(p.conq||{})}, ultDia: p.ultDia || '', niverAno: p.niverAno || 0};
+  perfis[uid] = {...p, ...localXP};
+  if(localXP.ultDia !== dia){ localXP.ultDia = dia; contar('dias'); ganharXP(10); toast('🔥 Visita diária: +10 XP'); }
+  const md = hojeMD(), nomes = Object.entries(perfis).filter(([id,x]) => x.niver === md && id !== uid).map(([,x]) => x.nome);
+  if(perfis[uid].niver === md){ confete(220); toast('🎂 Parabéns, '+meuNome+'! Hoje o universo celebra-te'); if(localXP.niverAno !== ano){ localXP.niverAno = ano; ganharXP(50); gravarLocal(); } }
+  else if(nomes.length && !sessionStorage.getItem('niv'+md)){ sessionStorage.setItem('niv'+md,'1'); toast('🎂 Hoje é aniversário de '+nomes.join(', ')+'!'); confete(70); }
+}
+function salvarNiver(){
+  const v = $('niverIn').value; if(!v) return;
+  perfis[uid] = {...perfis[uid], niver: v.slice(5)};
+  update(ref(db,'perfis/'+uid), {uid, nome: meuNome, niver: v.slice(5)}).then(() => { toast('🎂 Aniversário guardado'); if(!(localXP.stats.niver)) contar('niver'); }).catch(() => toast('Não foi possível guardar'));
+}
+function confete(n = 140){
+  if(document.body.classList.contains('sem-anim')) return;
+  const cv = $('confete'), cx = cv.getContext('2d'), cs = ['#f43f5e','#facc15','#22d3ee','#a78bfa','#4ade80','#fb923c'];
+  cv.width = innerWidth; cv.height = innerHeight; cv.style.display = 'block';
+  const P = Array.from({length:n}, () => ({x:innerWidth/2 + (Math.random()-.5)*innerWidth*.3, y:innerHeight*.6, vx:(Math.random()-.5)*14, vy:-8 - Math.random()*12, r:3 + Math.random()*4, c:cs[Math.random()*6|0], a:Math.random()*6, va:(Math.random()-.5)*.4}));
+  let t = 0;
+  (function f(){ cx.clearRect(0,0,cv.width,cv.height); P.forEach(q => { q.vy += .35; q.x += q.vx; q.y += q.vy; q.vx *= .99; q.a += q.va; cx.save(); cx.translate(q.x,q.y); cx.rotate(q.a); cx.fillStyle = q.c; cx.fillRect(-q.r,-q.r/2,q.r*2,q.r); cx.restore(); }); if(++t < 200) requestAnimationFrame(f); else cv.style.display = 'none'; })();
+}
+// estilos de letra desbloqueáveis
+const nomeReq = q => q[0] === 'n' ? 'Nível '+NIVEIS[q[1]][0] : 'Conquista '+CONQ.find(c => c[0] === q[1])[2];
+function liberado(t, i, id){ if(!i || ehAdmin(id)) return true; const q = (t === 'f' ? REQF : REQE)[i]; return q[0] === 'n' ? nivelId(id) >= q[1] : !!perfis[id]?.conq?.[q[1]]; }
+function estiloDe(id, s){ s = s || {}; const f = +s.f || 0, e = +s.e || 0; return {f: liberado('f',f,id) ? f : 0, e: liberado('e',e,id) ? e : 0, c: (ehAdmin(id) || nivelId(id) >= 1) && /^#[0-9a-f]{6}$/i.test(s.c||'') ? s.c : ''}; }
+function atualizarPainelEstilo(){
+  const fill = (sel, lab, t) => { const v = sel.value; sel.innerHTML = lab.map((x,i) => { const ok = !uid || liberado(t,i,uid); return '<option value="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'':'🔒 ')+x+(ok?'':' — '+nomeReq((t === 'f' ? REQF : REQE)[i]))+'</option>'; }).join(''); sel.value = liberado(t,+v,uid) ? v : 0; };
+  fill($('eF'), ['Fonte padrão','Elegante','Manuscrita','Impacto','Máquina','Futurista','Cursiva Real'], 'f');
+  fill($('eE'), ['Sem efeito','Brilho','Degradê','Sombra','Pulsar','Arco-íris','Galáxia','Neon','Fogo','Ouro','Buraco Negro'], 'e');
+  $('eU').disabled = $('eC').disabled = !(ehAdmin(uid) || nivelId(uid) >= 1); $('painelEstilo').style.display = 'block';
+}
+// painel de progresso
+function abrirX(html, cheio){ const m = $('modalX'); m.innerHTML = html; m.className = cheio ? 'cheio' : ''; m.style.display = 'flex'; }
+function fecharX(){ $('modalX').style.display = 'none'; }
+function rankingHtml(ids){
+  const k = semanaKey(), L = ids.filter(id => perfis[id]?.nome).map(id => [id, perfis[id].sem?.k === k ? perfis[id].sem.n : 0]).sort((a,b) => b[1]-a[1]).slice(0,10);
+  return L.map(([id,n],i) => '<div class="rk"><b>'+(['🥇','🥈','🥉'][i] || (i+1)+'º')+'</b><span class="avaG">'+avatarHtml(id, perfis[id].avatar||'🙂')+'</span><span class="rkn">'+esc(perfis[id].nome)+selo(id)+'</span><span>'+n+' XP</span></div>').join('') || '<small>Ainda sem pontos esta semana.</small>';
+}
+const selo = id => seloNivel(id);
+function abrirXP(){
+  const xp = xpDe(uid), n = nivelDe(xp), nx = NIVEIS[n+1], a = NIVEIS[n][2], pc = nx ? Math.round((xp-a)/(nx[2]-a)*100) : 100;
+  const atv = moldAtiva(uid), molds = NM.map((nm,i) => { const k = i+1, ok = moldOk(uid,k); return '<div class="mo'+(ok?'':' bloq')+(atv===k?' sel':'')+'"'+(ok?' onclick="equiparMold('+k+')"':'')+'><span class="avaG"><i class="mold m'+k+'"></i></span><small>'+nm+(k>11?'<br>🔒 conquista':'')+'</small></div>'; }).join('')+'<div class="mo" onclick="equiparMold(0)"><span class="avaG">∅</span><small>Sem moldura</small></div>';
+  const conq = CONQ.map(c => { const ok = localXP.conq?.[c[0]], v = Math.min(localXP.stats?.[c[4]]||0, c[5]); return '<div class="cq'+(ok?'':' bloq')+'"><span>'+c[1]+'</span><b>'+c[2]+'</b><small>'+c[3]+'</small><small>'+(ok ? '✅ +'+c[6]+' XP' : v+'/'+c[5])+'</small></div>'; }).join('');
+  abrirX('<div class="cx"><div class="topo"><span class="avaG grande">'+avatarHtml(uid, meuAvatar)+'</span><div><b>'+esc(meuNome)+'</b><br>'+NIVEIS[n][1]+' <b>Nível '+(n+1)+' · '+NIVEIS[n][0]+'</b></div></div>'
+   +'<div class="xpbar"><i style="width:'+pc+'%"></i></div><small>'+xp+' XP'+(nx ? ' · faltam '+(nx[2]-xp)+' para '+nx[0] : ' · nível máximo 🕳️')+'</small>'
+   +'<h4>🖼️ Molduras</h4><div class="grade">'+molds+'</div><h4>🏆 Conquistas</h4><div class="grade c">'+conq+'</div>'
+   +'<h4>📊 Ranking da semana</h4>'+rankingHtml(Object.keys(perfis))
+   +'<h4>🎂 O meu aniversário</h4><div class="linha"><input type="date" id="niverIn" value="'+(perfis[uid]?.niver ? new Date().getFullYear()+'-'+perfis[uid].niver : '')+'"><button class="secundario" onclick="salvarNiver()">Guardar</button></div>'
+   +'<p class="linha"><button class="secundario" onclick="abrirEstado()">🌙 Publicar estado</button><button class="secundario" onclick="fecharX()">Fechar</button></p></div>');
+}
+// estados de 24 horas
+function faixaEstados(){
+  const md = hojeMD(), meu = estadosMap[uid], chip = (id, e, tx, clique, ring) => '<div class="chip-e" onclick="'+clique+'"><span class="avaG'+(ring?' ring':'')+'">'+avatarHtml(id, perfis[id]?.avatar || meuAvatar)+'</span><small>'+tx+'</small></div>';
+  let html = chip(uid, meu, vivo(meu) ? 'Meu estado' : '➕ Estado', vivo(meu) ? "verEstado('"+uid+"')" : 'abrirEstado()', vivo(meu));
+  Object.entries(estadosMap).filter(([id,e]) => id !== uid && vivo(e)).sort((a,b) => b[1].h - a[1].h).forEach(([id,e]) => html += chip(id, e, esc((perfis[id]?.nome||'').split(' ')[0]), "verEstado('"+id+"')", true));
+  Object.entries(perfis).filter(([id,x]) => x.niver === md).forEach(([id,x]) => html += chip(id, null, '🎂 '+esc((x.nome||'').split(' ')[0]), 'confete(80)', true));
+  const d = document.createElement('div'); d.className = 'faixa'; d.innerHTML = html; $('mensagens').appendChild(d);
+}
+function abrirEstado(){
+  bgSel = 0; abrirX('<div class="cx"><h4>🌙 Novo estado (dura 24 h)</h4><textarea id="eTxt" maxlength="140" rows="3" placeholder="O que se passa no teu universo?" style="width:100%;border-radius:14px;padding:10px"></textarea><div class="linha" id="eBgs">'
+   +[0,1,2,3,4,5].map(i => '<button class="sw eb'+i+(i?'':' sel')+'" onclick="escolherBg('+i+')"></button>').join('')+'</div><p class="linha"><button class="principal" onclick="publicarEstado()">Publicar</button></p></div>');
+}
+function escolherBg(i){ bgSel = i; [...$('eBgs').children].forEach((b,k) => b.classList.toggle('sel', k === i)); }
+function publicarEstado(){
+  const t = $('eTxt').value.trim().slice(0,140); if(!t) return;
+  set(ref(db,'estados/'+uid), {t, b:bgSel, h:Date.now()}).then(() => { contar('estados'); ganharXP(3); fecharX(); toast('🌙 Estado publicado'); }).catch(() => toast('Publica as novas regras do Firebase'));
+}
+function apagarEstado(){ remove(ref(db,'estados/'+uid)).catch(() => {}); fecharX(); }
+function verEstado(id){
+  const e = estadosMap[id]; if(!vivo(e)) return; const hrs = Math.max(1, Math.round((864e5 - (Date.now()-e.h))/36e5));
+  abrirX('<div class="eb eb'+(+e.b||0)+'" onclick="fecharX()"><div class="etop"><span class="avaG">'+avatarHtml(id, perfis[id]?.avatar||'🙂')+'</span><b>'+esc(perfis[id]?.nome||'')+'</b><small>expira em '+hrs+' h</small></div><div class="etxt">'+esc(e.t)+'</div>'
+   +(id === uid ? '<button class="secundario" onclick="event.stopPropagation();apagarEstado()">🗑️ Apagar</button>' : '')+'</div>', true);
+}
 function aplicarTextosMarca(){
   document.title = CONFIG_APP.nomeApp;
   $('uiTituloApp').textContent = CONFIG_APP.nomeApp;
@@ -541,10 +685,16 @@ async function entrar(){
     if(!prefsOk){ prefsOk = true; const pr = perfis[uid]?.prefs;
       if(pr){ try { restaurando = true; Object.entries(JSON.parse(pr)).forEach(([k,v]) => { try { localStorage.setItem(CONFIG_APP.prefixoStorage+k, v); } catch(e) {} }); if(reaplicarPrefs) reaplicarPrefs(); } catch(e) {} restaurando = false; }
       else sincronizarPrefs(); }
+    if(!xpIni){ xpIni = true; iniciarXP(); } else perfis[uid] = {...perfis[uid], ...localXP};
     $('meuAvatarTop').innerHTML = abaAtual==='dm' ? avatarHtml(amigo.uid, amigo.avatar) : avatarHtml(uid, meuAvatar);
     if(ultimas) ultimas();
   });
 
+  if(!obsGrupos._estados) obsGrupos._estados = onValue(ref(db,'estados'), s => {
+    estadosMap = s.val() || {};
+    if(estadosMap[uid] && !vivo(estadosMap[uid])) remove(ref(db,'estados/'+uid)).catch(() => {});
+    if(abaAtual === 'conversas' && ultimas) ultimas();
+  });
   if(!obsGrupos._lista) obsGrupos._lista = onValue(ref(db,'usuarioGrupos/'+uid), s => {
     const ids = Object.keys(s.val() || {});
     Object.keys(meusGrupos).filter(i => !ids.includes(i)).forEach(i => delete meusGrupos[i]);
@@ -639,7 +789,7 @@ function confirmarFoto(){
   processarConvite();
 }
 function abrirConfig(){
-  $('painelEstilo').style.display = ehAdmin(uid) ? 'block' : 'none';
+  atualizarPainelEstilo();
   $('configQuemSou').innerHTML = esc(meuAvatar+' '+meuNome)+' — '+tipo(uid)+'<br><small style="user-select:all;opacity:.7">ID: '+esc(uid)+'</small>';
   montarAvatares($('avataresConfig'));
   renderPainelFamiliaAdmin();
@@ -907,7 +1057,7 @@ function carregarMensagens(dados){
     }
     const editadaTag = m.editada ? '<span>editada</span>' : '';
     const cabecalhoAutor = (m.uid !== uid && abaAtual !== 'dm')
-      ? '<div class="autor">'+avatarHtml(m.uid, m.avatar)+' '+esc(m.nome)+(ehAdmin(m.uid)?' <span class="tag-admin">ADMIN</span>':'')+'</div>'
+      ? '<div class="autor">'+avatarHtml(m.uid, m.avatar)+' '+esc(m.nome)+seloNivel(m.uid)+(ehAdmin(m.uid)?' <span class="tag-admin">ADMIN</span>':'')+'</div>'
       : '';
 
     html += '<div class="msg'+(m.uid===uid?' eu':'')+'" data-id="'+id+'">'+
@@ -956,7 +1106,8 @@ function enviar(){
     return;
   }
   const dados = {uid, nome: meuNome, avatar: meuAvatar, texto: txt, hora: serverTimestamp()};
-  if(ehAdmin(uid)) dados.estilo = lerEstilo();
+  const est = estiloDe(uid, lerEstilo()); if((ehAdmin(uid) || xpDe(uid) >= 50) && (est.f || est.e || est.c)) dados.estilo = est;
+  registrarMensagem(txt);
   if(respostaAtual) dados.resposta = respostaAtual;
   push(ref(db, caminho()), dados).catch(() => { inp.value = txt; alert('Não foi enviada.'); });
   cancelarModoBarra();
@@ -967,6 +1118,7 @@ function reagir(emoji){
   if(!reagirAlvo) return;
   const atual = ultimoRender[reagirAlvo] && ultimoRender[reagirAlvo].reacoes ? ultimoRender[reagirAlvo].reacoes[uid] : null;
   set(ref(db, caminho()+'/'+reagirAlvo+'/reacoes/'+uid), atual === emoji ? null : emoji).catch(() => {});
+  if(atual !== emoji){ contar('reacoes'); ganharXP(1, 3000); }
   fecharBarraReacao();
 }
 function responderA(){
@@ -1067,7 +1219,7 @@ function carregarConversas(){
   $('mensagens').innerHTML = '';
   const titulo = t => $('mensagens').insertAdjacentHTML('beforeend','<div class="grupo-h">'+t+'</div>');
   itens.forEach((it, i) => {
-    if(i === 0) titulo('Grupos');
+    if(i === 0){ faixaEstados(); titulo('Grupos'); }
     if(i === 2 + gs.length) titulo('Contactos');
     const div = document.createElement('div'); div.className = 'conversa'; div.onclick = it.ir;
     const tagHtml = it.tag ? '<span class="tag-grupo '+it.tagClass+'">'+esc(it.tag)+'</span>' : '';
@@ -1093,7 +1245,7 @@ function carregarConversas(){
 }
 function sair(){
   desligar(); fecharBarraReacao(); cancelarModoBarra(); clearTimeout(digitandoTimer);
-  if(pararPerfis) pararPerfis(); pararPerfis = null; prefsOk = false;
+  if(pararPerfis) pararPerfis(); pararPerfis = null; prefsOk = false; xpIni = false;
   [pararLigacao, pararAmigos, pararOnlineGlobal, pararMembrosFam, pararPedidosFam].forEach(p => { if(p) p(); });
   pararLigacao = pararAmigos = pararOnlineGlobal = pararMembrosFam = pararPedidosFam = null;
   const eu = ref(db, 'online/'+uid);
@@ -1134,7 +1286,7 @@ async function gravar(){
     const leitor = new FileReader();
     leitor.onload = () => {
       const d = {uid, nome: meuNome, avatar: meuAvatar, texto: '🎤 Áudio', audio: leitor.result, hora: serverTimestamp()};
-      push(ref(db, destino), d).catch(() => toast('O áudio não foi enviado'));
+      push(ref(db, destino), d).then(() => { contar('audios'); ganharXP(5, 5000); }).catch(() => toast('O áudio não foi enviado'));
     };
     leitor.readAsDataURL(new Blob(partes, {type: rec.mimeType}));
   };
@@ -1153,7 +1305,7 @@ function pararGravacao(enviarAudio){
 }
 const lerEstilo = () => ({f: +$('eF').value, e: +$('eE').value, c: $('eU').checked ? $('eC').value : ''});
 function corpoHtml(m){
-  const s = ehAdmin(m.uid) && m.estilo || {};
+  const s = estiloDe(m.uid, m.estilo);
   const cor = /^#[0-9a-f]{6}$/i.test(s.c) ? ' style="color:'+s.c+'"' : '';
   return '<div class="corpo f'+(Number(s.f)||0)+' e'+(Number(s.e)||0)+'"'+cor+'>'+linkificar(m.texto)+'</div>';
 }
@@ -1177,7 +1329,7 @@ async function criarGrupo(){
     await set(ref(db,'gruposMembros/'+id+'/'+uid), k);
     await set(ref(db,'grupoInfo/'+id), g);
     await set(ref(db,'usuarioGrupos/'+uid+'/'+id), true);
-    meusGrupos[id] = g; irGrupo(id, g); infoGrupo();
+    meusGrupos[id] = g; contar('grupos'); ganharXP(20); irGrupo(id, g); infoGrupo();
   } catch(e) { toast('Não consegui criar. Publicaste as novas regras?'); }
 }
 async function processarConvite(){
@@ -1198,7 +1350,7 @@ async function infoGrupo(){
   const membros = Object.keys(b.val() || {});
   m.innerHTML = '<div style="background:var(--fundo);color:var(--texto);border-radius:20px;padding:16px;width:min(92vw,380px);max-height:85vh;overflow:auto"><h3>'+esc(g.emoji)+' '+esc(g.nome)+'</h3>'
     + '<p><small>Quem abrir este link entra direto no grupo:</small></p><input readonly value="'+esc(link)+'" style="width:100%" onfocus="this.select()">'
-    + '<div class="linha" id="gAcoes"></div><h4>Membros ('+membros.length+')</h4><div id="gMembros"></div></div>';
+    + '<div class="linha" id="gAcoes"></div><h4>🏆 Ranking da semana</h4>'+rankingHtml(membros)+'<h4>Membros ('+membros.length+')</h4><div id="gMembros"></div></div>';
   m.style.display = 'flex'; m.onclick = e => { if(e.target === m) m.style.display = 'none'; };
   const ac = $('gAcoes');
   botao(ac, '📤 Partilhar', 'secundario', () => navigator.share ? navigator.share({text:'Entra no meu grupo '+g.nome+': '+link}).catch(()=>{}) : navigator.clipboard.writeText(link).then(() => toast('Link copiado')));
@@ -1221,7 +1373,7 @@ async function infoGrupo(){
     $('gMembros').appendChild(d);
   });
 }
-Object.assign(window, {criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
@@ -1255,7 +1407,7 @@ document.addEventListener('visibilitychange', () => {
   if(!document.hidden && Object.keys(ultimoRender).length) marcarComoLidas(ultimoRender);
 });
 </script>
-<canvas id="neve" aria-hidden="true"></canvas><div id="luzes"></div>
+<canvas id="neve" aria-hidden="true"></canvas><canvas id="confete" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;display:none"></canvas><div id="modalX" onclick="if(event.target===this)fecharX()"></div><div id="luzes"></div>
 <div id="modalGrupo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:50"></div>
 <script>
 (function(){
