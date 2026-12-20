@@ -1,0 +1,25 @@
+{
+ "name": "Comunidade Chat",
+ "short_name": "CR7 Chat",
+ "start_url": "./cr7-social-v13-firebase.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b0a24",
+ "theme_color": "#1e1b4b",
+ "description": "Chat privado da comunidade",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
