@@ -331,6 +331,10 @@ body[data-theme=poente] header,body[data-theme=poente] nav{background:linear-gra
 .cb.bot{background:var(--barra);align-self:flex-start}.cb.eu{background:var(--cor1);color:#fff;align-self:flex-end}
 .cb button{display:block;margin-top:6px;font-size:12px;padding:5px 10px;border-radius:99px}
 .cosmo-sug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.cosmo-sug button{font-size:12px;padding:5px 10px;border-radius:99px}
+@media (max-width:899px){
+  #chat>#papel.on{display:block;position:absolute;left:0;right:0;width:100%;z-index:0;pointer-events:none}
+  body:not(.classico) #chat>#mensagens.wall-15{background:transparent;position:relative;z-index:1}
+}
 </style>
 </head>
 <body data-theme="verde">
@@ -1602,8 +1606,8 @@ const KB = [
  {id:'letras',k:['fonte','fontes','estilo da letra','efeito na letra','cor da letra','estilo das mensagens','neon','fogo','letra bonita'],t:'Fontes e efeitos para as tuas mensagens (Elegante, Manuscrita, Futurista, Neon, Fogo, Ouro, Buraco Negro...) desbloqueiam com o nível e as conquistas. Escolhe em Definições → Estilo das mensagens.',a:['config']},
  {id:'ranking',k:['ranking','classificacao','quem tem mais xp','top semanal'],t:'O ranking semanal mostra quem mais XP ganhou na semana. Vês o geral no painel 🏆 e o do grupo no ⓘ do grupo.',a:['xp']},
  {id:'temas',q:'Como mudo o tema?',k:['tema','temas','cor','cores','mudar cor','personalizar','personalizacao','modo escuro','escuro','claro'],t:'Definições → Aparência: escolhe o tema, uma cor personalizada, o papel de parede e o tamanho da letra. Há temas claros e escuros, e os especiais: Galáxia, Buraco Negro, Nebulosa, Hiperespaço, Natal, Noel, Gelo e Pôr do sol.',a:['config']},
- {id:'papel',k:['papel de parede','fundo','wallpaper','fundo animado','papel animado','gargantua','interestelar'],t:'Em Definições → Aparência há 15 papéis de parede. Os animados (Gargantua estilo Interestelar, Galáxias em movimento e Campo ao pôr do sol) só mexem no computador; no telemóvel aparecem como imagem.',a:['config']},
- {id:'poente',k:['por do sol','poente','campo','flores','relva','prado','voxel'],t:'O 🌅 modo Pôr do sol aplica o tema rosa-dourado e o papel de parede “Campo ao pôr do sol”: um prado de blocos com sol quadrado, nuvens que passam e relva que se afasta quando mexes o rato. Ativa em Definições → Temas especiais.',a:['config']},
+ {id:'papel',k:['papel de parede','fundo','wallpaper','fundo animado','papel animado','gargantua','interestelar'],t:'Em Definições → Aparência há 15 papéis de parede. O Campo ao pôr do sol anima no computador e no telemóvel (ajustado ao modo de desempenho). Gargantua (estilo Interestelar) e Galáxias em movimento animam só no computador; no telemóvel aparecem como imagem.',a:['config']},
+ {id:'poente',k:['por do sol','poente','campo','flores','relva','prado','voxel'],t:'O 🌅 modo Pôr do sol aplica o tema rosa-dourado e o papel de parede “Campo ao pôr do sol”: um prado de blocos com sol quadrado, nuvens que passam e relva que se afasta quando mexes o rato ou o dedo (no telemóvel também anima; no modo clássico fica uma imagem parada). Ativa em Definições → Temas especiais.',a:['config']},
  {id:'espaco',k:['galactico','modo galactico','espaco','galaxia','hiperespaco','nebulosa'],t:'Definições → Temas especiais → “🚀 Ativar modo Galáctico” aplica o tema e o papel de parede do espaço. O login também mostra galáxias, buraco negro e linhas de velocidade.',a:['config']},
  {id:'natal',k:['natal','neve','luzes','noel','arvore','pai natal'],t:'Definições → Temas especiais → 🎄 Natal: liga a neve ❄️ e as luzes 💡, ou usa “🎅 Ativar modo Natal completo”. No login há a contagem para o Natal.',a:['config']},
  {id:'diasnatal',k:['quantos dias para o natal','faltam dias para o natal','dias para natal'],t:() => { const d0 = new Date(), d = Math.round((new Date(d0.getFullYear(),11,25) - new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5); return d > 0 ? 'Faltam '+d+' dia(s) para o Natal 🎄' : d === 0 ? 'Hoje é Natal! 🎅 Feliz Natal!' : 'O Natal deste ano já passou. Até ao próximo! 🎄'; }},
@@ -1618,7 +1622,7 @@ const KB = [
  {id:'senha',k:['senha','password','palavra passe','nao sei a senha','esqueci a senha'],t:'A senha de entrada é dada por quem te convidou, ou entras pelo link de convite de um grupo (sem senha). A senha de administrador é só do dono do site.'},
  {id:'admin',k:['administrador','admin','sou admin','ser admin'],t:() => ehAdmin(uid) ? 'Sim, és Administrador do site 👑: aprovas pedidos do VIP/Família e tens todos os estilos de letra desbloqueados.' : 'Não és administrador do site. Nos grupos que tu crias, és o administrador 👑 desse grupo.'},
  {id:'secreto',q:'Como funciona o amigo secreto?',k:['amigo secreto','amigo invisivel','sorteio','presente','prenda'],t:'No grupo: ⓘ → 🎁 Amigo secreto. O administrador cria o evento, cada pessoa toca em Participar (e escreve os desejos), com 3 ou mais pessoas o administrador sorteia, e cada um toca no cartão para ver quem tirou.'},
- {id:'pc',k:['computador','pc','desktop','duas colunas','pesquisar conversas','pesquisa','layout'],t:'No computador o site abre em duas colunas: lista à esquerda (com pesquisa) e conversa à direita. Os papéis de parede animados só funcionam no computador.'},
+ {id:'pc',k:['computador','pc','desktop','duas colunas','pesquisar conversas','pesquisa','layout'],t:'No computador o site abre em duas colunas: lista à esquerda (com pesquisa) e conversa à direita. Gargantua e Galáxias em movimento só animam no computador; o Campo ao pôr do sol também anima no telemóvel.'},
  {id:'seguranca',q:'O site é seguro?',k:['seguranca','seguro','privacidade','dados','encriptado','hackers','invadir','quem ve as mensagens','vazar'],t:'Os dados ficam no Firebase (Google) com regras de acesso: cada pessoa só altera o que é seu, as conversas privadas só abrem para os dois participantes e os grupos só para os membros. Não há encriptação ponta a ponta, e o dono do projeto Firebase tem acesso técnico à base de dados. Nunca partilhes senhas no chat.'},
  {id:'conta',k:['apagar conta','apago a conta','apagar a conta','apagar os meus dados','apagar dados','eliminar conta','remover conta','sair da conta','sair do site','terminar sessao','logout'],t:'“🚪 Sair da conta” está em Definições → Conta. Para apagar os teus dados de vez, pede ao administrador do site.',a:['config']},
  {id:'limites',k:['limite','limites','tamanho maximo','quantos caracteres'],t:'Mensagem: até 400 caracteres. Áudio: até 60 segundos. Foto de perfil: é reduzida e comprimida automaticamente. Estado: texto curto com fundo de galáxia.'},
@@ -2094,7 +2098,7 @@ const CL = [{ax:1,c:'#F8D4B8',b:[[.83,.024,1.04,.127],[.74,.078,.8,.098],[.69,.0
     bl.sort((a,c) => a.q - c.q); cm = {W, H, q:PERF.q, bg, bl, pal};
   }
   function campo(t, dt){
-    if(!cm || cm.W !== W || cm.H !== H || cm.q !== PERF.q) montarCampo();
+    if(!cm || ((cm.W !== W || cm.H !== H || cm.q !== PERF.q) && (cm.q !== PERF.q || ((cm.ch = cm.ch || t) && t - cm.ch > .3)))) montarCampo();
     cx.globalCompositeOperation = 'source-over'; cx.drawImage(cm.bg, 0, 0, W, H);
     const span = W + H*.6, vel = H*.036;
     CL.forEach((cl, ci) => { const c0 = ((cl.ax*W + t*vel + H*.3) % span) - H*.3, col = hx(cl.c);
@@ -2121,9 +2125,11 @@ const CL = [{ax:1,c:'#F8D4B8',b:[[.83,.024,1.04,.127],[.74,.078,.8,.098],[.69,.0
   const __s3 = {t:0};
   function ciclo(now){
     if(__skip(__s3, now)){ requestAnimationFrame(ciclo); return; }
-    const ch = document.getElementById('chat'), tp = tipo(), ok = desk() && ch && ch.offsetParent && tp && !document.hidden && !__calm();
+    const ch = document.getElementById('chat'), tp = tipo(), ok = (desk() || tp === 15) && ch && ch.offsetParent && tp && !document.hidden && !__calm();
     cv.classList.toggle('on', !!ok);
     if(!ok){ setTimeout(() => requestAnimationFrame(ciclo), 400); return; }
+    const mm = document.getElementById('mensagens');
+    if(desk()){ cv.style.top = ''; cv.style.height = ''; } else if(mm){ cv.style.top = mm.offsetTop + 'px'; cv.style.height = mm.offsetHeight + 'px'; }
     if(cv.width !== Math.round(cv.clientWidth*dpr) || cv.height !== Math.round(cv.clientHeight*dpr)) ajustar();
     if(now - tc > 500){ tc = now; c1 = cor(getComputedStyle(document.body).getPropertyValue('--cor1')); }
     const parado = semAnim(), t = parado ? 40 : (now - t0)/1000, dt = parado ? 0 : Math.min(.05, (now - last)/1000); last = now;
