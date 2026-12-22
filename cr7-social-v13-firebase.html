@@ -138,8 +138,6 @@ select{padding:9px;border-radius:12px;background:var(--bolha-outro);color:var(--
 @keyframes pulsar{50%{opacity:.55}}
 
 #login{position:relative;overflow:hidden}
-#login::before,#login::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(55px);opacity:.38;pointer-events:none;animation:flutuar 11s ease-in-out infinite alternate}
-#login::before{background:#d98aa6;top:-70px;left:-80px}#login::after{background:#8d6ad0;bottom:-90px;right:-80px;animation-delay:-5s}
 #login>*{position:relative;z-index:1;animation:subir .7s cubic-bezier(.2,.8,.2,1) both}
 #login>:nth-child(2){animation-delay:.08s}#login>:nth-child(3){animation-delay:.16s}#login>:nth-child(4){animation-delay:.24s}#login>:nth-child(5){animation-delay:.32s}#login>:nth-child(6){animation-delay:.4s}#login>:nth-child(n+7){animation-delay:.5s}
 .logo-flutua{font-size:46px;animation:subir .7s both,balancar 3.2s ease-in-out .7s infinite}
@@ -315,8 +313,6 @@ details.cat>summary::after{content:"▾";transition:transform .25s;opacity:.7}de
 body[data-theme=poente]{--cor1:#D9776A;--cor2:#8A4B5A;--bolha-eu:#FAD4C0;--bolha-outro:#FFF6EE;--fundo:#FFF0E6;--barra:#F6DDD0;--texto:#3B2530;--subtexto:#8A6A66}
 body[data-theme=poente] header,body[data-theme=poente] nav{background:linear-gradient(110deg,#8A4B5A,#D9776A 55%,#F2A65A)}
 .wall-15{background:radial-gradient(circle at 20% 49%,#FFF7E8 0 2.6%,rgba(255,203,140,.9) 3%,transparent 13%),linear-gradient(180deg,#E2A8AE 0%,#F8A68E 48%,#6A8216 49.5%,#34500E 72%,#162404 100%)}
-#btnCosmo{position:absolute;right:14px;bottom:86px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--cor1);background:var(--fundo);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.6)}
-@media (min-width:900px){#btnCosmo{right:22px;bottom:96px}}
 .cosmo-log{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px 0}
 .cb{padding:8px 10px;border-radius:14px;font-size:13.5px;line-height:1.4;max-width:90%;white-space:pre-wrap}
 .cb.bot{background:var(--barra);align-self:flex-start}.cb.eu{background:var(--cor1);color:#fff;align-self:flex-end}
@@ -347,6 +343,40 @@ body.disco-on #chat>#mensagens.wall-16{background:transparent;position:relative;
 .q-op:hover{background:rgba(255,255,255,.18)}.q-op:active{transform:scale(.98)}
 .q-pg{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.q-pg i{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.q-pg i.on{background:#ffd34d}
 .q-sk{background:none;border:0;color:rgba(255,255,255,.7);margin-top:10px;cursor:pointer;text-decoration:underline;font-size:14px}
+nav button[hidden]{display:none!important}
+nav button small{font-size:11px}
+@media (max-width:899px){
+  #chat>nav{order:99;display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  #chat>nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:12px;background:transparent}
+  #chat>nav button span{font-size:21px;line-height:1}
+  body.em-chat #chat>nav{display:none}
+}
+@media (min-width:900px){#chat>nav button{display:flex;flex-direction:column;align-items:center;gap:1px}}
+.msg.prim{margin-top:6px}.msg.cont{margin-top:-4px;border-top-left-radius:5px}.msg.eu.cont{border-top-left-radius:12px;border-top-right-radius:5px}
+.check.pend{opacity:.7}
+.aud{display:flex;align-items:center;gap:8px;min-width:190px}.aud-b{width:34px;height:34px;border-radius:50%;background:var(--cor1);color:#fff;font-size:14px;padding:0;flex:none}
+.aud-t{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.3);cursor:pointer;position:relative}.aud-t i{display:block;height:100%;width:0;border-radius:3px;background:var(--cor1)}
+.aud-d{font-size:11px;opacity:.75;min-width:34px;text-align:right}
+.msg-img{display:block;max-width:100%;max-height:300px;border-radius:10px;cursor:zoom-in}
+.lk{display:flex;gap:8px;align-items:center;margin-top:6px;padding:6px;border-radius:10px;background:rgba(127,127,127,.12);text-decoration:none;color:inherit;overflow:hidden}
+.lk img{width:92px;height:52px;object-fit:cover;border-radius:8px;flex:none}.lk-i{font-size:22px;padding:0 6px}.lk-t{display:flex;flex-direction:column;min-width:0}.lk-t b{font-size:13px}.lk-t small{opacity:.65;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-ov{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5);animation:uiFade .18s}
+@keyframes uiFade{from{opacity:0}}
+.ui-card{background:var(--fundo);color:var(--texto);border-radius:20px;padding:18px;width:min(100%,360px);box-shadow:0 20px 50px -12px rgba(0,0,0,.7)}
+.ui-card h3{margin:0 0 6px}.ui-card p{margin:6px 0 12px;white-space:pre-wrap;line-height:1.4}
+.ui-in{width:100%;box-sizing:border-box;border-radius:12px;padding:10px;margin-bottom:12px}.ui-bt{display:flex;gap:8px;justify-content:flex-end}
+.ui-ov.sheet{align-items:flex-end;padding:0}.ui-sheet{width:100%;max-width:520px;background:var(--fundo);color:var(--texto);border-radius:22px 22px 0 0;padding:10px 12px calc(16px + env(safe-area-inset-bottom,0px));animation:uiSobe .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes uiSobe{from{transform:translateY(40px);opacity:0}}
+.ui-grip{display:block;width:40px;height:4px;border-radius:2px;background:rgba(127,127,127,.4);margin:0 auto 8px}
+.ui-sheet button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;background:none;color:inherit;font-size:15px;text-align:left;border-radius:12px}.ui-sheet button:active{background:var(--barra)}.ui-sheet button span{font-size:20px;width:28px;text-align:center}
+.ui-ov.foto{background:rgba(0,0,0,.88);cursor:zoom-out}.ui-ov.foto img{max-width:100%;max-height:100%;border-radius:8px}
+#barraReacao.aberta{display:flex;position:fixed;z-index:90;width:max-content;max-width:min(94vw,380px);border:1px solid var(--borda);border-radius:18px;box-shadow:0 14px 34px -8px rgba(0,0,0,.55);animation:uiFade .15s}
+.sk{padding:10px;display:flex;flex-direction:column;gap:10px}.sk i,.sk b{display:block;border-radius:14px;background:linear-gradient(90deg,var(--bolha-outro) 25%,var(--barra) 50%,var(--bolha-outro) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.sk-l,.sk-r{height:38px;width:62%}.sk-r{align-self:flex-end;width:48%}.sk-l.w2{width:74%;height:52px}
+.sk-row{display:flex;gap:12px;align-items:center}.sk-row i{width:46px;height:46px;border-radius:50%;flex:none}.sk-row b{flex:1;height:34px}
+body:not(.perf-baixa):not(.classico) :is(#inputArea,#respostaBar,#barraReacao.aberta,.ui-card,.ui-sheet,.cosmo-card,#cardTrad){backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);background-color:color-mix(in srgb,var(--fundo) 82%,transparent)}
+body.perf-baixa #hiper{display:none}
 </style>
 </head>
 <body data-theme="verde">
@@ -383,7 +413,6 @@ body.disco-on #chat>#mensagens.wall-16{background:transparent;position:relative;
 
   <section id="chat">
     <canvas id="cosmos" aria-hidden="true"></canvas>
-    <button id="btnCosmo" onclick="cosmoChat()" aria-label="Assistente Cosmo">🤖</button>
     <header>
       <button id="btnVoltar" onclick="mostrarAba('conversas')" aria-label="Voltar">←</button>
       <div class="avatar-top" id="meuAvatarTop">💬</div>
@@ -391,19 +420,19 @@ body.disco-on #chat>#mensagens.wall-16{background:transparent;position:relative;
         <b id="tituloChat"></b>
         <span class="head-sub" id="subTitulo"></span>
       </div>
+      <button class="btn-top" id="btnCosmo" onclick="cosmoChat()" aria-label="Assistente Cosmo">🤖</button>
       <button class="btn-top" onclick="abrirXP()" aria-label="Progresso">🏆</button>
       <button class="btn-top" onclick="abrirConfig()" aria-label="Definições">
         ⚙️<span class="badge-top" id="badgeAdmin">0</span>
       </button>
-      <select id="selIdioma" class="idioma" onchange="mudarIdioma(this.value)" aria-label="Idioma"><option value="pt">🇵🇹 PT</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option></select>
+      
       <button id="btnGrupo" onclick="infoGrupo()" aria-label="Info do grupo" style="display:none;background:none;color:#fff;font-size:20px">ⓘ</button>
     </header>
     <nav>
-      <button id="navConversas" onclick="mostrarAba('conversas')">💬 Chats</button>
-      <button id="navAmigosGrupo" onclick="mostrarAba('amigosGrupo')"></button>
-      <button id="navFamilia" onclick="mostrarAba('familia')"></button>
-      <button id="navPessoas" onclick="mostrarAba('pessoas')">👥 Online</button>
-      <button id="navAmigos" onclick="mostrarAba('amigos')">❤️ Contatos</button>
+      <button id="navConversas" onclick="mostrarAba('conversas')"><span>💬</span><small>Conversas</small></button>
+      <button id="navPessoas" onclick="mostrarAba('pessoas')"><span>👥</span><small>Pessoas</small></button>
+      <button id="navMais" onclick="abrirMais()"><span>☰</span><small>Mais</small></button>
+      <button id="navAmigosGrupo" hidden></button><button id="navFamilia" hidden></button><button id="navAmigos" hidden></button>
     </nav>
     <canvas id="papel" aria-hidden="true"></canvas>
     <canvas id="disco" aria-hidden="true"></canvas>
@@ -430,6 +459,7 @@ body.disco-on #chat>#mensagens.wall-16{background:transparent;position:relative;
     </div>
     <div id="inputArea">
       <input id="texto" placeholder="Mensagem" maxlength="400" autocomplete="off">
+      <button id="btnFoto" onclick="document.getElementById('fotoMsg').click()" aria-label="Enviar foto">📷</button><input type="file" accept="image/*" id="fotoMsg" hidden onchange="enviarFoto(this)">
       <button id="btnMic" onclick="gravar()" aria-label="Gravar áudio">🎤</button>
       <button id="btnEnviar" onclick="enviar()" aria-label="Enviar">➤</button>
     </div>
@@ -788,7 +818,7 @@ async function entrar(viaGoogle){
   iniciarSom(); viaGoogle = viaGoogle === true; let googleNome = '';
   const nome = $('nome').value.trim();
   const senhaDigitada = $('senha').value.trim();
-  if(!nome && !viaGoogle){ alert('Escreve o teu nome primeiro!'); return; }
+  if(!nome && !viaGoogle){ uiAviso('Escreve o teu nome primeiro!'); return; }
 
   try {
     if(!db){
@@ -809,7 +839,7 @@ async function entrar(viaGoogle){
     }
     if(!u) u = (await signInAnonymously(auth)).user;
     uid = u.uid; googleNome = u.displayName || '';
-  } catch(e) { alert('Erro no Firebase: ' + (e.code || e.message)); return; }
+  } catch(e) { uiAviso('Erro no Firebase: ' + (e.code || e.message)); return; }
 
   if(senhaDigitada !== CONFIG_APP.senhaMembro && !new URLSearchParams(location.search).has('k')){
     // a senha de administrador é verificada pelo Firebase, não está no código
@@ -817,7 +847,7 @@ async function entrar(viaGoogle){
       await set(ref(db,'chaveAdmin/'+uid), senhaDigitada);
       await set(ref(db,'admins/'+uid), true);
       await remove(ref(db,'chaveAdmin/'+uid));
-    } catch(e) { alert('Senha incorreta.\n\nSe és o Administrador: confirma que o campo segredoAdmin existe na raiz do Firebase e que publicaste as regras v4.'); return; }
+    } catch(e) { uiAviso('Senha incorreta.\n\nSe és o Administrador: confirma que o campo segredoAdmin existe na raiz do Firebase e que publicaste as regras v4.'); return; }
   }
 
   meuNome = nome || (googleNome || 'Utilizador').split(' ')[0].slice(0,20);
@@ -987,7 +1017,7 @@ function pedirEntradaFamilia(){
   }).then(() => {
     toast('Pedido enviado ao '+CONFIG_APP.nomeAdminPadrao+'!');
   }).catch(() => {
-    alert('Não foi possível enviar o pedido. Verifica as regras do Firebase.');
+    uiAviso('Não foi possível enviar o pedido. Verifica as regras do Firebase.');
   });
 }
 function cancelarPedidoFamilia(){
@@ -997,13 +1027,13 @@ function aprovarFamilia(idReq, info){
   const updates = {};
   updates['familia/membros/'+idReq] = {nome: info.nome || 'Membro', avatar: info.avatar || '❤️', aprovadoEm: serverTimestamp()};
   updates['familia/pedidos/'+idReq] = null;
-  update(ref(db), updates).then(() => toast((info.nome||'Membro')+' entrou no '+CONFIG_APP.nomeCardPrivado+'!')).catch(() => alert('Erro ao aprovar.'));
+  update(ref(db), updates).then(() => toast((info.nome||'Membro')+' entrou no '+CONFIG_APP.nomeCardPrivado+'!')).catch(() => uiAviso('Erro ao aprovar.'));
 }
 function recusarFamilia(idReq){
   remove(ref(db, 'familia/pedidos/'+idReq)).then(() => toast('Pedido recusado')).catch(()=>{});
 }
-function removerMembroFamilia(idMem, nomeMem){
-  if(!confirm('Remover '+nomeMem+' do '+CONFIG_APP.nomeCardPrivado+'?')) return;
+async function removerMembroFamilia(idMem, nomeMem){
+  if(!await uiConfirmar('Remover '+nomeMem+' do '+CONFIG_APP.nomeCardPrivado+'?')) return;
   remove(ref(db, 'familia/membros/'+idMem)).then(() => toast(nomeMem+' removido')).catch(()=>{});
 }
 
@@ -1048,6 +1078,7 @@ function montarDefinicoes(){
     salvarPref('estilo', JSON.stringify({f:$('eF').value, e:$('eE').value, u:$('eU').checked, c:$('eC').value})))));
 }
 function desligar(){
+  pararAudio();
   [parar, pararDigitando, pararVisto].forEach(p => { if(p) p(); });
   parar = pararDigitando = pararVisto = ultimas = null;
   atualizarSubHeader('');
@@ -1106,9 +1137,10 @@ function mostrarAba(aba){
   if(aba === 'familia') textoSubBase = temAcessoFamilia() ? 'grupo privado · '+Object.keys(onlineMap).length+' online' : 'acesso restrito';
   atualizarSubHeader(''); atualizarLateral();
 
-  ['conversas','amigosGrupo','familia','pessoas','amigos'].forEach(a => $('nav'+a[0].toUpperCase()+a.slice(1)).classList.toggle('ativa', a===aba || ((aba==='dm'||aba==='grupo')&&a==='conversas')));
+  $('navConversas').classList.toggle('ativa', ['conversas','amigosGrupo','familia','grupo','dm'].includes(aba)); $('navPessoas').classList.toggle('ativa', aba === 'pessoas'); $('navMais').classList.toggle('ativa', aba === 'amigos');
+  document.body.classList.toggle('em-chat', ['amigosGrupo','familia','grupo','dm'].includes(aba));
   $('inputArea').style.display = (aba==='pessoas'||aba==='amigos'||aba==='conversas') ? 'none' : 'flex';
-  aviso('🔄 A carregar...');
+  skeleton(aba);
 
   if(aba === 'amigos'){ ultimas = () => carregarAmigos(); ultimas(); return; }
   if(aba === 'conversas'){ if(desk()){ aviso('💬 Seleciona uma conversa na lista'); ultimas = () => atualizarLateral(); } else ultimas = () => carregarConversas(); ultimas(); return; }
@@ -1169,54 +1201,64 @@ function marcarComoLidas(dados){
   });
 }
 
+const cacheMsg = new Map(), pendentes = new Set();
+const primeira = (ant, m) => !(ant && !ant.apagada && !m.apagada && ant.uid === m.uid && (m.hora || 0) - (ant.hora || 0) < 300000 && !m.resposta);
+function reconciliar(box, itens, cache, criar){
+  const vivos = new Set(itens.map(i => i.k));
+  cache.forEach((c, k) => { if(!vivos.has(k)){ c.el.remove(); cache.delete(k); } });
+  let cursor = box.firstElementChild;
+  itens.forEach(it => {
+    const c = cache.get(it.k); let el;
+    if(c && c.html === it.html) el = c.el;
+    else { el = criar(it.html); if(c){ if(c.el === cursor) cursor = cursor.nextElementSibling; c.el.remove(); } cache.set(it.k, {html:it.html, el}); }
+    if(el === cursor) cursor = cursor.nextElementSibling; else box.insertBefore(el, cursor);
+  });
+  while(cursor){ const n = cursor.nextElementSibling; cursor.remove(); cursor = n; }
+}
+function cartaoLink(txt){
+  const mm = /https?:\/\/[^\s<]+/.exec(txt || ''); if(!mm) return '';
+  let u; try { u = new URL(mm[0]); } catch(e) { return ''; } if(!/^https?:$/.test(u.protocol)) return '';
+  const host = u.hostname.replace(/^www\./, ''); let yt = '';
+  if(/(^|\.)youtube\.com$/.test(host)) yt = u.searchParams.get('v') || (/^\/shorts\/([\w-]{6,})/.exec(u.pathname) || [])[1] || ''; else if(host === 'youtu.be') yt = u.pathname.slice(1);
+  yt = /^[\w-]{6,15}$/.test(yt) ? yt : '';
+  return '<a class="lk" href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+(yt ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+yt+'/mqdefault.jpg">' : '<span class="lk-i">🔗</span>')+'<span class="lk-t"><b>'+esc(host)+'</b><small>'+esc((u.pathname + u.search).slice(0, 48))+'</small></span></a>';
+}
+function htmlMsg(id, m, prim){
+  const cls = (m.uid === uid ? ' eu' : '')+(prim ? ' prim' : ' cont');
+  if(m.apagada) return '<div class="msg apagada'+cls+'" data-id="'+id+'">🚫 Mensagem apagada</div>';
+  const reacoes = m.reacoes || {}, contagem = {};
+  Object.values(reacoes).forEach(e => contagem[e] = (contagem[e] || 0) + 1);
+  const chips = Object.entries(contagem).map(([e, n]) => '<span class="chip'+(reacoes[uid] === e ? ' minha' : '')+'">'+e+' '+n+'</span>').join('');
+  const citada = m.resposta ? '<div class="citada"><b>'+esc(m.resposta.nome)+'</b><span>'+esc(m.resposta.texto)+'</span></div>' : '';
+  let check = '';
+  if(m.uid === uid){
+    if(pendentes.has(id)) check = '<span class="check pend" title="A enviar">🕒</span>';
+    else { const leitores = m.lidaPor ? Object.keys(m.lidaPor).filter(k => k !== uid) : [], lida = abaAtual === 'dm' ? leitores.includes(amigo.uid) : leitores.length > 0; check = '<span class="check'+(lida ? ' lida' : '')+'">✓✓</span>'; }
+  }
+  const cab = (prim && m.uid !== uid && abaAtual !== 'dm') ? '<div class="autor">'+avatarHtml(m.uid, m.avatar)+' '+esc(m.nome)+seloNivel(m.uid)+(ehAdmin(m.uid) ? ' <span class="tag-admin">ADMIN</span>' : '')+'</div>' : '';
+  let corpo;
+  if(m.audio && m.audio.startsWith('data:audio/')) corpo = '<div class="aud" data-k="'+id+'"><button class="aud-b" type="button" aria-label="Reproduzir">▶</button><div class="aud-t"><i></i></div><span class="aud-d">0:00</span></div>';
+  else if(m.img && m.img.startsWith('data:image/jpeg;base64,')) corpo = '<img class="msg-img" loading="lazy" alt="Foto" src="'+esc(m.img)+'">';
+  else corpo = corpoHtml(m)+cartaoLink(m.texto);
+  return '<div class="msg'+cls+'" data-id="'+id+'">'+cab+citada+corpo+(chips ? '<div class="reacoes">'+chips+'</div>' : '')+'<div class="meta">'+(m.editada ? '<span>editada</span>' : '')+'<span>'+formatarHora(m.hora)+'</span>'+check+'</div></div>';
+}
 function carregarMensagens(dados){
   const box = $('mensagens');
   const ids = Object.keys(dados).sort((a,b) => (dados[a].hora||0) - (dados[b].hora||0) || a.localeCompare(b));
   const antesIds = Object.keys(ultimoRender);
   ultimoRender = dados;
-  const estavaNoFim = box.scrollHeight - box.scrollTop - box.clientHeight < 90 || box.textContent.includes('A carregar');
-  if(!ids.length) return aviso('👋 Sê o primeiro a escrever neste grupo.');
-
-  let ultimoDia = '', html = '';
+  const estavaNoFim = box.scrollHeight - box.scrollTop - box.clientHeight < 90 || !!box.querySelector('.sk');
+  if(!ids.length){ cacheMsg.clear(); return aviso('👋 Sê o primeiro a escrever neste grupo.'); }
+  for(const c of cacheMsg.values()) if(c.el.parentNode !== box){ cacheMsg.clear(); box.innerHTML = ''; break; }
+  box.querySelectorAll('.vazio,.sk').forEach(x => x.remove());
+  const itens = []; let ultimoDia = '', ant = null;
   ids.forEach(id => {
-    const m = dados[id];
-    const dia = formatarDia(m.hora);
-    if(dia !== ultimoDia){
-      html += '<div class="data-sep">'+esc(dia)+'</div>';
-      ultimoDia = dia;
-    }
-    if(m.apagada){
-      html += '<div class="msg apagada'+(m.uid===uid?' eu':'')+'" data-id="'+id+'">🚫 Mensagem apagada</div>';
-      return;
-    }
-    const hora = formatarHora(m.hora);
-    const reacoes = m.reacoes || {}, contagem = {};
-    Object.values(reacoes).forEach(e => contagem[e] = (contagem[e]||0)+1);
-    const chips = Object.entries(contagem).map(([e,n]) => '<span class="chip'+(reacoes[uid]===e?' minha':'')+'">'+e+' '+n+'</span>').join('');
-    const citada = m.resposta ? '<div class="citada"><b>'+esc(m.resposta.nome)+'</b><span>'+esc(m.resposta.texto)+'</span></div>' : '';
-
-    let checkHtml = '';
-    if(m.uid === uid){
-      const leitores = m.lidaPor ? Object.keys(m.lidaPor).filter(k => k !== uid) : [];
-      const lida = abaAtual === 'dm' ? leitores.includes(amigo.uid) : leitores.length > 0;
-      checkHtml = '<span class="check'+(lida?' lida':'')+'">'+(m.hora ? '✓✓' : '✓')+'</span>';
-    }
-    const editadaTag = m.editada ? '<span>editada</span>' : '';
-    const cabecalhoAutor = (m.uid !== uid && abaAtual !== 'dm')
-      ? '<div class="autor">'+avatarHtml(m.uid, m.avatar)+' '+esc(m.nome)+seloNivel(m.uid)+(ehAdmin(m.uid)?' <span class="tag-admin">ADMIN</span>':'')+'</div>'
-      : '';
-
-    html += '<div class="msg'+(m.uid===uid?' eu':'')+'" data-id="'+id+'">'+
-      cabecalhoAutor + citada +
-      (m.audio && m.audio.startsWith('data:audio/') ? '<audio controls src="'+esc(m.audio)+'"></audio>' : corpoHtml(m))+
-      (chips ? '<div class="reacoes">'+chips+'</div>' : '')+
-      '<div class="meta">'+editadaTag+'<span>'+hora+'</span>'+checkHtml+'</div></div>';
+    const m = dados[id], dia = formatarDia(m.hora);
+    if(dia !== ultimoDia){ itens.push({k:'d:'+dia, html:'<div class="data-sep">'+esc(dia)+'</div>'}); ultimoDia = dia; ant = null; }
+    itens.push({k:id, html:htmlMsg(id, m, primeira(ant, m))}); ant = m;
   });
-
-  const audios = {};
-  box.querySelectorAll('audio').forEach(x => audios[x.closest('.msg').dataset.id] = x);
-  box.innerHTML = html;
-  box.querySelectorAll('audio').forEach(x => { const v = audios[x.closest('.msg').dataset.id]; if(v) x.replaceWith(v); });
+  reconciliar(box, itens, cacheMsg, html => { const t = document.createElement('div'); t.innerHTML = html; return t.firstElementChild; });
+  audSync();
   if(estavaNoFim){
     box.scrollTop = box.scrollHeight;
     novasNaoVistas = 0;
@@ -1248,14 +1290,14 @@ function enviar(){
   if(editandoId){
     const idAlvo = editandoId;
     cancelarModoBarra();
-    update(ref(db, caminho()+'/'+idAlvo), {texto: txt, editada: true}).then(() => toast('Mensagem editada')).catch(() => alert('Não foi possível editar.'));
+    update(ref(db, caminho()+'/'+idAlvo), {texto: txt, editada: true}).then(() => toast('Mensagem editada')).catch(() => uiAviso('Não foi possível editar.'));
     return;
   }
   const dados = {uid, nome: meuNome, avatar: meuAvatar, texto: txt, hora: serverTimestamp()};
   const est = estiloDe(uid, lerEstilo()); if((ehAdmin(uid) || xpDe(uid) >= 50) && (est.f || est.e || est.c)) dados.estilo = est;
   registrarMensagem(txt);
   if(respostaAtual) dados.resposta = respostaAtual;
-  push(ref(db, caminho()), dados).catch(() => { inp.value = txt; alert('Não foi enviada.'); });
+  enviarOtimista(ref(db, caminho()), dados).catch(() => { inp.value = txt; uiAviso('Não foi enviada.'); });
   cancelarModoBarra();
   clearTimeout(digitandoTimer); remove(ref(db,'digitando/'+salaKey()+'/'+uid)).catch(()=>{});
 }
@@ -1301,22 +1343,22 @@ function editarMsg(){
   fecharBarraReacao();
   $('texto').focus();
 }
-function apagarMsg(){
+async function apagarMsg(){
   if(!reagirAlvo) return;
   const m = ultimoRender[reagirAlvo];
   if(!m || m.uid !== uid){ toast('Só podes apagar as tuas mensagens.'); fecharBarraReacao(); return; }
-  if(!confirm('Apagar esta mensagem para todos?')) { fecharBarraReacao(); return; }
-  update(ref(db, caminho()+'/'+reagirAlvo), {apagada: true, audio: null, texto: '🚫 Mensagem apagada'}).catch(() => alert('Não foi possível apagar.'));
+  if(!await uiConfirmar('Apagar esta mensagem para todos?')) { fecharBarraReacao(); return; }
+  update(ref(db, caminho()+'/'+reagirAlvo), {apagada: true, audio: null, img: null, texto: '🚫 Mensagem apagada'}).catch(() => uiAviso('Não foi possível apagar.'));
   fecharBarraReacao();
 }
 
 function adicionarAmigoFirebase(p){
   set(ref(db, 'usuarios/'+uid+'/amigos/'+p.uid), {uid: p.uid, nome: p.nome, avatar: p.avatar})
     .then(() => toast(p.nome+' adicionado aos contactos!'))
-    .catch(() => alert('Erro ao guardar contacto no Firebase.'));
+    .catch(() => uiAviso('Erro ao guardar contacto no Firebase.'));
 }
-function removerAmigoFirebase(idAmigo, nomeAmigo){
-  if(!confirm('Remover '+nomeAmigo+' dos contactos?')) return;
+async function removerAmigoFirebase(idAmigo, nomeAmigo){
+  if(!await uiConfirmar('Remover '+nomeAmigo+' dos contactos?')) return;
   remove(ref(db, 'usuarios/'+uid+'/amigos/'+idAmigo)).then(() => toast('Contacto removido')).catch(()=>{});
 }
 
@@ -1437,7 +1479,7 @@ async function gravar(){
     const leitor = new FileReader();
     leitor.onload = () => {
       const d = {uid, nome: meuNome, avatar: meuAvatar, texto: '🎤 Áudio', audio: leitor.result, hora: serverTimestamp()};
-      push(ref(db, destino), d).then(() => { contar('audios'); ganharXP(5, 5000); }).catch(() => toast('O áudio não foi enviado'));
+      enviarOtimista(ref(db, destino), d).then(() => { contar('audios'); ganharXP(5, 5000); }).catch(() => toast('O áudio não foi enviado'));
     };
     leitor.readAsDataURL(new Blob(partes, {type: rec.mimeType}));
   };
@@ -1473,7 +1515,7 @@ async function convidar(){
 const novoToken = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2,'0')).join('');
 function irGrupo(id, g){ grupoAtual = {id, ...g}; mostrarAba('grupo'); }
 async function criarGrupo(){
-  const nome = (prompt('Nome do teu grupo:') || '').trim().slice(0,40); if(!nome) return;
+  const nome = ((await uiPedir('Nome do teu grupo:', 'Ex.: Turma do Natal')) || '').trim().slice(0,40); if(!nome) return;
   const id = push(ref(db,'grupoInfo')).key, k = novoToken(), g = {nome, emoji:'👥', dono:uid};
   try {
     await set(ref(db,'grupos/'+id), {dono:uid, convite:k});
@@ -1508,7 +1550,7 @@ async function infoGrupo(){
   botao(ac, '🎁 Amigo secreto', 'secundario', () => { m.style.display = 'none'; abrirAS(); });
   if(dono) botao(ac, '🔄 Novo link', 'secundario', async () => { await update(ref(db,'grupos/'+g.id), {convite: novoToken()}); toast('Link antigo deixou de funcionar'); infoGrupo(); });
   botao(ac, dono ? '🗑️ Apagar grupo' : '🚪 Sair', 'secundario', async () => {
-    if(!confirm(dono ? 'Apagar o grupo para todos?' : 'Sair deste grupo?')) return;
+    if(!await uiConfirmar(dono ? 'Apagar o grupo para todos?' : 'Sair deste grupo?')) return;
     try {
       if(dono){ for(const c of ['gruposMsgs','gruposMembros','grupoInfo','grupos']) await remove(ref(db, c+'/'+g.id)); }
       else await remove(ref(db,'gruposMembros/'+g.id+'/'+uid));
@@ -1562,12 +1604,12 @@ const asSair = () => asFim(() => remove(asRef('asPartes/'+asGid()+'/'+uid)));
 const asDesejo = () => asFim(async () => { await update(asRef('asPartes/'+asGid()+'/'+uid), {desejo:($('asDesejo').value || '').slice(0,160)}); toast('Guardado'); });
 const asSortear = () => asFim(async () => {
   const ids = asCache.ids; if(ids.length < 3){ toast('Precisas de pelo menos 3 participantes'); return; }
-  if(!confirm('Sortear agora? Depois ninguém pode entrar nem sair.')) return;
+  if(!await uiConfirmar('Sortear agora? Depois ninguém pode entrar nem sair.')) return;
   const pares = sortearPares(ids), up = {}; ids.forEach(u => up['asPar/'+asGid()+'/'+u] = pares[u]); up['amigoSecreto/'+asGid()+'/estado'] = 'sorteado';
   await update(ref(db), up); toast('🎲 Sorteio feito!');
 });
 const asRefazer = () => asFim(() => update(ref(db), {['amigoSecreto/'+asGid()+'/estado']:'aberto', ['asPar/'+asGid()]:null}));
-const asCancelar = () => asFim(async () => { if(!confirm('Cancelar o amigo secreto deste grupo?')) return; await update(ref(db), {['amigoSecreto/'+asGid()]:null, ['asPartes/'+asGid()]:null, ['asPar/'+asGid()]:null}); });
+const asCancelar = () => asFim(async () => { if(!await uiConfirmar('Cancelar o amigo secreto deste grupo?')) return; await update(ref(db), {['amigoSecreto/'+asGid()]:null, ['asPartes/'+asGid()]:null, ['asPar/'+asGid()]:null}); });
 function asRevelar(){
   const {P, par} = asCache, c = $('asCarta'), q = P[par] || {};
   c.className = 'as-carta virada'; c.onclick = null;
@@ -1577,7 +1619,7 @@ function asRevelar(){
 const $$ = s => [...document.querySelectorAll(s)], achar = t => $$('button').find(b => b.textContent.includes(t) && b.offsetParent);
 const TUT = [
  {e:'👋', t:'Olá, eu sou o Cosmo!', x:'Sou o assistente do site e mostro-te tudo em poucos passos. Podes saltar quando quiseres e voltar a ver isto em Definições → Ajuda e tutorial.'},
- {e:'💬', t:'Conversas', x:'Na lista ficam os teus grupos e contactos. Toca numa conversa para a abrir. Os separadores no topo levam ao Grupo Geral, ao VIP, às pessoas online e aos contactos.', hl:() => $$('#chat nav button')[0]},
+ {e:'💬', t:'Conversas', x:'Na lista ficam os teus grupos e contactos (incluindo o Grupo Geral e o VIP). Em baixo tens 3 separadores: Conversas, Pessoas e Mais (contactos, níveis, definições e ajuda).', hl:() => $$('#chat nav button')[0]},
  {e:'➕', t:'Criar grupos', x:'No fim da lista toca em “Criar grupo”. Dentro do grupo, o botão ⓘ mostra o link de convite: quem o abrir entra direto no teu grupo. Como criador, és o administrador 👑.', hl:() => achar('Criar grupo')},
  {e:'💌', t:'Mensagens', x:'Escreve em baixo e envia com ➤. Toca numa mensagem para reagir, responder, copiar, editar, apagar ou traduzir. Escreve 🎉 para fazer chover confetes!', hl:() => $('texto')},
  {e:'🎤', t:'Mensagens de voz', x:'Toca no microfone para gravar (até 60 segundos) e toca outra vez para enviar. O ✕ cancela a gravação.', hl:() => $('btnMic')},
@@ -1600,11 +1642,12 @@ const KB = [
  {id:'convite',k:['convite','convidar','convido','convidar amigos','convidar pessoas','link do grupo','entrar no grupo','partilhar link','link de convite','adicionar ao grupo'],t:'Dentro do grupo toca em ⓘ: aparece o link de convite com o botão Partilhar. Quem abrir o link entra direto no grupo, sem precisar da senha de entrada. Se o link vazar, o administrador gera um “🔄 Novo link” e o antigo deixa de funcionar.'},
  {id:'admgrupo',k:['administrador do grupo','admin do grupo','remover membro','expulsar','apagar grupo','sair do grupo','moderar'],t:'Quem cria o grupo é o administrador 👑: no ⓘ pode remover membros (✕), gerar novo link, apagar mensagens dos outros e apagar o grupo. Os outros membros podem sair em ⓘ → 🚪 Sair.'},
  {id:'vip',k:['vip','familia','grupo privado','pedir permissao','permissao para entrar'],t:'O VIP / Família é uma sala restrita: toca em “🙋‍♂️ Pedir permissão para entrar” e o administrador do site aprova o teu pedido.'},
- {id:'geral',k:['grupo geral','sala geral'],t:'O Grupo Geral é a sala aberta a todos os membros. Está no separador “Grupo Geral” e na lista de conversas.'},
- {id:'dm',q:'Como falo em privado?',k:['mensagem privada','conversa privada','falar em privado','privado','contactos','contacto','amigos','adicionar amigo','dm'],t:'Vai a “👥 Online” (ou “❤️ Contatos”) e toca numa pessoa para adicionar e abrir a conversa privada. As conversas privadas só são visíveis aos dois participantes.'},
- {id:'online',k:['quem esta online','online agora','pessoas online','quantos online'],t:() => 'Neste momento há '+Object.keys(onlineMap).length+' pessoa(s) online. Vê quem são no separador “👥 Online”.'},
- {id:'msg',k:['responder','reagir','reacao','editar mensagem','apagar mensagem','copiar mensagem','menu da mensagem','enviar mensagem','como envio'],t:'Escreve em baixo e envia com ➤. Toca numa mensagem para: reagir com emoji, ↩️ responder, 📋 copiar, 🌐 traduzir, ✏️ editar ou 🗑️ apagar (as tuas). As mensagens podem ter até 400 caracteres.'},
+ {id:'geral',k:['grupo geral','sala geral'],t:'O Grupo Geral é a sala aberta a todos os membros. Está na lista de conversas.'},
+ {id:'dm',q:'Como falo em privado?',k:['mensagem privada','conversa privada','falar em privado','privado','contactos','contacto','amigos','adicionar amigo','dm'],t:'Vai ao separador “Pessoas” (ou Mais → Contactos) e toca numa pessoa para adicionar e abrir a conversa privada. As conversas privadas só são visíveis aos dois participantes.'},
+ {id:'online',k:['quem esta online','online agora','pessoas online','quantos online'],t:() => 'Neste momento há '+Object.keys(onlineMap).length+' pessoa(s) online. Vê quem são no separador “Pessoas”.'},
+ {id:'msg',k:['responder','reagir','reacao','editar mensagem','apagar mensagem','copiar mensagem','menu da mensagem','enviar mensagem','como envio'],t:'Escreve em baixo e envia com ➤. Toca numa mensagem e aparece um menu por cima dela: reagir com emoji, ↩️ responder, 📋 copiar, 🌐 traduzir, ✏️ editar ou 🗑️ apagar (as tuas). Mensagens seguidas da mesma pessoa agrupam-se. Podes escrever até 400 caracteres e enviar fotos com o 📷.'},
  {id:'audio',q:'Como envio um áudio?',k:['audio','voz','gravar','microfone','mensagem de voz','nota de voz'],t:'Toca no 🎤 para gravar (até 60 segundos) e toca outra vez para enviar. O ✕ cancela. Se não gravar, autoriza o microfone nas permissões do navegador.'},
+ {id:'foto2',k:['enviar foto','mandar foto','enviar imagem','mandar imagem','anexo','foto na conversa'],t:'Toca no 📷 ao lado da caixa de texto e escolhe uma foto: é comprimida automaticamente antes de ser enviada. Toca na foto para a ver em ecrã inteiro.'},
  {id:'traduzir',q:'Como traduzir mensagens?',k:['traduzir','traducao','traduz','tradutor','traduzir mensagem'],t:'Toca numa mensagem e escolhe 🌐 Traduzir. No Chrome para computador traduz na hora; nos outros abre o Google Tradutor. Os menus traduzem-se mudando o idioma.',s:['idioma']},
  {id:'idioma',k:['idioma','lingua','ingles','espanhol','frances','portugues','english','mudar idioma'],t:'O site está em 4 idiomas: PT, EN, ES e FR. Muda no seletor do topo ou em Definições → Idioma.',a:['pt','en','es','fr']},
  {id:'foto',k:['foto de perfil','foto','avatar','imagem de perfil','mudar foto','galeria'],t:'Definições → Perfil: escolhe um avatar (emoji) ou “📷 Foto da galeria”. A foto é reduzida automaticamente e aparece na lista, nas mensagens e nos grupos. Tocar num avatar emoji volta a tirar a foto.',a:['config']},
@@ -1687,6 +1730,82 @@ function cosmoEnviar(){
   cosmoLog.push({w:'eu', t}); cosmoLog.push({w:'bot', t:'…'}); cosmoDesenhar(); cosmoSug([]);
   setTimeout(() => { const r = cosmoResponder(t); cosmoLog[cosmoLog.length-1] = {w:'bot', t:r.t, a:r.a}; if(cosmoLog.length > 40) cosmoLog = cosmoLog.slice(-40); cosmoDesenhar(); cosmoSug(r.sug); }, semAnimTut() ? 0 : 380);
 }
+/* ---- interface: diálogos, folha "Mais", skeleton, menu flutuante, áudio, fotos ---- */
+function uiDialogo({titulo = '', texto = '', entrada = null, ok = 'OK', cancelar = null}){
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'ui-ov';
+    o.innerHTML = '<div class="ui-card" role="dialog" aria-modal="true">'+(titulo ? '<h3>'+esc(titulo)+'</h3>' : '')+'<p>'+esc(texto)+'</p>'+(entrada !== null ? '<input class="ui-in" maxlength="40" placeholder="'+esc(entrada)+'">' : '')+'<div class="ui-bt">'+(cancelar ? '<button class="secundario" data-c>'+esc(cancelar)+'</button>' : '')+'<button class="principal" data-ok>'+esc(ok)+'</button></div></div>';
+    document.body.appendChild(o);
+    const inp = o.querySelector('.ui-in'), bo = o.querySelector('[data-ok]'), bc = o.querySelector('[data-c]');
+    const fim = v => { o.remove(); res(v); };
+    bo.onclick = () => fim(inp ? inp.value : true);
+    if(bc) bc.onclick = () => fim(inp ? null : false);
+    o.onclick = e => { if(e.target === o) fim(cancelar ? (inp ? null : false) : true); };
+    o.addEventListener('keydown', e => { if(e.key === 'Enter') bo.click(); if(e.key === 'Escape') (bc || bo).click(); });
+    (inp || bo).focus();
+  });
+}
+const uiAviso = (texto, titulo) => uiDialogo({titulo, texto}), uiConfirmar = (texto, ok = 'Confirmar') => uiDialogo({texto, ok, cancelar:'Cancelar'}), uiPedir = (texto, ph) => uiDialogo({texto, entrada:ph || '', cancelar:'Cancelar'});
+function abrirMais(){
+  const it = [['❤️','Contactos',() => mostrarAba('amigos')],['🏆','Níveis e conquistas',() => abrirXP()],['⚙️','Definições',() => abrirConfig()],['❓','Ajuda e tutorial',() => abrirAjuda()],['🤖','Falar com o Cosmo',() => cosmoChat()],['🎯','Refazer o questionário de estilo',() => abrirQuiz()]];
+  const o = document.createElement('div'); o.className = 'ui-ov sheet';
+  o.innerHTML = '<div class="ui-sheet"><i class="ui-grip"></i>'+it.map((x, i) => '<button data-i="'+i+'"><span>'+x[0]+'</span>'+esc(x[1])+'</button>').join('')+'</div>';
+  o.onclick = e => { if(e.target === o){ o.remove(); return; } const b = e.target.closest('button[data-i]'); if(b){ o.remove(); it[+b.dataset.i][2](); } };
+  document.body.appendChild(o);
+}
+function skeleton(aba){
+  $('mensagens').innerHTML = ['conversas','pessoas','amigos'].includes(aba)
+    ? '<div class="sk">'+'<div class="sk-row"><i></i><b></b></div>'.repeat(6)+'</div>'
+    : '<div class="sk"><i class="sk-l"></i><i class="sk-r"></i><i class="sk-l w2"></i><i class="sk-r"></i><i class="sk-l w2"></i></div>';
+}
+function abrirBarraFlutuante(msg){
+  const b = $('barraReacao'); b.classList.add('aberta'); const r = msg.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+  let top = r.top - bh - 8; if(top < 64) top = Math.min(r.bottom + 8, innerHeight - bh - 8);
+  b.style.top = Math.max(8, top)+'px'; b.style.left = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width/2 - bw/2))+'px';
+}
+function enviarOtimista(r, dados){
+  const t = push(r, dados); pendentes.add(t.key);
+  const fim = () => { pendentes.delete(t.key); if(ultimoRender[t.key]) carregarMensagens(ultimoRender); };
+  t.then(fim, fim); return t;
+}
+let aud = null, audK = null;
+const fmtSeg = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s/60)+':'+String(s%60).padStart(2, '0'); };
+function pararAudio(){ if(aud){ aud.pause(); aud = null; audK = null; audSync(); } }
+function audToggle(k){
+  const m = ultimoRender[k]; if(!m || !m.audio) return;
+  if(audK === k && aud){ if(aud.paused) aud.play().catch(() => {}); else aud.pause(); return; }
+  if(aud) aud.pause();
+  aud = new Audio(m.audio); audK = k; ['timeupdate','play','pause','loadedmetadata'].forEach(ev => aud.addEventListener(ev, () => audSync()));
+  aud.addEventListener('ended', () => audSync(true)); aud.play().catch(() => {});
+}
+function audSeek(k, e, el){ if(audK !== k || !aud || !isFinite(aud.duration)) return; const r = el.getBoundingClientRect(); aud.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width))*aud.duration; }
+function audSync(fim){
+  $$('.aud').forEach(el => {
+    const on = !!aud && el.dataset.k === audK, b = el.querySelector('.aud-b'), i = el.querySelector('i'), d = el.querySelector('.aud-d');
+    if(!on){ b.textContent = '▶'; i.style.width = '0'; return; }
+    const du = isFinite(aud.duration) ? aud.duration : 0;
+    b.textContent = (aud.paused || fim) ? '▶' : '⏸'; i.style.width = du && !fim ? (aud.currentTime/du*100)+'%' : '0';
+    d.textContent = fmtSeg(fim ? du : aud.currentTime)+(du ? ' / '+fmtSeg(du) : '');
+  });
+}
+function verFoto(src){ const o = document.createElement('div'); o.className = 'ui-ov foto'; o.innerHTML = '<img alt="Foto" src="'+esc(src)+'">'; o.onclick = () => o.remove(); document.body.appendChild(o); }
+function comprimirFoto(f){
+  return new Promise((ok, no) => {
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(img.src); let max = 1280, q = .72, url = '';
+      for(let i = 0; i < 5; i++){ const k = Math.min(1, max/Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); url = c.toDataURL('image/jpeg', q); if(url.length < 330000) break; max *= .8; q -= .06; }
+      ok(url); };
+    img.onerror = () => no(new Error('img')); img.src = URL.createObjectURL(f);
+  });
+}
+async function enviarFoto(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  if(['pessoas','amigos','conversas'].includes(abaAtual)) return uiAviso('Abre uma conversa primeiro.');
+  if(abaAtual === 'familia' && !temAcessoFamilia()) return;
+  let url; try { url = await comprimirFoto(f); } catch(e) { return uiAviso('Não consegui abrir essa imagem.'); }
+  if(url.length > 380000) return uiAviso('A foto é demasiado grande, mesmo comprimida. Tenta outra.');
+  enviarOtimista(ref(db, caminho()), {uid, nome:meuNome, avatar:meuAvatar, texto:'📷 Foto', img:url, hora:serverTimestamp()}).then(() => { contar('msgs'); ganharXP(3, 5000); }).catch(() => toast('A foto não foi enviada.'));
+}
 function aplicarQuiz(r){ if(!r) return; salvarPref('tema', r.tema); salvarPref('wall', String(r.wall)); salvarPref('natal', JSON.stringify(r.natal || {n:false,l:false})); if(reaplicarPrefs) reaplicarPrefs(); }
 let tutI = 0;
 const semAnimTut = () => document.body.classList.contains('classico') || document.body.classList.contains('sem-anim');
@@ -1722,7 +1841,7 @@ async function traduzirMsg(){
   } catch(e) {}
   window.open('https://translate.google.com/?sl=auto&tl='+encodeURIComponent(alvo)+'&text='+encodeURIComponent(m.texto.slice(0,500))+'&op=translate', '_blank', 'noopener,noreferrer');
 }
-Object.assign(window, {aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
@@ -1741,7 +1860,11 @@ $('mensagens').addEventListener('scroll', () => {
   }
 });
 $('mensagens').addEventListener('click', e => {
-  if(['A','AUDIO'].includes(e.target.tagName)) return;
+  const t = e.target;
+  if(t.closest('a')) return;
+  const ab = t.closest('.aud-b'); if(ab){ audToggle(ab.closest('.aud').dataset.k); return; }
+  const at = t.closest('.aud-t'); if(at){ audSeek(at.closest('.aud').dataset.k, e, at); return; }
+  const im = t.closest('.msg-img'); if(im){ verFoto(im.src); return; }
   const msg = e.target.closest('.msg');
   if(!msg || ['pessoas','amigos','conversas'].includes(abaAtual)) return;
   reagirAlvo = msg.dataset.id;
@@ -1749,9 +1872,10 @@ $('mensagens').addEventListener('click', e => {
   if(!m || m.apagada){ reagirAlvo = null; return; }
   const souEu = m.uid === uid;
   $('btnApagar').style.display = souEu || (abaAtual==='grupo' && grupoAtual.dono===uid) ? 'inline-block' : 'none';
-  $('btnEditar').style.display = souEu && !m.audio ? 'inline-block' : 'none';
-  $('barraReacao').classList.add('aberta');
+  $('btnEditar').style.display = souEu && !m.audio && !m.img ? 'inline-block' : 'none';
+  abrirBarraFlutuante(msg);
 });
+document.addEventListener('click', e => { if($('barraReacao').classList.contains('aberta') && !e.target.closest('#barraReacao') && !e.target.closest('.msg')) fecharBarraReacao(); });
 document.addEventListener('visibilitychange', () => {
   if(!document.hidden && Object.keys(ultimoRender).length) marcarComoLidas(ultimoRender);
 });
@@ -1931,7 +2055,7 @@ document.addEventListener('visibilitychange', () => {
     const login = $('login').offsetParent, chat = $('cosmos').style.display === 'block' && $('chat').offsetParent;
     const animar = !semAnim() && !__calm(), nOn = neveWanted && animar;
     if(nOn !== neveOn){ neveOn = nOn; nv.style.display = nOn ? 'block' : 'none'; }
-    if(login && animar) hiper.draw(dt);
+    if(login && animar && PERF.nivel === 'alta') hiper.draw(dt);
     if(chat && animar) cos.draw(dt, nebulosa);
     if(neveOn) neveQuadro(dt, now/1000);
     if(login || chat || neveOn) requestAnimationFrame(ciclo); else setTimeout(() => requestAnimationFrame(ciclo), 500);
@@ -1941,7 +2065,7 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 (function(){
-  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["Gostas de espaço?", "Do you like space?", "¿Te gusta el espacio?", "Tu aimes l’espace ?"], ["Galáxias, buracos negros e estrelas", "Galaxies, black holes and stars", "Galaxias, agujeros negros y estrellas", "Galaxies, trous noirs et étoiles"], ["Gostas do Natal?", "Do you like Christmas?", "¿Te gusta la Navidad?", "Tu aimes Noël ?"], ["Neve, luzes e muita festa", "Snow, lights and lots of fun", "Nieve, luces y mucha fiesta", "Neige, lumières et beaucoup de fête"], ["Gostas do Ano Novo?", "Do you like New Year?", "¿Te gusta el Año Nuevo?", "Tu aimes le Nouvel An ?"], ["Fogos, brilho e confetes", "Fireworks, sparkle and confetti", "Fuegos artificiales, brillo y confeti", "Feux d’artifice, paillettes et confettis"], ["Gostas de jogos?", "Do you like games?", "¿Te gustan los juegos?", "Tu aimes les jeux ?"], ["Néon, arcade e desafios", "Neon, arcade and challenges", "Neón, arcade y desafíos", "Néon, arcade et défis"], ["😍 Adoro!", "😍 I love it!", "😍 ¡Me encanta!", "😍 J’adore !"], ["🙂 Mais ou menos", "🙂 So-so", "🙂 Más o menos", "🙂 Moyen"], ["😐 Nem por isso", "😐 Not really", "😐 No mucho", "😐 Pas trop"], ["Montei o teu visual!", "I built your look!", "¡Armé tu estilo!", "J’ai créé ton style !"], ["✅ Aplicar e continuar", "✅ Apply and continue", "✅ Aplicar y continuar", "✅ Appliquer et continuer"], ["↩️ Refazer", "↩️ Redo", "↩️ Rehacer", "↩️ Refaire"], ["Continuar", "Continue", "Continuar", "Continuer"], ["Tudo certo!", "All set!", "¡Todo listo!", "Tout est prêt !"], ["🎯 Refazer o questionário de estilo", "🎯 Redo the style quiz", "🎯 Rehacer el cuestionario de estilo", "🎯 Refaire le questionnaire de style"],["🌅 Ativar modo Pôr do sol", "🌅 Enable Sunset mode", "🌅 Activar modo Atardecer", "🌅 Activer le mode Coucher de soleil"], ["🌅 Pôr do sol", "🌅 Sunset", "🌅 Atardecer", "🌅 Coucher de soleil"],["👤 Perfil", "👤 Profile", "👤 Perfil", "👤 Profil"], ["🎨 Aparência", "🎨 Appearance", "🎨 Apariencia", "🎨 Apparence"], ["✍️ Estilo das mensagens", "✍️ Message style", "✍️ Estilo de mensajes", "✍️ Style des messages"], ["🌌 Temas especiais", "🌌 Special themes", "🌌 Temas especiales", "🌌 Thèmes spéciaux"], ["🔔 Som e notificações", "🔔 Sound and notifications", "🔔 Sonido y notificaciones", "🔔 Son et notifications"], ["⚡ Desempenho", "⚡ Performance", "⚡ Rendimiento", "⚡ Performances"], ["🌐 Idioma", "🌐 Language", "🌐 Idioma", "🌐 Langue"], ["📲 App e ajuda", "📲 App and help", "📲 App y ayuda", "📲 App et aide"], ["👑 Administração", "👑 Administration", "👑 Administración", "👑 Administration"], ["🚪 Conta", "🚪 Account", "🚪 Cuenta", "🚪 Compte"], ["❓ Ajuda e tutorial", "❓ Help and tutorial", "❓ Ayuda y tutorial", "❓ Aide et tutoriel"], ["🌐 Traduzir", "🌐 Translate", "🌐 Traducir", "🌐 Traduire"], ["Desbloqueia fontes e efeitos ao ganhar XP e conquistas (🏆).", "Unlock fonts and effects by earning XP and achievements (🏆).", "Desbloquea fuentes y efectos ganando XP y logros (🏆).", "Débloque des polices et effets en gagnant de l’XP et des succès (🏆)."], ["Saltar", "Skip", "Saltar", "Passer"], ["Seguinte ➡", "Next ➡", "Siguiente ➡", "Suivant ➡"], ["Concluir ✅", "Finish ✅", "Terminar ✅", "Terminer ✅"],["📲 Instalar app no telemóvel","📲 Install app on your phone","📲 Instalar app en el teléfono","📲 Installer l’app sur le téléphone"],["🎁 Amigo secreto","🎁 Secret Santa","🎁 Amigo invisible","🎁 Père Noël secret"],["🪶 Modo clássico: Desligado", "🪶 Classic mode: Off", "🪶 Modo clásico: Desactivado", "🪶 Mode classique : désactivé"], ["🪶 Modo clássico: Ligado", "🪶 Classic mode: On", "🪶 Modo clásico: Activado", "🪶 Mode classique : activé"], ["⚡ Desempenho: Automático", "⚡ Performance: Automatic", "⚡ Rendimiento: Automático", "⚡ Performances : automatique"], ["⚡ Desempenho: Leve", "⚡ Performance: Light", "⚡ Rendimiento: Ligero", "⚡ Performances : léger"], ["⚡ Desempenho: Clássico", "⚡ Performance: Classic", "⚡ Rendimiento: Clásico", "⚡ Performances : classique"], ["⚡ Modo leve ativado automaticamente", "⚡ Light mode turned on automatically", "⚡ Modo ligero activado automáticamente", "⚡ Mode léger activé automatiquement"], ["🪶 Modo clássico ativado automaticamente", "🪶 Classic mode turned on automatically", "🪶 Modo clásico activado automáticamente", "🪶 Mode classique activé automatiquement"],["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
+  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["Conversas", "Chats", "Chats", "Conversations"], ["Pessoas", "People", "Personas", "Personnes"], ["Mais", "More", "Más", "Plus"], ["Cancelar", "Cancel", "Cancelar", "Annuler"], ["Confirmar", "Confirm", "Confirmar", "Confirmer"], ["Níveis e conquistas", "Levels and achievements", "Niveles y logros", "Niveaux et succès"], ["Falar com o Cosmo", "Talk to Cosmo", "Hablar con Cosmo", "Parler à Cosmo"],["Gostas de espaço?", "Do you like space?", "¿Te gusta el espacio?", "Tu aimes l’espace ?"], ["Galáxias, buracos negros e estrelas", "Galaxies, black holes and stars", "Galaxias, agujeros negros y estrellas", "Galaxies, trous noirs et étoiles"], ["Gostas do Natal?", "Do you like Christmas?", "¿Te gusta la Navidad?", "Tu aimes Noël ?"], ["Neve, luzes e muita festa", "Snow, lights and lots of fun", "Nieve, luces y mucha fiesta", "Neige, lumières et beaucoup de fête"], ["Gostas do Ano Novo?", "Do you like New Year?", "¿Te gusta el Año Nuevo?", "Tu aimes le Nouvel An ?"], ["Fogos, brilho e confetes", "Fireworks, sparkle and confetti", "Fuegos artificiales, brillo y confeti", "Feux d’artifice, paillettes et confettis"], ["Gostas de jogos?", "Do you like games?", "¿Te gustan los juegos?", "Tu aimes les jeux ?"], ["Néon, arcade e desafios", "Neon, arcade and challenges", "Neón, arcade y desafíos", "Néon, arcade et défis"], ["😍 Adoro!", "😍 I love it!", "😍 ¡Me encanta!", "😍 J’adore !"], ["🙂 Mais ou menos", "🙂 So-so", "🙂 Más o menos", "🙂 Moyen"], ["😐 Nem por isso", "😐 Not really", "😐 No mucho", "😐 Pas trop"], ["Montei o teu visual!", "I built your look!", "¡Armé tu estilo!", "J’ai créé ton style !"], ["✅ Aplicar e continuar", "✅ Apply and continue", "✅ Aplicar y continuar", "✅ Appliquer et continuer"], ["↩️ Refazer", "↩️ Redo", "↩️ Rehacer", "↩️ Refaire"], ["Continuar", "Continue", "Continuar", "Continuer"], ["Tudo certo!", "All set!", "¡Todo listo!", "Tout est prêt !"], ["🎯 Refazer o questionário de estilo", "🎯 Redo the style quiz", "🎯 Rehacer el cuestionario de estilo", "🎯 Refaire le questionnaire de style"],["🌅 Ativar modo Pôr do sol", "🌅 Enable Sunset mode", "🌅 Activar modo Atardecer", "🌅 Activer le mode Coucher de soleil"], ["🌅 Pôr do sol", "🌅 Sunset", "🌅 Atardecer", "🌅 Coucher de soleil"],["👤 Perfil", "👤 Profile", "👤 Perfil", "👤 Profil"], ["🎨 Aparência", "🎨 Appearance", "🎨 Apariencia", "🎨 Apparence"], ["✍️ Estilo das mensagens", "✍️ Message style", "✍️ Estilo de mensajes", "✍️ Style des messages"], ["🌌 Temas especiais", "🌌 Special themes", "🌌 Temas especiales", "🌌 Thèmes spéciaux"], ["🔔 Som e notificações", "🔔 Sound and notifications", "🔔 Sonido y notificaciones", "🔔 Son et notifications"], ["⚡ Desempenho", "⚡ Performance", "⚡ Rendimiento", "⚡ Performances"], ["🌐 Idioma", "🌐 Language", "🌐 Idioma", "🌐 Langue"], ["📲 App e ajuda", "📲 App and help", "📲 App y ayuda", "📲 App et aide"], ["👑 Administração", "👑 Administration", "👑 Administración", "👑 Administration"], ["🚪 Conta", "🚪 Account", "🚪 Cuenta", "🚪 Compte"], ["❓ Ajuda e tutorial", "❓ Help and tutorial", "❓ Ayuda y tutorial", "❓ Aide et tutoriel"], ["🌐 Traduzir", "🌐 Translate", "🌐 Traducir", "🌐 Traduire"], ["Desbloqueia fontes e efeitos ao ganhar XP e conquistas (🏆).", "Unlock fonts and effects by earning XP and achievements (🏆).", "Desbloquea fuentes y efectos ganando XP y logros (🏆).", "Débloque des polices et effets en gagnant de l’XP et des succès (🏆)."], ["Saltar", "Skip", "Saltar", "Passer"], ["Seguinte ➡", "Next ➡", "Siguiente ➡", "Suivant ➡"], ["Concluir ✅", "Finish ✅", "Terminar ✅", "Terminer ✅"],["📲 Instalar app no telemóvel","📲 Install app on your phone","📲 Instalar app en el teléfono","📲 Installer l’app sur le téléphone"],["🎁 Amigo secreto","🎁 Secret Santa","🎁 Amigo invisible","🎁 Père Noël secret"],["🪶 Modo clássico: Desligado", "🪶 Classic mode: Off", "🪶 Modo clásico: Desactivado", "🪶 Mode classique : désactivé"], ["🪶 Modo clássico: Ligado", "🪶 Classic mode: On", "🪶 Modo clásico: Activado", "🪶 Mode classique : activé"], ["⚡ Desempenho: Automático", "⚡ Performance: Automatic", "⚡ Rendimiento: Automático", "⚡ Performances : automatique"], ["⚡ Desempenho: Leve", "⚡ Performance: Light", "⚡ Rendimiento: Ligero", "⚡ Performances : léger"], ["⚡ Desempenho: Clássico", "⚡ Performance: Classic", "⚡ Rendimiento: Clásico", "⚡ Performances : classique"], ["⚡ Modo leve ativado automaticamente", "⚡ Light mode turned on automatically", "⚡ Modo ligero activado automáticamente", "⚡ Mode léger activé automatiquement"], ["🪶 Modo clássico ativado automaticamente", "🪶 Classic mode turned on automatically", "🪶 Modo clásico activado automáticamente", "🪶 Mode classique activé automatiquement"],["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
   const MAP = {en:{}, es:{}, fr:{}}; D.forEach(r => { MAP.en[r[0]] = r[1]; MAP.es[r[0]] = r[2]; MAP.fr[r[0]] = r[3]; });
   let L = 'pt'; try { L = localStorage.getItem(K+'idioma') || 'pt'; } catch(e) {} if(!MAP[L]) L = 'pt';
   const rec = new WeakMap(), arec = new WeakMap(), ATTR = ['placeholder','title','aria-label'];
