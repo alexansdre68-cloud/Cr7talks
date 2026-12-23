@@ -377,6 +377,73 @@ nav button small{font-size:11px}
 .sk-row{display:flex;gap:12px;align-items:center}.sk-row i{width:46px;height:46px;border-radius:50%;flex:none}.sk-row b{flex:1;height:34px}
 body:not(.perf-baixa):not(.classico) :is(#inputArea,#respostaBar,#barraReacao.aberta,.ui-card,.ui-sheet,.cosmo-card,#cardTrad){backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);background-color:color-mix(in srgb,var(--fundo) 82%,transparent)}
 body.perf-baixa #hiper{display:none}
+:root{--ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-inout:cubic-bezier(.65,0,.35,1);--t-fast:120ms;--t-med:220ms;--t-slow:380ms}
+.sem-anim *{transition:none!important}
+.principal,.secundario,.btn-top,#chat>nav button,#inputArea button{transition:transform var(--t-fast) var(--ease-spring)}
+.principal:active,.secundario:active,.btn-top:active,#inputArea button:active,#chat>nav button:active{transform:scale(1.06,.94)}
+.toque{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.38),rgba(255,255,255,0) 70%)}
+.btn-top{min-width:44px;min-height:44px}
+.msg.nova{animation:msgIn .26s var(--ease-spring);transform-origin:0 100%}.msg.eu.nova{transform-origin:100% 100%}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.chip{animation:chipPop .3s var(--ease-spring)}@keyframes chipPop{from{transform:scale(.4);opacity:0}}
+.check:not(.pend){animation:chipPop .35s var(--ease-spring)}
+#mensagens.ent-l{animation:entL .34s var(--ease-out)}#mensagens.ent-r{animation:entR .34s var(--ease-out)}
+@keyframes entL{from{transform:translateX(-26px);opacity:0}}@keyframes entR{from{transform:translateX(26px);opacity:0}}
+body.lista-nova #mensagens>.conversa,body.lista-nova #mensagens>.pessoa,body.lista-nova #mensagens>.grupo-h{animation:itemIn .36s var(--ease-out) both}
+@keyframes itemIn{from{opacity:0;transform:translateY(12px)}}
+body.lista-nova #mensagens>:nth-child(1){animation-delay:35ms}
+body.lista-nova #mensagens>:nth-child(2){animation-delay:70ms}
+body.lista-nova #mensagens>:nth-child(3){animation-delay:105ms}
+body.lista-nova #mensagens>:nth-child(4){animation-delay:140ms}
+body.lista-nova #mensagens>:nth-child(5){animation-delay:175ms}
+body.lista-nova #mensagens>:nth-child(6){animation-delay:210ms}
+body.lista-nova #mensagens>:nth-child(7){animation-delay:245ms}
+body.lista-nova #mensagens>:nth-child(8){animation-delay:280ms}
+body.lista-nova #mensagens>:nth-child(9){animation-delay:315ms}
+body.lista-nova #mensagens>:nth-child(10){animation-delay:350ms}
+body.lista-nova #mensagens>:nth-child(11){animation-delay:385ms}
+body.lista-nova #mensagens>:nth-child(12){animation-delay:420ms}
+#inputArea:not(.tem-texto) #btnEnviar{display:none}#inputArea.tem-texto #btnMic{display:none}
+#inputArea.tem-texto #btnEnviar,#inputArea:not(.tem-texto) #btnMic{animation:iconeIn .28s var(--ease-spring)}
+@keyframes iconeIn{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+#btnEnviar.voa{animation:voa .5s var(--ease-out)}
+@keyframes voa{0%{transform:translate(0,0) scale(1)}15%{transform:translate(-4px,2px) scale(.9)}45%{transform:translate(12px,-14px) rotate(-12deg) scale(1.1)}70%{transform:translate(24px,-9px) rotate(-6deg)}100%{transform:translate(0,0)}}
+.wiggle{animation:wiggle .7s var(--ease-spring)}@keyframes wiggle{20%{transform:rotate(-18deg) scale(1.2)}40%{transform:rotate(14deg) scale(1.2)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+body.pico #chat>header{animation:picoBrilho 1.2s ease-out}@keyframes picoBrilho{30%{box-shadow:0 0 0 3px #ffd34d,0 0 30px 6px rgba(255,211,77,.65)}}
+.ui-pop{position:fixed;z-index:170;min-width:210px;padding:6px;border-radius:18px;background:var(--fundo);color:var(--texto);border:1px solid var(--borda);box-shadow:0 18px 44px -10px rgba(0,0,0,.65);transform:scale(.2);opacity:0;transition:transform var(--t-slow) var(--ease-spring),opacity var(--t-fast)}
+.ui-pop.on{transform:none;opacity:1}
+.ui-pop button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;background:none;color:inherit;font-size:15px;text-align:left;opacity:0;transform:translateY(6px)}
+.ui-pop.on button{opacity:1;transform:none;transition:transform var(--t-med) var(--ease-spring) calc(var(--i)*45ms),opacity var(--t-med) calc(var(--i)*45ms)}
+.ui-pop button:active{background:var(--barra)}.ui-pop button span{font-size:20px;width:26px;text-align:center}
+#navMais span{display:inline-block;transition:transform var(--t-med) var(--ease-spring)}#navMais.aberto span{transform:rotate(90deg) scale(1.1)}
+#chat>nav button.ativa span{animation:iconePop .5s var(--ease-spring)}@keyframes iconePop{40%{transform:scale(1.35) translateY(-3px)}}
+#tituloGrande,#buscaFundo{display:none}
+#drawer,#drawerScrim{display:none}
+@media (max-width:899px){
+  #chat>header{transition:padding var(--t-med) var(--ease-out)}.avatar-top{transition:transform var(--t-med) var(--ease-out)}
+  .head-sub{max-height:20px;transition:max-height var(--t-med) var(--ease-out),opacity var(--t-fast)}
+  body.scrolled #chat>header{padding-top:4px;padding-bottom:4px}body.scrolled .avatar-top{transform:scale(.82)}body.scrolled .head-sub{max-height:0;opacity:0;overflow:hidden}
+  body.em-lista #tituloGrande{display:block;font-size:30px;font-weight:800;padding:8px 18px 2px;max-height:60px;overflow:hidden;transition:max-height var(--t-med) var(--ease-out),opacity var(--t-fast),padding var(--t-med)}
+  body.em-lista.scrolled #tituloGrande{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+  #tituloChat{transition:opacity var(--t-med)}body.em-lista:not(.scrolled) #tituloChat{opacity:0}
+  #chat>nav{position:relative;margin:0 14px calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:30px;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+  #chat>nav::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:24px;background:rgba(255,255,255,.2);transform:translateX(calc(var(--i,0)*100%));transition:transform var(--t-slow) var(--ease-spring)}
+  #chat>nav button,#chat>nav button.ativa{position:relative;z-index:1;background:transparent;min-height:48px}
+  #buscaFundo{order:98;padding:6px 14px 0}body.em-lista #buscaFundo{display:block}
+  #buscaFundo input{width:100%;box-sizing:border-box;border-radius:24px;padding:11px 16px;border:1px solid var(--borda);background:var(--bolha-outro);color:var(--texto);box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+  #chat>#mensagens,#chat>#inputArea{touch-action:pan-y}
+  #btnDescer{width:auto;min-width:40px;padding:0 14px;border-radius:20px}
+  #btnDescer:has(#badgeNovas[style*="inline"]){background:var(--cor1);color:#fff;animation:pillPulso 1.8s ease-in-out infinite}@keyframes pillPulso{50%{transform:scale(1.08)}}
+  #drawer{display:block;position:fixed;left:0;top:0;bottom:0;width:min(82vw,320px);z-index:120;background:var(--fundo);color:var(--texto);padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(-102%);transition:transform var(--t-slow) var(--ease-out);overflow:auto;box-shadow:12px 0 40px -10px rgba(0,0,0,.6)}
+  body.drawer-on #drawer{transform:none}
+  #drawerScrim{display:block;position:fixed;inset:0;z-index:119;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity var(--t-med)}body.drawer-on #drawerScrim{opacity:1;pointer-events:auto}
+  #chat{transition:transform var(--t-slow) var(--ease-out),border-radius var(--t-slow)}
+  body.drawer-on #chat{transform:translateX(min(82vw,320px)) scale(.94);border-radius:24px;overflow:hidden;pointer-events:none}
+  .dw-perfil{text-align:center;padding:6px 0 14px}.dw-av{width:76px;height:76px;margin:0 auto 8px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--barra)}
+  .dw-perfil b{display:block;font-size:18px}.dw-perfil small{opacity:.75}.dw-perfil .xpbar{margin-top:8px}.dw-perfil .xpbar i{transition:width .9s var(--ease-out)}
+  .dw-idiomas{display:flex;gap:6px;margin:6px 0 10px}.dw-idiomas button{flex:1;padding:8px 0;border-radius:12px;background:var(--barra);color:inherit;font-weight:700}
+  .dw-it{display:flex;align-items:center;gap:12px;width:100%;padding:13px 8px;background:none;color:inherit;font-size:15px;text-align:left;border-radius:12px}.dw-it span{width:28px;text-align:center;font-size:20px}.dw-it:active{background:var(--barra)}
+}
 </style>
 </head>
 <body data-theme="verde">
@@ -428,12 +495,14 @@ body.perf-baixa #hiper{display:none}
       
       <button id="btnGrupo" onclick="infoGrupo()" aria-label="Info do grupo" style="display:none;background:none;color:#fff;font-size:20px">ⓘ</button>
     </header>
+    <div id="buscaFundo"><input id="buscaMovel" type="search" placeholder="🔎 Pesquisar" autocomplete="off" oninput="filtrarMovel()"></div>
     <nav>
       <button id="navConversas" onclick="mostrarAba('conversas')"><span>💬</span><small>Conversas</small></button>
       <button id="navPessoas" onclick="mostrarAba('pessoas')"><span>👥</span><small>Pessoas</small></button>
       <button id="navMais" onclick="abrirMais()"><span>☰</span><small>Mais</small></button>
       <button id="navAmigosGrupo" hidden></button><button id="navFamilia" hidden></button><button id="navAmigos" hidden></button>
     </nav>
+    <div id="tituloGrande"></div>
     <canvas id="papel" aria-hidden="true"></canvas>
     <canvas id="disco" aria-hidden="true"></canvas>
     <div id="lateral"><input id="buscaLista" type="search" placeholder="🔎 Pesquisar conversas, pessoas, grupos..." autocomplete="off" oninput="filtrarLateral()"><div id="lista"></div></div>
@@ -615,7 +684,7 @@ function salvarXP(){
   const ant = nivelDe(localXP.xp), g = Math.min(xpPend, 60), k = semanaKey(); xpPend -= g;
   localXP.xp += g; localXP.sem = {k, n: (localXP.sem?.k === k ? localXP.sem.n : 0) + g};
   update(ref(db,'perfis/'+uid), {uid, nome: meuNome, xp: localXP.xp, sem: localXP.sem}).then(() => { perfis[uid] = {...perfis[uid], ...localXP}; }).catch(() => {});
-  if(nivelDe(localXP.xp) > ant){ const n = nivelDe(localXP.xp); toast('🎉 Nível '+(n+1)+': '+NIVEIS[n][1]+' '+NIVEIS[n][0]+'! Nova moldura desbloqueada'); confete(160); }
+  if(nivelDe(localXP.xp) > ant){ const n = nivelDe(localXP.xp); toast('🎉 Nível '+(n+1)+': '+NIVEIS[n][1]+' '+NIVEIS[n][0]+'! Nova moldura desbloqueada'); confete(160); picoNivel(); }
   if(xpPend) xpTimer = setTimeout(salvarXP, 1500);
 }
 function contar(stat, n = 1){ if(!xpIni) return; localXP.stats[stat] = (localXP.stats[stat]||0) + n; perfis[uid] = {...perfis[uid], ...localXP}; verConquistas(); gravarLocal(); }
@@ -1139,6 +1208,10 @@ function mostrarAba(aba){
 
   $('navConversas').classList.toggle('ativa', ['conversas','amigosGrupo','familia','grupo','dm'].includes(aba)); $('navPessoas').classList.toggle('ativa', aba === 'pessoas'); $('navMais').classList.toggle('ativa', aba === 'amigos');
   document.body.classList.toggle('em-chat', ['amigosGrupo','familia','grupo','dm'].includes(aba));
+  { const lista = ['conversas','pessoas','amigos'].includes(aba); document.body.classList.toggle('em-lista', lista); document.body.classList.remove('scrolled');
+    $('tituloGrande').textContent = ({conversas:'Conversas', pessoas:'Pessoas', amigos:'Contactos'})[aba] || '';
+    document.querySelector('#chat>nav').style.setProperty('--i', ({pessoas:1, amigos:2})[aba] || 0);
+    $('buscaMovel').value = ''; document.body.classList.add('lista-nova'); clearTimeout(window.__ln); window.__ln = setTimeout(() => document.body.classList.remove('lista-nova'), 900); }
   $('inputArea').style.display = (aba==='pessoas'||aba==='amigos'||aba==='conversas') ? 'none' : 'flex';
   skeleton(aba);
 
@@ -1202,6 +1275,7 @@ function marcarComoLidas(dados){
 }
 
 const cacheMsg = new Map(), pendentes = new Set();
+/* princípio: tempos e curvas comuns (CSS :root) — rápido p/ ações frequentes, lento p/ momentos raros */
 const primeira = (ant, m) => !(ant && !ant.apagada && !m.apagada && ant.uid === m.uid && (m.hora || 0) - (ant.hora || 0) < 300000 && !m.resposta);
 function reconciliar(box, itens, cache, criar){
   const vivos = new Set(itens.map(i => i.k));
@@ -1210,7 +1284,7 @@ function reconciliar(box, itens, cache, criar){
   itens.forEach(it => {
     const c = cache.get(it.k); let el;
     if(c && c.html === it.html) el = c.el;
-    else { el = criar(it.html); if(c){ if(c.el === cursor) cursor = cursor.nextElementSibling; c.el.remove(); } cache.set(it.k, {html:it.html, el}); }
+    else { el = criar(it.html, it); if(c){ if(c.el === cursor) cursor = cursor.nextElementSibling; c.el.remove(); } cache.set(it.k, {html:it.html, el}); }
     if(el === cursor) cursor = cursor.nextElementSibling; else box.insertBefore(el, cursor);
   });
   while(cursor){ const n = cursor.nextElementSibling; cursor.remove(); cursor = n; }
@@ -1255,9 +1329,9 @@ function carregarMensagens(dados){
   ids.forEach(id => {
     const m = dados[id], dia = formatarDia(m.hora);
     if(dia !== ultimoDia){ itens.push({k:'d:'+dia, html:'<div class="data-sep">'+esc(dia)+'</div>'}); ultimoDia = dia; ant = null; }
-    itens.push({k:id, html:htmlMsg(id, m, primeira(ant, m))}); ant = m;
+    itens.push({k:id, html:htmlMsg(id, m, primeira(ant, m)), novo: antesIds.length > 0 && !antesIds.includes(id)}); ant = m;
   });
-  reconciliar(box, itens, cacheMsg, html => { const t = document.createElement('div'); t.innerHTML = html; return t.firstElementChild; });
+  reconciliar(box, itens, cacheMsg, (html, it) => { const t = document.createElement('div'); t.innerHTML = html; const el = t.firstElementChild; if(it && it.novo && animOk()) el.classList.add('nova'); return el; });
   audSync();
   if(estavaNoFim){
     box.scrollTop = box.scrollHeight;
@@ -1286,7 +1360,7 @@ function aoDigitar(){
 function enviar(){
   if(abaAtual==='familia' && !temAcessoFamilia()) return;
   const inp = $('texto'), txt = inp.value.trim(); if(!txt) return;
-  inp.value = '';
+  inp.value = ''; sincTexto();
   if(editandoId){
     const idAlvo = editandoId;
     cancelarModoBarra();
@@ -1297,7 +1371,7 @@ function enviar(){
   const est = estiloDe(uid, lerEstilo()); if((ehAdmin(uid) || xpDe(uid) >= 50) && (est.f || est.e || est.c)) dados.estilo = est;
   registrarMensagem(txt);
   if(respostaAtual) dados.resposta = respostaAtual;
-  enviarOtimista(ref(db, caminho()), dados).catch(() => { inp.value = txt; uiAviso('Não foi enviada.'); });
+  animarIcone($('btnEnviar'), 'voa'); enviarOtimista(ref(db, caminho()), dados).catch(() => { inp.value = txt; uiAviso('Não foi enviada.'); });
   cancelarModoBarra();
   clearTimeout(digitandoTimer); remove(ref(db,'digitando/'+salaKey()+'/'+uid)).catch(()=>{});
 }
@@ -1684,6 +1758,7 @@ const KB = [
  {id:'limites',k:['limite','limites','tamanho maximo','quantos caracteres'],t:'Mensagem: até 400 caracteres. Áudio: até 60 segundos. Foto de perfil: é reduzida e comprimida automaticamente. Estado: texto curto com fundo de galáxia.'},
  {id:'problemas',k:['nao consigo entrar','erro','nao funciona','bug','problema','nao carrega','nao envia','nao abre','falha'],t:'Tenta isto: 1) confirma a internet; 2) atualiza a página (ou abre numa aba anónima para limpar a cache); 3) se o login falha, confirma a senha de entrada; 4) se estiver tudo lento, usa o 🪶 Modo clássico. Continua a falhar? Fala com o administrador.'},
  {id:'quiz',k:['questionario','quiz','perguntas de estilo','refazer questionario','visual para mim'],t:'Na primeira visita, 4 perguntas rápidas (espaço, Natal, Ano Novo e jogos) escolhem um visual para ti. Para refazer: Definições → Aparência → “Refazer o questionário de estilo”.',a:['quiz']},
+ {id:'gestos',q:'Que gestos posso usar?',k:['gestos','gesto','deslizar','swipe','atalhos','segurar','premir','arrastar','voltar atras','menu lateral'],t:'Gestos no telemóvel: desliza para os lados nas listas para mudar de separador; numa conversa desliza para a direita, em qualquer sítio, para voltar; desliza a partir da borda esquerda (ou toca na tua foto) para abrir o menu lateral; mantém premido Conversas, Pessoas, Mais ou o 🤖 para ver atalhos (no computador, botão direito). Ao descer nas listas o título encolhe e a pesquisa fica em baixo.'},
  {id:'tutorial',k:['tutorial','ajuda','como usar','como funciona','guia','comecar','passo a passo'],t:'Posso mostrar-te o tutorial passo a passo outra vez 👇',a:['tutorial']},
  {id:'definicoes',k:['definicoes','configuracoes','ajustes','opcoes','menu','onde fica'],t:'As Definições (⚙️, no topo) estão por categorias: Perfil, Aparência, Estilo das mensagens, Temas especiais, Som e notificações, Desempenho, Idioma, App e ajuda, Administração e Conta.',a:['config']},
  {id:'estadoatual',k:['que tema uso','qual o meu tema','modo atual','em que modo estou'],t:() => 'Tema: '+(document.body.dataset.theme || 'padrão')+' · Desempenho: '+(PERF.nivel === 'classico' ? '🪶 clássico' : PERF.nivel === 'baixa' ? '⚡ leve' : '🚀 completo')+' · Idioma: '+((() => { try { return localStorage.getItem('chat_tpl_v2_idioma') || 'pt'; } catch(e) { return 'pt'; } })()).toUpperCase()+'.'},
@@ -1746,13 +1821,6 @@ function uiDialogo({titulo = '', texto = '', entrada = null, ok = 'OK', cancelar
   });
 }
 const uiAviso = (texto, titulo) => uiDialogo({titulo, texto}), uiConfirmar = (texto, ok = 'Confirmar') => uiDialogo({texto, ok, cancelar:'Cancelar'}), uiPedir = (texto, ph) => uiDialogo({texto, entrada:ph || '', cancelar:'Cancelar'});
-function abrirMais(){
-  const it = [['❤️','Contactos',() => mostrarAba('amigos')],['🏆','Níveis e conquistas',() => abrirXP()],['⚙️','Definições',() => abrirConfig()],['❓','Ajuda e tutorial',() => abrirAjuda()],['🤖','Falar com o Cosmo',() => cosmoChat()],['🎯','Refazer o questionário de estilo',() => abrirQuiz()]];
-  const o = document.createElement('div'); o.className = 'ui-ov sheet';
-  o.innerHTML = '<div class="ui-sheet"><i class="ui-grip"></i>'+it.map((x, i) => '<button data-i="'+i+'"><span>'+x[0]+'</span>'+esc(x[1])+'</button>').join('')+'</div>';
-  o.onclick = e => { if(e.target === o){ o.remove(); return; } const b = e.target.closest('button[data-i]'); if(b){ o.remove(); it[+b.dataset.i][2](); } };
-  document.body.appendChild(o);
-}
 function skeleton(aba){
   $('mensagens').innerHTML = ['conversas','pessoas','amigos'].includes(aba)
     ? '<div class="sk">'+'<div class="sk-row"><i></i><b></b></div>'.repeat(6)+'</div>'
@@ -1806,6 +1874,105 @@ async function enviarFoto(inp){
   if(url.length > 380000) return uiAviso('A foto é demasiado grande, mesmo comprimida. Tenta outra.');
   enviarOtimista(ref(db, caminho()), {uid, nome:meuNome, avatar:meuAvatar, texto:'📷 Foto', img:url, hora:serverTimestamp()}).then(() => { contar('msgs'); ganharXP(3, 5000); }).catch(() => toast('A foto não foi enviada.'));
 }
+/* ---- movimento e gestos (princípios: tempo, entrada/saída suave, elástico, origem do toque, continuidade, interrompível) ---- */
+const animOk = () => !document.body.classList.contains('classico') && !document.body.classList.contains('sem-anim');
+const mobile = () => matchMedia('(max-width:899px)').matches;
+const vibrar = p => { try { if(navigator.vibrate) navigator.vibrate(p); } catch(e) {} };
+function animarIcone(el, cls){ if(!el || !animOk()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), {once:true}); }
+function picoNivel(){ vibrar([20,40,20]); animarIcone(document.querySelector('header [onclick*="abrirXP"]'), 'wiggle'); if(!animOk()) return; document.body.classList.add('pico'); setTimeout(() => document.body.classList.remove('pico'), 1400); }
+function sincTexto(){ const t = $('texto'); if(t) $('inputArea').classList.toggle('tem-texto', !!t.value.trim()); }
+setInterval(sincTexto, 400); $('texto').addEventListener('input', sincTexto);
+function filtrarMovel(){ const q = norm($('buscaMovel').value); $$('#mensagens .conversa, #mensagens .pessoa').forEach(e => { e.style.display = !q || norm(e.textContent).includes(q) ? '' : 'none'; }); }
+new MutationObserver(() => { if($('buscaMovel').value) filtrarMovel(); }).observe($('mensagens'), {childList:true});
+function focarBusca(){ const i = mobile() ? $('buscaMovel') : $('buscaLista'); if(i) i.focus(); }
+/* 1+9) cabeçalho que encolhe e título grande que colapsa */
+{ let raf = 0; $('mensagens').addEventListener('scroll', () => { if(raf || !mobile()) return; raf = requestAnimationFrame(() => { raf = 0; const y = $('mensagens').scrollTop, b = document.body.classList; if(y > 28 && !b.contains('scrolled')) b.add('scrolled'); else if(y < 8 && b.contains('scrolled')) b.remove('scrolled'); }); }, {passive:true}); }
+/* 3+8) menu que cresce do botão ou do ponto de toque */
+let popEl = null, popT = null, ignorarMais = false;
+function fecharPop(){ if(!popEl) return; const e = popEl; popEl = null; e.classList.remove('on'); const n = $('navMais'); if(n){ n.classList.remove('aberto'); n.querySelector('span').textContent = '☰'; } clearTimeout(popT); popT = setTimeout(() => e.remove(), animOk() ? 220 : 0); }
+function abrirPop(itens, x, y){
+  fecharPop(); const o = document.createElement('div'); o.className = 'ui-pop';
+  o.innerHTML = itens.map((it, i) => '<button style="--i:'+i+'" data-i="'+i+'"><span>'+it[0]+'</span>'+esc(it[1])+'</button>').join(''); document.body.appendChild(o);
+  const w = o.offsetWidth, hh = o.offsetHeight, cima = y > innerHeight*.5, left = Math.min(innerWidth - w - 10, Math.max(10, x - w/2)); let top = cima ? y - hh - 12 : y + 12; top = Math.min(innerHeight - hh - 10, Math.max(10, top));
+  o.style.left = left+'px'; o.style.top = top+'px'; o.style.transformOrigin = (x - left)+'px '+(cima ? hh : 0)+'px';
+  o.onclick = e => { const b = e.target.closest('button[data-i]'); if(!b) return; const f = itens[+b.dataset.i][2]; fecharPop(); setTimeout(f, 0); };
+  requestAnimationFrame(() => o.classList.add('on')); popEl = o; vibrar(8);
+}
+function abrirMais(){
+  if(ignorarMais){ ignorarMais = false; return; }
+  const b = $('navMais'), r = b.getBoundingClientRect(); b.classList.add('aberto'); b.querySelector('span').textContent = '✕';
+  abrirPop([['❤️','Contactos',() => mostrarAba('amigos')],['🏆','Níveis e conquistas',() => abrirXP()],['⚙️','Definições',() => abrirConfig()],['❓','Ajuda e tutorial',() => abrirAjuda()],['🤖','Falar com o Cosmo',() => cosmoChat()],['🎯','Refazer o questionário de estilo',() => abrirQuiz()]], r.left + r.width/2, mobile() ? r.top : r.bottom);
+}
+document.addEventListener('pointerdown', e => { if(popEl && !e.target.closest('.ui-pop')){ if(e.target.closest('#navMais')) ignorarMais = true; fecharPop(); } }, true);
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ fecharPop(); fecharDrawer(); } });
+const ATALHOS = {
+  navConversas: () => [['➕','Criar grupo',() => criarGrupo()],['🔎','Pesquisar',focarBusca]],
+  navPessoas: () => [['❤️','Contactos',() => mostrarAba('amigos')],['📇','Convidar contacto',() => convidar()]],
+  navMais: () => [['⚙️','Definições',() => abrirConfig()],['🏆','Níveis e conquistas',() => abrirXP()]],
+  btnCosmo: () => [['▶️','Ver o tutorial',() => abrirAjuda()],['💬','Perguntar ao Cosmo',() => cosmoChat()]]
+};
+const SEL_HOLD = '#navConversas,#navPessoas,#navMais,#btnCosmo';
+let holdT = null, holdX = 0, holdY = 0, segurou = false;
+function abrirAtalho(a){ const r = a.getBoundingClientRect(); abrirPop(ATALHOS[a.id](), r.left + r.width/2, mobile() && a.closest('nav') ? r.top : r.bottom); }
+document.addEventListener('pointerdown', e => { const a = e.target.closest(SEL_HOLD); if(!a || e.button > 0 || e.pointerType === 'mouse') return; holdX = e.clientX; holdY = e.clientY; clearTimeout(holdT); holdT = setTimeout(() => { segurou = true; abrirAtalho(a); }, 480); });
+document.addEventListener('pointermove', e => { if(holdT && Math.hypot(e.clientX - holdX, e.clientY - holdY) > 10) clearTimeout(holdT); }, {passive:true});
+['pointerup','pointercancel'].forEach(ev => document.addEventListener(ev, () => { clearTimeout(holdT); setTimeout(() => { segurou = false; }, 350); }));
+document.addEventListener('click', e => { if(segurou){ segurou = false; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('contextmenu', e => { const a = e.target.closest(SEL_HOLD); if(a){ e.preventDefault(); abrirAtalho(a); } });
+/* origem do toque + feedback imediato (limiar de Doherty) */
+document.addEventListener('pointerdown', e => { if(!animOk()) return; const b = e.target.closest('.principal,.secundario,.btn-top,#chat>nav button,#inputArea button,.conversa,.pessoa,.ui-pop button'); if(!b) return; const r = b.getBoundingClientRect(); b.style.setProperty('--px', (e.clientX - r.left)+'px'); b.style.setProperty('--py', (e.clientY - r.top)+'px'); b.classList.add('toque'); setTimeout(() => b.classList.remove('toque'), 220); }, {passive:true});
+/* 7) gaveta que empurra a interface */
+function abrirDrawer(){
+  if(!mobile()) return abrirXP();
+  let d = $('drawer'); if(!d){ d = document.createElement('aside'); d.id = 'drawer'; document.body.appendChild(d); const s = document.createElement('div'); s.id = 'drawerScrim'; s.onclick = fecharDrawer; document.body.appendChild(s); }
+  const xp = xpDe(uid), n = nivelDe(xp), nx = NIVEIS[n+1], pc = nx ? Math.round((xp - NIVEIS[n][2])/(nx[2] - NIVEIS[n][2])*100) : 100;
+  d.innerHTML = '<div class="dw-perfil"><div class="dw-av">'+avatarHtml(uid, meuAvatar)+'</div><b>'+esc(meuNome)+'</b><small>'+NIVEIS[n][1]+' '+esc(NIVEIS[n][0])+' · '+xp+' XP</small><div class="xpbar"><i style="width:0" data-pc="'+pc+'"></i></div></div>'
+    +'<div class="dw-idiomas">'+['pt','en','es','fr'].map(l => '<button data-l="'+l+'">'+l.toUpperCase()+'</button>').join('')+'</div>'
+    +[['🏆','Níveis e conquistas','xp'],['⚙️','Definições','cfg'],['⚡','Desempenho','perf'],['❓','Ajuda e tutorial','ajuda'],['🚪','Sair da conta','sair']].map(x => '<button class="dw-it" data-a="'+x[2]+'"><span>'+x[0]+'</span>'+x[1]+'</button>').join('');
+  d.onclick = e => { const l = e.target.closest('[data-l]'); if(l){ mudarIdioma(l.dataset.l); return; } const a = e.target.closest('[data-a]'); if(!a) return; const k = a.dataset.a; if(k !== 'perf') fecharDrawer(); ({xp:() => abrirXP(), cfg:() => abrirConfig(), perf:() => ciclarPerf(), ajuda:() => abrirAjuda(), sair:() => sair()})[k](); };
+  document.body.classList.add('drawer-on'); setTimeout(() => { const i = d.querySelector('[data-pc]'); if(i) i.style.width = i.dataset.pc+'%'; }, 120);
+}
+function fecharDrawer(){ document.body.classList.remove('drawer-on'); }
+$('meuAvatarTop').addEventListener('click', () => { if(abaAtual !== 'dm') abrirDrawer(); });
+/* 4+10) deslizar entre separadores e voltar de qualquer sítio */
+const ABAS = ['conversas','pessoas','amigos'];
+function decidirGesto(g){
+  const ax = Math.abs(g.dx), ay = Math.abs(g.dy), v = ax/Math.max(g.dt, 1);
+  if(ax < 12 || ax < ay*1.4) return 'nenhum';
+  if(g.modo === 'voltar') return g.dx > 0 && (ax > g.w*.33 || v > .5) ? 'voltar' : 'cancelar';
+  if(g.modo === 'abas'){ if(!(ax > g.w*.28 || v > .45)) return 'cancelar'; if(g.dx < 0 && g.pos < g.n-1) return 'prox'; if(g.dx > 0 && g.pos > 0) return 'ant'; return 'cancelar'; }
+  return 'nenhum';
+}
+let G = null;
+const alvosGesto = () => ['mensagens','inputArea','respostaBar'].map($).filter(Boolean);
+function moverPainel(px, anim){
+  alvosGesto().forEach(el => { el.style.transition = anim ? 'transform var(--t-med) var(--ease-spring), opacity var(--t-med)' : 'none'; el.style.transform = px ? 'translateX('+px+'px)' : ''; el.style.opacity = px ? Math.max(.4, 1 - Math.abs(px)/(innerWidth*1.2)) : ''; });
+  if(anim) setTimeout(() => alvosGesto().forEach(el => { el.style.transition = ''; }), 300);
+}
+function animarEntrada(c){ const m = $('mensagens'); if(!animOk()) return; m.classList.remove('ent-l','ent-r'); void m.offsetWidth; m.classList.add(c); setTimeout(() => m.classList.remove(c), 400); }
+function modoGesto(){ if(!mobile() || document.querySelector('.ui-ov')) return null; if(['amigosGrupo','familia','grupo','dm'].includes(abaAtual)) return 'voltar'; return ABAS.includes(abaAtual) ? 'abas' : null; }
+document.addEventListener('pointerdown', e => {
+  if(e.pointerType === 'mouse' || document.body.classList.contains('drawer-on')) return;
+  const modo = modoGesto(); if(!modo || !e.target.closest('#chat') || e.target.closest('input,textarea,select,.aud-t,#barraReacao,.cosmo-card,.ui-pop')) return;
+  G = {modo: modo === 'abas' && e.clientX < 22 ? 'drawer' : modo, x:e.clientX, y:e.clientY, t:performance.now(), dx:0, dy:0, trava:false, id:e.pointerId};
+});
+document.addEventListener('pointermove', e => {
+  if(!G || e.pointerId !== G.id) return; G.dx = e.clientX - G.x; G.dy = e.clientY - G.y;
+  if(!G.trava){ if(Math.abs(G.dx) > 12 && Math.abs(G.dx) > Math.abs(G.dy)*1.4) G.trava = true; else { if(Math.abs(G.dy) > 16) G = null; return; } }
+  if(!animOk() || G.modo === 'drawer') return; moverPainel((G.modo === 'voltar' ? Math.max(0, G.dx)*.9 : G.dx*.4), false);
+}, {passive:true});
+function fimGesto(e){
+  if(!G || e.pointerId !== G.id) return; const g = G; G = null; if(!g.trava) return;
+  if(g.modo === 'drawer'){ if(g.dx > 60) abrirDrawer(); return; }
+  const pos = ABAS.indexOf(abaAtual), r = decidirGesto({dx:g.dx, dy:g.dy, dt:performance.now() - g.t, w:innerWidth, modo:g.modo, pos, n:ABAS.length});
+  const ir = (alvo, dir, fuga) => { const dest = () => { moverPainel(0, false); mostrarAba(alvo); animarEntrada(dir); }; vibrar(8); if(animOk()){ moverPainel(fuga, true); setTimeout(dest, 170); } else dest(); };
+  if(r === 'voltar') ir('conversas', 'ent-l', innerWidth);
+  else if(r === 'prox') ir(ABAS[pos+1], 'ent-r', -innerWidth*.5);
+  else if(r === 'ant') ir(ABAS[pos-1], 'ent-l', innerWidth*.5);
+  else moverPainel(0, true);
+}
+['pointerup','pointercancel'].forEach(ev => document.addEventListener(ev, fimGesto));
+let dwX = null; document.addEventListener('pointerdown', e => { if(e.target.closest('#drawer')) dwX = e.clientX; }); document.addEventListener('pointerup', e => { if(dwX !== null && e.clientX - dwX < -60) fecharDrawer(); dwX = null; });
 function aplicarQuiz(r){ if(!r) return; salvarPref('tema', r.tema); salvarPref('wall', String(r.wall)); salvarPref('natal', JSON.stringify(r.natal || {n:false,l:false})); if(reaplicarPrefs) reaplicarPrefs(); }
 let tutI = 0;
 const semAnimTut = () => document.body.classList.contains('classico') || document.body.classList.contains('sem-anim');
@@ -1823,7 +1990,7 @@ function tutDesenhar(){
   }, semAnimTut() ? 0 : 650);
 }
 function abrirAjuda(){ tutI = 0; tutDesenhar(); }
-function tutProx(){ if(tutI >= TUT.length-1) return tutFechar(); tutI++; tutDesenhar(); }
+function tutProx(){ if(tutI >= TUT.length-1){ confete(90); vibrar([15,30,15]); return tutFechar(); } tutI++; tutDesenhar(); }
 function tutAnt(){ if(tutI > 0){ tutI--; tutDesenhar(); } }
 function tutFechar(){ const c = $('cosmo'); if(c) c.style.display = 'none'; tutDestacar(null); tutMarcar(); }
 function iniciarTutorial(){ if(!tutVisto() && $('chat').offsetParent) abrirAjuda(); }
@@ -1841,7 +2008,7 @@ async function traduzirMsg(){
   } catch(e) {}
   window.open('https://translate.google.com/?sl=auto&tl='+encodeURIComponent(alvo)+'&text='+encodeURIComponent(m.texto.slice(0,500))+'&op=translate', '_blank', 'noopener,noreferrer');
 }
-Object.assign(window, {abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {filtrarMovel, abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
@@ -2065,7 +2232,7 @@ document.addEventListener('visibilitychange', () => {
 </script>
 <script>
 (function(){
-  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["Conversas", "Chats", "Chats", "Conversations"], ["Pessoas", "People", "Personas", "Personnes"], ["Mais", "More", "Más", "Plus"], ["Cancelar", "Cancel", "Cancelar", "Annuler"], ["Confirmar", "Confirm", "Confirmar", "Confirmer"], ["Níveis e conquistas", "Levels and achievements", "Niveles y logros", "Niveaux et succès"], ["Falar com o Cosmo", "Talk to Cosmo", "Hablar con Cosmo", "Parler à Cosmo"],["Gostas de espaço?", "Do you like space?", "¿Te gusta el espacio?", "Tu aimes l’espace ?"], ["Galáxias, buracos negros e estrelas", "Galaxies, black holes and stars", "Galaxias, agujeros negros y estrellas", "Galaxies, trous noirs et étoiles"], ["Gostas do Natal?", "Do you like Christmas?", "¿Te gusta la Navidad?", "Tu aimes Noël ?"], ["Neve, luzes e muita festa", "Snow, lights and lots of fun", "Nieve, luces y mucha fiesta", "Neige, lumières et beaucoup de fête"], ["Gostas do Ano Novo?", "Do you like New Year?", "¿Te gusta el Año Nuevo?", "Tu aimes le Nouvel An ?"], ["Fogos, brilho e confetes", "Fireworks, sparkle and confetti", "Fuegos artificiales, brillo y confeti", "Feux d’artifice, paillettes et confettis"], ["Gostas de jogos?", "Do you like games?", "¿Te gustan los juegos?", "Tu aimes les jeux ?"], ["Néon, arcade e desafios", "Neon, arcade and challenges", "Neón, arcade y desafíos", "Néon, arcade et défis"], ["😍 Adoro!", "😍 I love it!", "😍 ¡Me encanta!", "😍 J’adore !"], ["🙂 Mais ou menos", "🙂 So-so", "🙂 Más o menos", "🙂 Moyen"], ["😐 Nem por isso", "😐 Not really", "😐 No mucho", "😐 Pas trop"], ["Montei o teu visual!", "I built your look!", "¡Armé tu estilo!", "J’ai créé ton style !"], ["✅ Aplicar e continuar", "✅ Apply and continue", "✅ Aplicar y continuar", "✅ Appliquer et continuer"], ["↩️ Refazer", "↩️ Redo", "↩️ Rehacer", "↩️ Refaire"], ["Continuar", "Continue", "Continuar", "Continuer"], ["Tudo certo!", "All set!", "¡Todo listo!", "Tout est prêt !"], ["🎯 Refazer o questionário de estilo", "🎯 Redo the style quiz", "🎯 Rehacer el cuestionario de estilo", "🎯 Refaire le questionnaire de style"],["🌅 Ativar modo Pôr do sol", "🌅 Enable Sunset mode", "🌅 Activar modo Atardecer", "🌅 Activer le mode Coucher de soleil"], ["🌅 Pôr do sol", "🌅 Sunset", "🌅 Atardecer", "🌅 Coucher de soleil"],["👤 Perfil", "👤 Profile", "👤 Perfil", "👤 Profil"], ["🎨 Aparência", "🎨 Appearance", "🎨 Apariencia", "🎨 Apparence"], ["✍️ Estilo das mensagens", "✍️ Message style", "✍️ Estilo de mensajes", "✍️ Style des messages"], ["🌌 Temas especiais", "🌌 Special themes", "🌌 Temas especiales", "🌌 Thèmes spéciaux"], ["🔔 Som e notificações", "🔔 Sound and notifications", "🔔 Sonido y notificaciones", "🔔 Son et notifications"], ["⚡ Desempenho", "⚡ Performance", "⚡ Rendimiento", "⚡ Performances"], ["🌐 Idioma", "🌐 Language", "🌐 Idioma", "🌐 Langue"], ["📲 App e ajuda", "📲 App and help", "📲 App y ayuda", "📲 App et aide"], ["👑 Administração", "👑 Administration", "👑 Administración", "👑 Administration"], ["🚪 Conta", "🚪 Account", "🚪 Cuenta", "🚪 Compte"], ["❓ Ajuda e tutorial", "❓ Help and tutorial", "❓ Ayuda y tutorial", "❓ Aide et tutoriel"], ["🌐 Traduzir", "🌐 Translate", "🌐 Traducir", "🌐 Traduire"], ["Desbloqueia fontes e efeitos ao ganhar XP e conquistas (🏆).", "Unlock fonts and effects by earning XP and achievements (🏆).", "Desbloquea fuentes y efectos ganando XP y logros (🏆).", "Débloque des polices et effets en gagnant de l’XP et des succès (🏆)."], ["Saltar", "Skip", "Saltar", "Passer"], ["Seguinte ➡", "Next ➡", "Siguiente ➡", "Suivant ➡"], ["Concluir ✅", "Finish ✅", "Terminar ✅", "Terminer ✅"],["📲 Instalar app no telemóvel","📲 Install app on your phone","📲 Instalar app en el teléfono","📲 Installer l’app sur le téléphone"],["🎁 Amigo secreto","🎁 Secret Santa","🎁 Amigo invisible","🎁 Père Noël secret"],["🪶 Modo clássico: Desligado", "🪶 Classic mode: Off", "🪶 Modo clásico: Desactivado", "🪶 Mode classique : désactivé"], ["🪶 Modo clássico: Ligado", "🪶 Classic mode: On", "🪶 Modo clásico: Activado", "🪶 Mode classique : activé"], ["⚡ Desempenho: Automático", "⚡ Performance: Automatic", "⚡ Rendimiento: Automático", "⚡ Performances : automatique"], ["⚡ Desempenho: Leve", "⚡ Performance: Light", "⚡ Rendimiento: Ligero", "⚡ Performances : léger"], ["⚡ Desempenho: Clássico", "⚡ Performance: Classic", "⚡ Rendimiento: Clásico", "⚡ Performances : classique"], ["⚡ Modo leve ativado automaticamente", "⚡ Light mode turned on automatically", "⚡ Modo ligero activado automáticamente", "⚡ Mode léger activé automatiquement"], ["🪶 Modo clássico ativado automaticamente", "🪶 Classic mode turned on automatically", "🪶 Modo clásico activado automáticamente", "🪶 Mode classique activé automatiquement"],["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
+  const K = 'chat_tpl_v2_', $ = id => document.getElementById(id), D = [["🔎 Pesquisar", "🔎 Search", "🔎 Buscar", "🔎 Rechercher"], ["Criar grupo", "Create group", "Crear grupo", "Créer un groupe"], ["Pesquisar", "Search", "Buscar", "Rechercher"], ["Convidar contacto", "Invite contact", "Invitar contacto", "Inviter un contact"], ["Ver o tutorial", "View tutorial", "Ver el tutorial", "Voir le tutoriel"], ["Perguntar ao Cosmo", "Ask Cosmo", "Preguntar a Cosmo", "Demander à Cosmo"], ["Desempenho", "Performance", "Rendimiento", "Performances"], ["Ajuda e tutorial", "Help and tutorial", "Ayuda y tutorial", "Aide et tutoriel"],["Conversas", "Chats", "Chats", "Conversations"], ["Pessoas", "People", "Personas", "Personnes"], ["Mais", "More", "Más", "Plus"], ["Cancelar", "Cancel", "Cancelar", "Annuler"], ["Confirmar", "Confirm", "Confirmar", "Confirmer"], ["Níveis e conquistas", "Levels and achievements", "Niveles y logros", "Niveaux et succès"], ["Falar com o Cosmo", "Talk to Cosmo", "Hablar con Cosmo", "Parler à Cosmo"],["Gostas de espaço?", "Do you like space?", "¿Te gusta el espacio?", "Tu aimes l’espace ?"], ["Galáxias, buracos negros e estrelas", "Galaxies, black holes and stars", "Galaxias, agujeros negros y estrellas", "Galaxies, trous noirs et étoiles"], ["Gostas do Natal?", "Do you like Christmas?", "¿Te gusta la Navidad?", "Tu aimes Noël ?"], ["Neve, luzes e muita festa", "Snow, lights and lots of fun", "Nieve, luces y mucha fiesta", "Neige, lumières et beaucoup de fête"], ["Gostas do Ano Novo?", "Do you like New Year?", "¿Te gusta el Año Nuevo?", "Tu aimes le Nouvel An ?"], ["Fogos, brilho e confetes", "Fireworks, sparkle and confetti", "Fuegos artificiales, brillo y confeti", "Feux d’artifice, paillettes et confettis"], ["Gostas de jogos?", "Do you like games?", "¿Te gustan los juegos?", "Tu aimes les jeux ?"], ["Néon, arcade e desafios", "Neon, arcade and challenges", "Neón, arcade y desafíos", "Néon, arcade et défis"], ["😍 Adoro!", "😍 I love it!", "😍 ¡Me encanta!", "😍 J’adore !"], ["🙂 Mais ou menos", "🙂 So-so", "🙂 Más o menos", "🙂 Moyen"], ["😐 Nem por isso", "😐 Not really", "😐 No mucho", "😐 Pas trop"], ["Montei o teu visual!", "I built your look!", "¡Armé tu estilo!", "J’ai créé ton style !"], ["✅ Aplicar e continuar", "✅ Apply and continue", "✅ Aplicar y continuar", "✅ Appliquer et continuer"], ["↩️ Refazer", "↩️ Redo", "↩️ Rehacer", "↩️ Refaire"], ["Continuar", "Continue", "Continuar", "Continuer"], ["Tudo certo!", "All set!", "¡Todo listo!", "Tout est prêt !"], ["🎯 Refazer o questionário de estilo", "🎯 Redo the style quiz", "🎯 Rehacer el cuestionario de estilo", "🎯 Refaire le questionnaire de style"],["🌅 Ativar modo Pôr do sol", "🌅 Enable Sunset mode", "🌅 Activar modo Atardecer", "🌅 Activer le mode Coucher de soleil"], ["🌅 Pôr do sol", "🌅 Sunset", "🌅 Atardecer", "🌅 Coucher de soleil"],["👤 Perfil", "👤 Profile", "👤 Perfil", "👤 Profil"], ["🎨 Aparência", "🎨 Appearance", "🎨 Apariencia", "🎨 Apparence"], ["✍️ Estilo das mensagens", "✍️ Message style", "✍️ Estilo de mensajes", "✍️ Style des messages"], ["🌌 Temas especiais", "🌌 Special themes", "🌌 Temas especiales", "🌌 Thèmes spéciaux"], ["🔔 Som e notificações", "🔔 Sound and notifications", "🔔 Sonido y notificaciones", "🔔 Son et notifications"], ["⚡ Desempenho", "⚡ Performance", "⚡ Rendimiento", "⚡ Performances"], ["🌐 Idioma", "🌐 Language", "🌐 Idioma", "🌐 Langue"], ["📲 App e ajuda", "📲 App and help", "📲 App y ayuda", "📲 App et aide"], ["👑 Administração", "👑 Administration", "👑 Administración", "👑 Administration"], ["🚪 Conta", "🚪 Account", "🚪 Cuenta", "🚪 Compte"], ["❓ Ajuda e tutorial", "❓ Help and tutorial", "❓ Ayuda y tutorial", "❓ Aide et tutoriel"], ["🌐 Traduzir", "🌐 Translate", "🌐 Traducir", "🌐 Traduire"], ["Desbloqueia fontes e efeitos ao ganhar XP e conquistas (🏆).", "Unlock fonts and effects by earning XP and achievements (🏆).", "Desbloquea fuentes y efectos ganando XP y logros (🏆).", "Débloque des polices et effets en gagnant de l’XP et des succès (🏆)."], ["Saltar", "Skip", "Saltar", "Passer"], ["Seguinte ➡", "Next ➡", "Siguiente ➡", "Suivant ➡"], ["Concluir ✅", "Finish ✅", "Terminar ✅", "Terminer ✅"],["📲 Instalar app no telemóvel","📲 Install app on your phone","📲 Instalar app en el teléfono","📲 Installer l’app sur le téléphone"],["🎁 Amigo secreto","🎁 Secret Santa","🎁 Amigo invisible","🎁 Père Noël secret"],["🪶 Modo clássico: Desligado", "🪶 Classic mode: Off", "🪶 Modo clásico: Desactivado", "🪶 Mode classique : désactivé"], ["🪶 Modo clássico: Ligado", "🪶 Classic mode: On", "🪶 Modo clásico: Activado", "🪶 Mode classique : activé"], ["⚡ Desempenho: Automático", "⚡ Performance: Automatic", "⚡ Rendimiento: Automático", "⚡ Performances : automatique"], ["⚡ Desempenho: Leve", "⚡ Performance: Light", "⚡ Rendimiento: Ligero", "⚡ Performances : léger"], ["⚡ Desempenho: Clássico", "⚡ Performance: Classic", "⚡ Rendimiento: Clásico", "⚡ Performances : classique"], ["⚡ Modo leve ativado automaticamente", "⚡ Light mode turned on automatically", "⚡ Modo ligero activado automáticamente", "⚡ Mode léger activé automatiquement"], ["🪶 Modo clássico ativado automaticamente", "🪶 Classic mode turned on automatically", "🪶 Modo clásico activado automáticamente", "🪶 Mode classique activé automatiquement"],["ENTRAR", "ENTER", "ENTRAR", "ENTRER"], ["🔐 entrar com google (opcional)", "🔐 sign in with google (optional)", "🔐 entrar con google (opcional)", "🔐 se connecter avec google (facultatif)"], ["opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.", "optional, for those who want more security: signing in with google protects your account and keeps your level, achievements and frames on any device. you still need the entry password.", "opcional, para quien quiere más seguridad: entrar con google protege tu cuenta y guarda tu nivel, logros y marcos en cualquier dispositivo. aún necesitas la contraseña de entrada.", "facultatif, pour plus de sécurité : se connecter avec google protège ton compte et garde ton niveau, tes succès et tes cadres sur tout appareil. le mot de passe d’entrée reste nécessaire."], ["Não sabes a senha?", "Don’t know the password?", "¿No sabes la contraseña?", "Tu ne connais pas le mot de passe ?"], ["Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.", "Ask whoever invited you for the access password, or join through a group invite link.", "Pide la contraseña de acceso a quien te invitó, o entra por el enlace de invitación de un grupo.", "Demande le mot de passe à la personne qui t’a invité, ou entre via le lien d’invitation d’un groupe."], ["Projeto criado pelo próprio Caio Ribeiro, feito com", "Project created by Caio Ribeiro himself, made with", "Proyecto creado por el propio Caio Ribeiro, hecho con", "Projet créé par Caio Ribeiro lui-même, fait avec"], ["✨ Animações: Ligadas", "✨ Animations: On", "✨ Animaciones: Activadas", "✨ Animations : activées"], ["✨ Animações: Desligadas", "✨ Animations: Off", "✨ Animaciones: Desactivadas", "✨ Animations : désactivées"], ["🪞 Metal líquido 3D: Ligado", "🪞 Liquid metal 3D: On", "🪞 Metal líquido 3D: Activado", "🪞 Métal liquide 3D : activé"], ["🪞 Metal líquido 3D: Desligado", "🪞 Liquid metal 3D: Off", "🪞 Metal líquido 3D: Desactivado", "🪞 Métal liquide 3D : désactivé"], ["Escolhe o teu avatar", "Choose your avatar", "Elige tu avatar", "Choisis ton avatar"], ["📷 Foto da galeria", "📷 Photo from gallery", "📷 Foto de la galería", "📷 Photo de la galerie"], ["CONTINUAR", "CONTINUE", "CONTINUAR", "CONTINUER"], ["👥 Online", "👥 Online", "👥 En línea", "👥 En ligne"], ["❤️ Contatos", "❤️ Contacts", "❤️ Contactos", "❤️ Contacts"], ["↩️ Responder", "↩️ Reply", "↩️ Responder", "↩️ Répondre"], ["📋 Copiar", "📋 Copy", "📋 Copiar", "📋 Copier"], ["✏️ Editar", "✏️ Edit", "✏️ Editar", "✏️ Modifier"], ["🗑️ Apagar", "🗑️ Delete", "🗑️ Borrar", "🗑️ Supprimer"], ["⚙️ Definições", "⚙️ Settings", "⚙️ Ajustes", "⚙️ Paramètres"], ["Definições", "Settings", "Ajustes", "Paramètres"], ["✨ Estilo das minhas mensagens", "✨ My message style", "✨ Estilo de mis mensajes", "✨ Style de mes messages"], ["(desbloqueia com XP e conquistas)", "(unlock with XP and achievements)", "(se desbloquea con XP y logros)", "(se débloque avec XP et succès)"], ["Fonte padrão", "Default font", "Fuente predeterminada", "Police par défaut"], ["Elegante", "Elegant", "Elegante", "Élégante"], ["Manuscrita", "Handwritten", "Manuscrita", "Manuscrite"], ["Impacto", "Impact", "Impacto", "Impact"], ["Máquina", "Typewriter", "Máquina", "Machine"], ["Sem efeito", "No effect", "Sin efecto", "Sans effet"], ["Brilho", "Glow", "Brillo", "Éclat"], ["Degradê", "Gradient", "Degradado", "Dégradé"], ["Sombra", "Shadow", "Sombra", "Ombre"], ["Pulsar", "Pulse", "Pulso", "Pulsation"], ["Arco-íris", "Rainbow", "Arcoíris", "Arc-en-ciel"], ["Galáxia", "Galaxy", "Galaxia", "Galaxie"], ["Cor", "Color", "Color", "Couleur"], ["Recado / Status", "Note / Status", "Nota / Estado", "Message / Statut"], ["Tema", "Theme", "Tema", "Thème"], ["Cor personalizada", "Custom color", "Color personalizado", "Couleur personnalisée"], ["🌌 Espaço", "🌌 Space", "🌌 Espacio", "🌌 Espace"], ["🚀 Ativar modo Galáctico", "🚀 Enable Galactic mode", "🚀 Activar modo Galáctico", "🚀 Activer le mode Galactique"], ["🎄 Natal", "🎄 Christmas", "🎄 Navidad", "🎄 Noël"], ["❄️ Neve", "❄️ Snow", "❄️ Nieve", "❄️ Neige"], ["💡 Luzes", "💡 Lights", "💡 Luces", "💡 Lumières"], ["🎅 Ativar modo Natal completo", "🎅 Enable full Christmas mode", "🎅 Activar modo Navidad completo", "🎅 Activer le mode Noël complet"], ["Papel de parede", "Wallpaper", "Fondo de pantalla", "Fond d’écran"], ["Tamanho da letra", "Font size", "Tamaño de letra", "Taille du texte"], ["🔔 Som: Ligado", "🔔 Sound: On", "🔔 Sonido: Activado", "🔔 Son : activé"], ["🔕 Som: Desligado", "🔕 Sound: Off", "🔕 Sonido: Desactivado", "🔕 Son : désactivé"], ["🔔 Ativar notificações", "🔔 Enable notifications", "🔔 Activar notificaciones", "🔔 Activer les notifications"], ["Fechar", "Close", "Cerrar", "Fermer"], ["Sair da conta", "Log out", "Cerrar sesión", "Se déconnecter"], ["Teu nome", "Your name", "Tu nombre", "Ton nom"], ["Senha de entrada", "Entry password", "Contraseña de entrada", "Mot de passe d’entrée"], ["Voltar", "Back", "Volver", "Retour"], ["Progresso", "Progress", "Progreso", "Progression"], ["Info do grupo", "Group info", "Info del grupo", "Infos du groupe"], ["🔎 Pesquisar conversas, pessoas, grupos...", "🔎 Search chats, people, groups...", "🔎 Buscar chats, personas, grupos...", "🔎 Rechercher chats, personnes, groupes..."], ["Ir para o fim", "Go to bottom", "Ir al final", "Aller en bas"], ["Mensagem", "Message", "Mensaje", "Message"], ["Gravar áudio", "Record audio", "Grabar audio", "Enregistrer un audio"], ["Enviar", "Send", "Enviar", "Envoyer"], ["Fonte", "Font", "Fuente", "Police"], ["Efeito", "Effect", "Efecto", "Effet"], ["Grupos", "Groups", "Grupos", "Groupes"], ["Contactos", "Contacts", "Contactos", "Contacts"], ["➕ Criar grupo", "➕ Create group", "➕ Crear grupo", "➕ Créer un groupe"], ["📇 Convidar contacto do telefone", "📇 Invite phone contact", "📇 Invitar contacto del teléfono", "📇 Inviter un contact du téléphone"], ["💬 Seleciona uma conversa na lista", "💬 Select a chat from the list", "💬 Selecciona un chat de la lista", "💬 Sélectionne une conversation dans la liste"], ["💬 Conversas", "💬 Chats", "💬 Chats", "💬 Conversations"], ["👥 Pessoas", "👥 People", "👥 Personas", "👥 Personnes"], ["Espaço privado de conversa em tempo real", "Private real-time chat space", "Espacio privado de chat en tiempo real", "Espace privé de discussion en temps réel"], ["Feito sob medida para a tua comunidade", "Tailor-made for your community", "Hecho a medida para tu comunidad", "Fait sur mesure pour ta communauté"], ["🎮 Grupo Geral", "🎮 General Group", "🎮 Grupo General", "🎮 Groupe général"], ["🔒 Grupo Privado", "🔒 Private Group", "🔒 Grupo Privado", "🔒 Groupe privé"], ["Link copiado", "Link copied", "Enlace copiado", "Lien copié"], ["Convite copiado", "Invite copied", "Invitación copiada", "Invitation copiée"], ["Mensagem copiada!", "Message copied!", "¡Mensaje copiado!", "Message copié !"], ["Foto atualizada", "Photo updated", "Foto actualizada", "Photo mise à jour"], ["Autoriza o microfone para gravar", "Allow the microphone to record", "Autoriza el micrófono para grabar", "Autorise le micro pour enregistrer"]], SKIP = ['SCRIPT','STYLE','CANVAS','TEXTAREA'];
   const MAP = {en:{}, es:{}, fr:{}}; D.forEach(r => { MAP.en[r[0]] = r[1]; MAP.es[r[0]] = r[2]; MAP.fr[r[0]] = r[3]; });
   let L = 'pt'; try { L = localStorage.getItem(K+'idioma') || 'pt'; } catch(e) {} if(!MAP[L]) L = 'pt';
   const rec = new WeakMap(), arec = new WeakMap(), ATTR = ['placeholder','title','aria-label'];
