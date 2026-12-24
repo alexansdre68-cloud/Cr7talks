@@ -569,7 +569,7 @@ body.pico #chat>header{animation:picoBrilho 1.2s ease-out}@keyframes picoBrilho{
       <p class="linha"><button id="btnInstalar" onclick="instalarApp()">📲 Instalar app no telemóvel</button></p>
       <p class="linha"><button onclick="fecharConfig();abrirAjuda()">❓ Ajuda e tutorial</button></p>
       <p class="linha"><button class="secundario" onclick="fecharConfig();abrirFeedback()">💬 Enviar feedback / bugs</button></p></details>
-    <details class="cat" id="catAdmin"><summary>👑 Administração</summary><div id="painelFamiliaAdmin" class="admin-box" style="display:none">
+    <details class="cat" id="catAdmin"><summary>👑 Administração</summary><p class="linha"><button id="btnCaixaFb" type="button" onclick="fecharConfig();abrirCaixaFeedback()">📥 Ver feedback recebido</button></p><div id="painelFamiliaAdmin" class="admin-box" style="display:none">
       <h4 id="uiTituloGestaoPrivado"></h4>
       <div id="listaPedidosFamilia"></div>
       <div id="listaMembrosFamilia" style="margin-top:8px"></div>
@@ -1031,6 +1031,7 @@ function confirmarFoto(){
   processarConvite();
 }
 function abrirConfig(){
+  $('btnCaixaFb').style.display = ehAdmin(uid) ? '' : 'none';
   atualizarPainelEstilo();
   $('configQuemSou').innerHTML = esc(meuAvatar+' '+meuNome)+' — '+tipo(uid)+'<br><small style="user-select:all;opacity:.7">ID: '+esc(uid)+'</small>';
   montarAvatares($('avataresConfig'));
@@ -2017,98 +2018,87 @@ async function traduzirMsg(){
 }
 
 const FEEDBACK_EMAIL = 'alexansdre68@gmail.com';
-const FEEDBACK_PHONE = '244929875681';
-
-function montarResumoFeedback(d){
-  return [
-    `[${d.tipo.toUpperCase()}] Nota: ${d.nota}/5`,
-    `De: ${d.nome} (${d.uid || 'sem-uid'})`,
-    `Ecrã/Tema: ${d.abaAtual} | ${d.tema}`,
-    `O que acharam / melhorar: ${d.mensagem}`,
-    d.bugs ? `Bugs: ${d.bugs}` : ''
-  ].filter(Boolean).join('\n');
-}
+let fbAEnviar = false;
+const fbPrazo = (p, ms = 10000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('tempo esgotado')), ms))]);
 
 async function enviarFeedback(){
-  const tipo = $('fbTipo').value;
-  const nota = Number($('fbNota').value) || 5;
-  const mensagem = $('fbMsg').value.trim();
-  const bugs = $('fbBugs').value.trim();
-  if(mensagem.length < 5) return uiAviso('Escreve pelo menos 5 caracteres sobre o que achaste ou o que melhorar.');
+  if(fbAEnviar) return;
+  const v = id => $(id).value.trim();
+  const partes = [['Gostei', v('fbGostei')], ['Melhorar', v('fbMsg')], ['Bug', v('fbBugs')]].filter(p => p[1]);
+  if(partes.map(p => p[1]).join('').length < 5) return uiAviso('Preenche pelo menos um dos campos (mínimo 5 caracteres).');
+  if(!db || !uid) return uiAviso('Entra no site para enviar feedback.');
+  const tipo = v('fbBugs') ? 'bug' : 'opiniao';
+  const nota = Number($('fbNota').value) || 0;
+  const nome = String(meuNome || 'Membro').slice(0, 40);
+  const mensagem = partes.map(p => p[0] + ': ' + p[1]).join('\n');
+  const botao = $('fbEnviar');
+  fbAEnviar = true; botao.disabled = true; botao.textContent = 'A enviar…';
 
-  const payload = {
-    uid: uid || 'anon',
-    nome: meuNome || 'Visitante',
-    tipo, nota, mensagem, bugs,
-    abaAtual: abaAtual || 'login',
-    tema: document.body.dataset.theme || 'default',
-    hora: serverTimestamp()
-  };
+  let guardado = false, email = false;
+  try {
+    const id = push(ref(db, 'feedback')).key;
+    await fbPrazo(update(ref(db), {
+      ['feedback/' + id]: { uid, nome, tipo, nota, mensagem, hora: serverTimestamp() },
+      ['feedbackUlt/' + uid]: serverTimestamp()
+    }));
+    guardado = true;
+  } catch(e){ console.warn('feedback firebase', e); }
 
   try {
-    if(db && uid){
-      await set(push(ref(db, 'feedback')), payload);
-    }
-    const resumo = montarResumoFeedback({ ...payload, hora: new Date().toISOString() });
-
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FEEDBACK_EMAIL)}`, {
+    const res = await fbPrazo(fetch('https://formsubmit.co/ajax/' + encodeURIComponent(FEEDBACK_EMAIL), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: `Feedback (${tipo}) - ${payload.nome}`,
-        message: resumo
-      })
-    });
+      body: JSON.stringify({ _subject: 'Feedback (' + tipo + ') - ' + nome, message: 'Nota: ' + nota + '/5\nDe: ' + nome + '\n' + mensagem })
+    }));
+    const r = await res.json();
+    email = res.ok && String(r.success) === 'true';
+  } catch(e){ console.warn('feedback email', e); }
 
-    toast(res.ok ? '✅ Feedback enviado para o email e guardado!' : '✅ Guardado no Firebase (verifica o envio de email).');
+  fbAEnviar = false; botao.disabled = false; botao.textContent = 'Enviar';
+  if(guardado || email){
+    try { localStorage.setItem('fbConvite', '1'); } catch(e){}
     fecharX();
-  } catch(e){
-    uiAviso('Não foi possível enviar agora: ' + (e.message || e));
-  }
-}
-
-function abrirFeedbackWhatsapp(){
-  const resumo = montarResumoFeedback({
-    uid: uid || 'anon',
-    nome: meuNome || ($('nome')?.value.trim() || 'Visitante'),
-    tipo: $('fbTipo')?.value || 'melhoria',
-    nota: $('fbNota')?.value || '5',
-    mensagem: ($('fbMsg')?.value || '').trim() || '(sem texto)',
-    bugs: ($('fbBugs')?.value || '').trim(),
-    abaAtual: abaAtual || 'login',
-    tema: document.body.dataset.theme || 'default'
-  });
-  window.open(`https://wa.me/${FEEDBACK_PHONE}?text=${encodeURIComponent(resumo)}`, '_blank', 'noopener,noreferrer');
+    toast(guardado ? '✅ Feedback recebido. Obrigado!' : '✅ Feedback enviado por e-mail. Obrigado!');
+  } else uiAviso('Não foi possível confirmar o envio. O teu texto continua aqui: espera 1 minuto e tenta de novo.');
 }
 
 function abrirFeedback(){
-  abrirX(`
-    <div class="cx">
-      <h4>💬 Feedback, melhorias e bugs</h4>
-      <div class="linha">
-        <select id="fbTipo">
-          <option value="melhoria">✨ O que precisa melhorar</option>
-          <option value="opiniao">💭 O que acharam</option>
-          <option value="bug">🐞 Bug encontrado</option>
-        </select>
-        <select id="fbNota" aria-label="Avaliação">
-          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
-          <option value="4">⭐⭐⭐⭐ (4)</option>
-          <option value="3">⭐⭐⭐ (3)</option>
-          <option value="2">⭐⭐ (2)</option>
-          <option value="1">⭐ (1)</option>
-        </select>
-      </div>
-      <textarea id="fbMsg" rows="3" maxlength="1000" placeholder="O que achaste do site e o que mudarias?" style="width:100%;border-radius:14px;padding:10px;margin-top:8px"></textarea>
-      <textarea id="fbBugs" rows="2" maxlength="500" placeholder="Encontraste algum bug? Onde e como aconteceu? (opcional)" style="width:100%;border-radius:14px;padding:10px;margin-top:8px"></textarea>
-      <div class="linha" style="margin-top:10px">
-        <button class="principal" type="button" onclick="enviarFeedback()">📧 Enviar para o email</button>
-        <button class="secundario" type="button" onclick="abrirFeedbackWhatsapp()">📲 WhatsApp (+244 929875681)</button>
-      </div>
-      <p class="linha"><button class="secundario" type="button" onclick="fecharX()">Fechar</button></p>
-    </div>
-  `);
+  const campo = (id, txt) => '<textarea id="' + id + '" rows="2" maxlength="400" placeholder="' + txt + '" style="width:100%;border-radius:14px;padding:10px;margin-top:8px"></textarea>';
+  abrirX('<div class="cx"><h4>💬 A tua opinião</h4>' +
+    '<select id="fbNota" aria-label="Avaliação"><option value="0">Nota (opcional)</option>' + [5,4,3,2,1].map(n => '<option value="' + n + '">' + '⭐'.repeat(n) + '</option>').join('') + '</select>' +
+    campo('fbGostei', 'O que gostaste?') + campo('fbMsg', 'O que precisa melhorar?') + campo('fbBugs', 'Encontraste algum bug? Onde e como?') +
+    '<small>Não escrevas palavras-passe nem dados pessoais. Uma cópia segue por e-mail através do FormSubmit.</small>' +
+    '<div class="linha" style="margin-top:10px"><button id="fbEnviar" class="principal" type="button" onclick="enviarFeedback()">Enviar</button><button class="secundario" type="button" onclick="fecharX()">Fechar</button></div></div>');
 }
+
+async function abrirCaixaFeedback(){
+  if(!ehAdmin(uid)) return;
+  try {
+    const s = await fbPrazo(get(query(ref(db, 'feedback'), limitToLast(50))));
+    const lista = Object.entries(s.val() || {}).reverse();
+    abrirX('<div class="cx"><h4>📥 Feedback recebido (' + lista.length + ')</h4><div style="max-height:60vh;overflow:auto">' +
+      (lista.map(([id, f]) => '<div style="border-bottom:1px solid #8884;padding:8px 0"><b>' + esc(f.nome) + '</b> · ' + (Number(f.nota) || '-') + '/5 · ' + esc(new Date(f.hora).toLocaleString('pt-PT')) +
+        '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(f.mensagem) + (f.bugs ? '\nBug: ' + esc(f.bugs) : '') + '</div><button class="secundario" type="button" data-id="' + esc(id) + '">Apagar</button></div>').join('') || '<p>Ainda não há feedback.</p>') +
+      '</div><button class="secundario" type="button" onclick="fecharX()">Fechar</button></div>');
+    $('modalX').querySelectorAll('[data-id]').forEach(bt => bt.onclick = async () => {
+      try { await fbPrazo(remove(ref(db, 'feedback/' + bt.dataset.id))); bt.parentElement.remove(); }
+      catch(e){ toast('Não foi possível apagar.'); }
+    });
+  } catch(e){ uiAviso('Não foi possível abrir o feedback. Confirma que publicaste as regras novas.'); }
+}
+
+/* convite único, depois de ~3 minutos de uso */
+let fbSegundos = 0;
+const fbRelogio = setInterval(async () => {
+  try { if(localStorage.getItem('fbConvite')) return clearInterval(fbRelogio); } catch(e){ return clearInterval(fbRelogio); }
+  if(document.hidden || $('chat').style.display !== 'flex') return;
+  fbSegundos += 15;
+  const ocupado = ['modalX','modalConfig','modalGrupo','modalAS'].some(i => $(i)?.style.display === 'flex') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+  if(fbSegundos < 180 || ocupado) return;
+  clearInterval(fbRelogio);
+  try { localStorage.setItem('fbConvite', '1'); } catch(e){}
+  if(await uiConfirmar('Queres dizer-nos o que achaste do site? Demora 1 minuto.', 'Dar opinião')) abrirFeedback();
+}, 15000);
 function voltar(){
   if (document.body.classList.contains('drawer-on')) return fecharDrawer();
   if ($('barraReacao') && $('barraReacao').classList.contains('aberta')) return fecharBarraReacao();
@@ -2129,7 +2119,7 @@ window.addEventListener('popstate', () => {
   }
 });
 
-Object.assign(window, {voltar, abrirFeedback, enviarFeedback, abrirFeedbackWhatsapp, filtrarMovel, abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+Object.assign(window, {voltar, abrirFeedback, enviarFeedback, abrirCaixaFeedback, filtrarMovel, abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
