@@ -461,7 +461,7 @@ body.pico #chat>header{animation:picoBrilho 1.2s ease-out}@keyframes picoBrilho{
     <button class="principal" onclick="entrar()">ENTRAR</button>
     <button id="btnGoogle" class="secundario" onclick="entrar(true)">🔐 entrar com google (opcional)</button>
     <small class="nota-google">opcional, para quem quer mais segurança: entrar com google protege a tua conta e guarda o teu nível, conquistas e molduras em qualquer aparelho. ainda precisas da senha de entrada.</small>
-    <div class="aviso-login">🔑 <b>Não sabes a senha?</b> Pede a senha de acesso a quem te convidou, ou entra pelo link de convite de um grupo.</div>
+    <div class="aviso-login">🔓 <b>O site é aberto para todos, a senha é 123</b></div>
     <small id="uiDicaSenha" style="opacity:.7"></small>
     <p style="margin-top:22px;font-size:12.5px;opacity:.75;text-align:center">Projeto criado pelo próprio Caio Ribeiro, feito com <span class="coracao">❤️</span></p>
     <p id="natalContador" style="font-weight:700"></p>
@@ -481,7 +481,7 @@ body.pico #chat>header{animation:picoBrilho 1.2s ease-out}@keyframes picoBrilho{
   <section id="chat">
     <canvas id="cosmos" aria-hidden="true"></canvas>
     <header>
-      <button id="btnVoltar" onclick="mostrarAba('conversas')" aria-label="Voltar">←</button>
+      <button id="btnVoltar" onclick="voltar()" aria-label="Voltar">←</button>
       <div class="avatar-top" id="meuAvatarTop">💬</div>
       <div class="head-info">
         <b id="tituloChat"></b>
@@ -567,7 +567,8 @@ body.pico #chat>header{animation:picoBrilho 1.2s ease-out}@keyframes picoBrilho{
       <small>Traduz menus e botões. Numa mensagem, toca e escolhe 🌐 Traduzir. No Chrome para computador, a tradução automática cobre quase todos os textos.</small></details>
     <details class="cat"><summary>📲 App e ajuda</summary>
       <p class="linha"><button id="btnInstalar" onclick="instalarApp()">📲 Instalar app no telemóvel</button></p>
-      <p class="linha"><button onclick="fecharConfig();abrirAjuda()">❓ Ajuda e tutorial</button></p></details>
+      <p class="linha"><button onclick="fecharConfig();abrirAjuda()">❓ Ajuda e tutorial</button></p>
+      <p class="linha"><button class="secundario" onclick="fecharConfig();abrirFeedback()">💬 Enviar feedback / bugs</button></p></details>
     <details class="cat" id="catAdmin"><summary>👑 Administração</summary><div id="painelFamiliaAdmin" class="admin-box" style="display:none">
       <h4 id="uiTituloGestaoPrivado"></h4>
       <div id="listaPedidosFamilia"></div>
@@ -1198,7 +1199,13 @@ function mostrarAba(aba){
   };
   $('tituloChat').textContent = aba === 'dm' ? amigo.nome : aba === 'grupo' ? grupoAtual.nome : titulos[aba];
   $('meuAvatarTop').innerHTML = aba === 'dm' ? avatarHtml(amigo.uid, amigo.avatar) : avatarHtml(uid, meuAvatar);
-  $('btnVoltar').style.display = (aba==='dm'||aba==='grupo') ? 'inline-block' : 'none';
+  const ehChat = ['dm', 'grupo', 'amigosGrupo', 'familia'].includes(aba);
+  $('btnVoltar').style.display = ehChat ? 'inline-block' : 'none';
+  if (ehChat) {
+    if (!history.state || history.state.chat !== aba) {
+      history.pushState({ chat: aba }, '');
+    }
+  }
   $('btnGrupo').style.display = aba==='grupo' ? 'inline-block' : 'none';
   if(window.cosmosTab) window.cosmosTab(aba);
   textoSubBase = aba === 'dm' ? 'a verificar...' : ((aba==='amigosGrupo'||aba==='familia') ? 'grupo aberto · '+Object.keys(onlineMap).length+' online' : meuNome);
@@ -2008,7 +2015,121 @@ async function traduzirMsg(){
   } catch(e) {}
   window.open('https://translate.google.com/?sl=auto&tl='+encodeURIComponent(alvo)+'&text='+encodeURIComponent(m.texto.slice(0,500))+'&op=translate', '_blank', 'noopener,noreferrer');
 }
-Object.assign(window, {filtrarMovel, abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
+
+const FEEDBACK_EMAIL = 'alexansdre68@gmail.com';
+const FEEDBACK_PHONE = '244929875681';
+
+function montarResumoFeedback(d){
+  return [
+    `[${d.tipo.toUpperCase()}] Nota: ${d.nota}/5`,
+    `De: ${d.nome} (${d.uid || 'sem-uid'})`,
+    `Ecrã/Tema: ${d.abaAtual} | ${d.tema}`,
+    `O que acharam / melhorar: ${d.mensagem}`,
+    d.bugs ? `Bugs: ${d.bugs}` : ''
+  ].filter(Boolean).join('\n');
+}
+
+async function enviarFeedback(){
+  const tipo = $('fbTipo').value;
+  const nota = Number($('fbNota').value) || 5;
+  const mensagem = $('fbMsg').value.trim();
+  const bugs = $('fbBugs').value.trim();
+  if(mensagem.length < 5) return uiAviso('Escreve pelo menos 5 caracteres sobre o que achaste ou o que melhorar.');
+
+  const payload = {
+    uid: uid || 'anon',
+    nome: meuNome || 'Visitante',
+    tipo, nota, mensagem, bugs,
+    abaAtual: abaAtual || 'login',
+    tema: document.body.dataset.theme || 'default',
+    hora: serverTimestamp()
+  };
+
+  try {
+    if(db && uid){
+      await set(push(ref(db, 'feedback')), payload);
+    }
+    const resumo = montarResumoFeedback({ ...payload, hora: new Date().toISOString() });
+
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FEEDBACK_EMAIL)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `Feedback (${tipo}) - ${payload.nome}`,
+        message: resumo
+      })
+    });
+
+    toast(res.ok ? '✅ Feedback enviado para o email e guardado!' : '✅ Guardado no Firebase (verifica o envio de email).');
+    fecharX();
+  } catch(e){
+    uiAviso('Não foi possível enviar agora: ' + (e.message || e));
+  }
+}
+
+function abrirFeedbackWhatsapp(){
+  const resumo = montarResumoFeedback({
+    uid: uid || 'anon',
+    nome: meuNome || ($('nome')?.value.trim() || 'Visitante'),
+    tipo: $('fbTipo')?.value || 'melhoria',
+    nota: $('fbNota')?.value || '5',
+    mensagem: ($('fbMsg')?.value || '').trim() || '(sem texto)',
+    bugs: ($('fbBugs')?.value || '').trim(),
+    abaAtual: abaAtual || 'login',
+    tema: document.body.dataset.theme || 'default'
+  });
+  window.open(`https://wa.me/${FEEDBACK_PHONE}?text=${encodeURIComponent(resumo)}`, '_blank', 'noopener,noreferrer');
+}
+
+function abrirFeedback(){
+  abrirX(`
+    <div class="cx">
+      <h4>💬 Feedback, melhorias e bugs</h4>
+      <div class="linha">
+        <select id="fbTipo">
+          <option value="melhoria">✨ O que precisa melhorar</option>
+          <option value="opiniao">💭 O que acharam</option>
+          <option value="bug">🐞 Bug encontrado</option>
+        </select>
+        <select id="fbNota" aria-label="Avaliação">
+          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+          <option value="4">⭐⭐⭐⭐ (4)</option>
+          <option value="3">⭐⭐⭐ (3)</option>
+          <option value="2">⭐⭐ (2)</option>
+          <option value="1">⭐ (1)</option>
+        </select>
+      </div>
+      <textarea id="fbMsg" rows="3" maxlength="1000" placeholder="O que achaste do site e o que mudarias?" style="width:100%;border-radius:14px;padding:10px;margin-top:8px"></textarea>
+      <textarea id="fbBugs" rows="2" maxlength="500" placeholder="Encontraste algum bug? Onde e como aconteceu? (opcional)" style="width:100%;border-radius:14px;padding:10px;margin-top:8px"></textarea>
+      <div class="linha" style="margin-top:10px">
+        <button class="principal" type="button" onclick="enviarFeedback()">📧 Enviar para o email</button>
+        <button class="secundario" type="button" onclick="abrirFeedbackWhatsapp()">📲 WhatsApp (+244 929875681)</button>
+      </div>
+      <p class="linha"><button class="secundario" type="button" onclick="fecharX()">Fechar</button></p>
+    </div>
+  `);
+}
+function voltar(){
+  if (document.body.classList.contains('drawer-on')) return fecharDrawer();
+  if ($('barraReacao') && $('barraReacao').classList.contains('aberta')) return fecharBarraReacao();
+  if ($('modalConfig') && $('modalConfig').style.display === 'flex') return fecharConfig();
+  if ($('modalX') && $('modalX').style.display === 'flex') return fecharX();
+  if ($('modalGrupo') && $('modalGrupo').style.display === 'flex') { $('modalGrupo').style.display = 'none'; return; }
+  if ($('modalAS') && $('modalAS').style.display === 'flex') { $('modalAS').style.display = 'none'; return; }
+  if ($('cosmo') && $('cosmo').style.display === 'block') return cosmoFechar();
+
+  if (['dm', 'grupo', 'amigosGrupo', 'familia'].includes(abaAtual)) {
+    mostrarAba('conversas');
+  }
+}
+
+window.addEventListener('popstate', () => {
+  if ($('chat') && $('chat').style.display === 'flex') {
+    voltar();
+  }
+});
+
+Object.assign(window, {voltar, abrirFeedback, enviarFeedback, abrirFeedbackWhatsapp, filtrarMovel, abrirMais, enviarFoto, aplicarQuiz, abrirAjuda, tutProx, tutAnt, tutFechar, cosmoChat, cosmoEnviar, cosmoSug2, cosmoAcao, cosmoFechar, traduzirMsg, abrirAS, asCriar, asEntrar, asSair, asDesejo, asSortear, asRefazer, asCancelar, asRevelar, toast, filtrarLateral, equiparMold, abrirXP, fecharX, abrirEstado, verEstado, publicarEstado, apagarEstado, escolherBg, salvarNiver, confete, criarGrupo, infoGrupo, escolherFoto, gravar, entrar, confirmarFoto, abrirConfig, fecharConfig, mostrarAba, enviar, sair, reagir, fecharBarraReacao, alternarSom, pedirNotificacao, responderA, cancelarModoBarra, apagarMsg, copiarMsg, editarMsg, irParaFim, pedirEntradaFamilia, cancelarPedidoFamilia});
 aplicarTextosMarca();
 montarDefinicoes();
 $('senha').onkeydown = e => { if(e.key === 'Enter') entrar(); };
